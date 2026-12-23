@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Bijli Master — Interactive Wiring Game</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+    .terminal { cursor: pointer; transition: transform 0.15s, filter 0.15s; }
+    .terminal:hover, .terminal.selected { transform: scale(1.25); filter: drop-shadow(0 0 8px #fbbf24); }
+    .wire-line { stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.6)); pointer-events: none; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .shake { animation: shake 0.4s ease-in-out; }
+    .bulb-glow { filter: drop-shadow(0 0 22px #fde047) drop-shadow(0 0 40px #facc15); }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col items-center justify-center p-3 font-sans">
+
+  <div class="w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden">
+    
+    <!-- Header -->
+    <div class="flex items-center justify-between px-4 py-3 border-b border-zinc-800 bg-zinc-900/90">
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Electrical Simulator</div>
+        <h1 class="text-lg font-bold text-white leading-tight">⚡ Bijli Master</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="levelBadge" class="text-xs font-bold bg-amber-400/15 text-amber-400 border border-amber-400/30 px-2.5 py-1 rounded-full">
+          Level 1 / 3
+        </span>
+      </div>
+    </div>
+
+    <!-- Task Banner -->
+    <div class="px-4 py-2.5 bg-zinc-950/60 border-b border-zinc-800/80">
+      <p id="taskText" class="text-xs sm:text-sm text-zinc-200 font-medium leading-snug"></p>
+    </div>
+
+    <!-- Interactive Board (SVG) -->
+    <div id="boardWrap" class="relative bg-zinc-950 p-2">
+      <svg id="board" viewBox="0 0 360 320" class="w-full h-auto rounded-xl border border-zinc-800 bg-[#0d1117]">
+        <defs>
+          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1f2937" stroke-width="0.6"/>
+          </pattern>
+        </defs>
+        <rect width="360" height="320" fill="url(#grid)" />
+        <g id="partsLayer"></g>
+        <g id="wiresLayer"></g>
+        <g id="terminalsLayer"></g>
+      </svg>
+    </div>
+
+    <!-- Feedback Box -->
+    <div id="msgBox" class="hidden mx-4 mt-2 p-2.5 rounded-xl text-xs font-medium border text-center"></div>
+
+    <!-- Wire Color Selector -->
+    <div class="px-4 pt-3 pb-2">
+      <div class="text-[11px] text-zinc-400 mb-1.5 font-medium">1. Wire Color Chuno (Phir dot par tap karo):</div>
+      <div class="grid grid-cols-3 gap-2">
+        <button data-color="red" class="color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border-2 border-red-500 bg-red-500/20 text-red-200 text-xs font-bold transition">
+          <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span> Phase (Red)
+        </button>
+        <button data-color="black" class="color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border border-zinc-700 bg-zinc-800 text-zinc-200 text-xs font-bold transition">
+          <span class="w-3 h-3 rounded-full bg-zinc-950 border border-zinc-400 inline-block"></span> Neutral (Blk)
+        </button>
+        <button data-color="green" class="color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border border-zinc-700 bg-zinc-800 text-emerald-300 text-xs font-bold transition">
+          <span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span> Earth (Grn)
+        </button>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="px-4 pb-4 pt-2 flex gap-2">
+      <button onclick="undoWire()" class="px-3.5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold border border-zinc-700 transition">
+        ↩ Undo
+      </button>
+      <button onclick="clearWires()" class="px-3.5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold border border-zinc-700 transition">
+        🗑 Reset
+      </button>
+      <button id="powerBtn" onclick="testPower()" class="flex-1 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 text-xs sm:text-sm font-extrabold transition shadow-lg">
+        ⚡ Power ON Test
+      </button>
+    </div>
+
+    <!-- Next Level Footer (Hidden until won) -->
+    <div id="winBar" class="hidden px-4 pb-4">
+      <button id="nextLevelBtn" onclick="nextLevel()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-sm font-extrabold transition">
+        Agla Level Kholein →
+      </button>
+    </div>
+
+  </div>
+
+  <p class="text-[11px] text-zinc-500 mt-3 text-center">Tip: Ek dot par tap karein, phir doosre dot par tap karke wire jodein.</p>
+
+  <script>
+    const WIRE_HEX = {
+      red: '#ef4444',
+      black: '#9ca3af', // visible dark-grey/black on dark board
+      green: '#22c55e'
+    };
+
+    const LEVELS = [
+      {
+        title: "Level 1: DB se seedha Bulb jodo (Phase = Red, Neutral = Black).",
+        parts: [
+          { type: 'db', x: 20, y: 80, w: 90, h: 160, label: 'DB / MCB' },
+          { type: 'bulb', x: 240, y: 95, w: 80, h: 120, label: 'BULB' }
+        ],
+        terminals: [
+          { id: 'L', x: 110, y: 125, label: 'L (MCB)', colorHint: '#ef4444' },
+          { id: 'N', x: 110, y: 195, label: 'N (Link)', colorHint: '#9ca3af' },
+          { id: 'BL', x: 240, y: 125, label: 'L', colorHint: '#ef4444' },
+          { id: 'BN', x: 240, y: 195, label: 'N', colorHint: '#9ca3af' }
+        ],
+        required: [
+          { a: 'L', b: 'BL', color: 'red' },
+          { a: 'N', b: 'BN', color: 'black' }
+        ],
+        forbidden: [
+          ['L', 'N'], ['BL', 'BN'], ['L', 'BN'], ['N', 'BL']
+        ],
+        winMsg: "✅ Shabaash! Bulb jal gaya! Aapne Phase aur Neutral bilkul sahi joda."
+      },
+      {
+        title: "Level 2: Switch se Bulb control karo! (MCB → Switch → Bulb + Neutral).",
+        parts: [
+          { type: 'db', x: 15, y: 80, w: 80, h: 160, label: 'DB' },
+          { type: 'switch', x: 140, y: 55, w: 70, h: 90, label: 'SWITCH' },
+          { type: 'bulb', x: 260, y: 100, w: 80, h: 120, label: 'BULB' }
+        ],
+        terminals: [
+          { id: 'L', x: 95, y: 120, label: 'L', colorHint: '#ef4444' },
+          { id: 'N', x: 95, y: 205, label: 'N', colorHint: '#9ca3af' },
+          { id: 'S1', x: 140, y: 100, label: 'IN', colorHint: '#ef4444' },
+          { id: 'S2', x: 210, y: 100, label: 'OUT', colorHint: '#ef4444' },
+          { id: 'BL', x: 260, y: 130, label: 'L', colorHint: '#ef4444' },
+          { id: 'BN', x: 260, y: 205, label: 'N', colorHint: '#9ca3af' }
+        ],
+        required: [
+          { a: 'L', b: 'S1', color: 'red' },
+          { a: 'S2', b: 'BL', color: 'red' },
+          { a: 'N', b: 'BN', color: 'black' }
+        ],
+        forbidden: [
+          ['L', 'N'], ['BL', 'BN'], ['L', 'BN'], ['N', 'BL'], ['S1', 'N'], ['S2', 'N']
+        ],
+        winMsg: "✅ Zabardast! Ab Switch ON/OFF se Bulb bilkul sahi chalega."
+      },
+      {
+        title: "Level 3: Socket ki poori Safety Wiring karo (Phase, Neutral + Earth).",
+        parts: [
+          { type: 'db', x: 15, y: 65, w: 85, h: 190, label: 'DB / MCB' },
+          { type: 'socket', x: 235, y: 80, w: 100, h: 160, label: 'SOCKET' }
+        ],
+        terminals: [
+          { id: 'L', x: 100, y: 105, label: 'L', colorHint: '#ef4444' },
+          { id: 'N', x: 100, y: 160, label: 'N', colorHint: '#9ca3af' },
+          { id: 'E', x: 100, y: 215, label: 'E', colorHint: '#22c55e' },
+          { id: 'SL', x: 235, y: 105, label: 'L', colorHint: '#ef4444' },
+          { id: 'SN', x: 235, y: 160, label: 'N', colorHint: '#9ca3af' },
+          { id: 'SE', x: 235, y: 215, label: 'E', colorHint: '#22c55e' }
+        ],
+        required: [
+          { a: 'L', b: 'SL', color: 'red' },
+          { a: 'N', b: 'SN', color: 'black' },
+          { a: 'E', b: 'SE', color: 'green' }
+        ],
+        forbidden: [
+          ['L', 'N'], ['L', 'E'], ['L', 'SN'], ['L', 'SE'], ['N', 'SL'], ['E', 'SL']
+        ],
+        winMsg: "✅ Perfect! Earthing ke saath Socket bilkul safe aur ON hai."
+      }
+    ];
+
+    let curLevel = 0;
+    let selectedColor = 'red';
+    let selectedTerminal = null;
+    let wires = []; // { a, b, color }
+    let powerIsOn = false;
+
+    const partsLayer = document.getElementById('partsLayer');
+    const wiresLayer = document.getElementById('wiresLayer');
+    const terminalsLayer = document.getElementById('terminalsLayer');
+    const msgBox = document.getElementById('msgBox');
+    const winBar = document.getElementById('winBar');
+    const boardWrap = document.getElementById('boardWrap');
+
+    // Color buttons
+    document.querySelectorAll('.color-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedColor = btn.dataset.color;
+        document.querySelectorAll('.color-btn').forEach(b => {
+          b.className = "color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border border-zinc-700 bg-zinc-800 text-zinc-200 text-xs font-bold transition";
+        });
+        if (selectedColor === 'red') {
+          btn.className = "color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border-2 border-red-500 bg-red-500/20 text-red-200 text-xs font-bold transition";
+        } else if (selectedColor === 'black') {
+          btn.className = "color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border-2 border-zinc-300 bg-zinc-700 text-white text-xs font-bold transition";
+        } else {
+          btn.className = "color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border-2 border-emerald-400 bg-emerald-500/20 text-emerald-200 text-xs font-bold transition";
+        }
+      });
+    });
+
+    function svgEl(tag, attrs = {}) {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      return el;
+    }
+
+    function loadLevel(idx) {
+      curLevel = idx;
+      wires = [];
+      selectedTerminal = null;
+      powerIsOn = false;
+      winBar.classList.add('hidden');
+      hideMsg();
+
+      const lv = LEVELS[curLevel];
+      document.getElementById('levelBadge').textContent = `Level ${curLevel + 1} / ${LEVELS.length}`;
+      document.getElementById('taskText').textContent = lv.title;
+
+      renderParts();
+      renderWires();
+      renderTerminals();
+    }
+
+    function renderParts() {
+      partsLayer.innerHTML = '';
+      const lv = LEVELS[curLevel];
+
+      lv.parts.forEach(p => {
+        // Outer Box
+        partsLayer.appendChild(svgEl('rect', {
+          x: p.x, y: p.y, width: p.w, height: p.h, rx: 12,
+          fill: '#18181b', stroke: '#3f3f46', 'stroke-width': 2
+        }));
+
+        // Label
+        const lbl = svgEl('text', {
+          x: p.x + p.w / 2, y: p.y + 18,
+          fill: '#fbbf24', 'font-size': 10, 'font-weight': 'bold',
+          'text-anchor': 'middle'
+        });
+        lbl.textContent = p.label;
+        partsLayer.appendChild(lbl);
+
+        if (p.type === 'db') {
+          // MCB Switch visual
+          partsLayer.appendChild(svgEl('rect', {
+            x: p.x + 18, y: p.y + 34, width: p.w - 36, height: 32, rx: 4,
+            fill: '#27272a', stroke: '#52525b', 'stroke-width': 1.5
+          }));
+          partsLayer.appendChild(svgEl('rect', {
+            x: p.x + 28, y: p.y + 42, width: p.w - 56, height: 14, rx: 2,
+            fill: powerIsOn ? '#22c55e' : '#ef4444'
+          }));
+        } else if (p.type === 'bulb') {
+          const cx = p.x + p.w / 2, cy = p.y + 62;
+          const bulb = svgEl('circle', {
+            cx, cy, r: 24,
+            fill: powerIsOn ? '#fde047' : '#27272a',
+            stroke: powerIsOn ? '#facc15' : '#52525b',
+            'stroke-width': 2.5,
+            class: powerIsOn ? 'bulb-glow' : ''
+          });
+          partsLayer.appendChild(bulb);
+          partsLayer.appendChild(svgEl('rect', {
+            x: cx - 10, y: cy + 22, width: 20, height: 14, rx: 3, fill: '#52525b'
+          }));
+        } else if (p.type === 'switch') {
+          partsLayer.appendChild(svgEl('rect', {
+            x: p.x + 16, y: p.y + 32, width: p.w - 32, height: 42, rx: 6,
+            fill: '#27272a', stroke: '#71717a', 'stroke-width': 1.5
+          }));
+          partsLayer.appendChild(svgEl('rect', {
+            x: p.x + 24, y: p.y + (powerIsOn ? 38 : 50), width: p.w - 48, height: 16, rx: 2,
+            fill: powerIsOn ? '#fbbf24' : '#52525b'
+          }));
+        } else if (p.type === 'socket') {
+          const cx = p.x + p.w / 2;
+          // 3 pin holes
+          partsLayer.appendChild(svgEl('circle', { cx: cx, cy: p.y + 65, r: 6, fill: powerIsOn ? '#22c55e' : '#09090b', stroke: '#52525b', 'stroke-width': 2 }));
+          partsLayer.appendChild(svgEl('circle', { cx: cx - 16, cy: p.y + 98, r: 5.5, fill: powerIsOn ? '#9ca3af' : '#09090b', stroke: '#52525b', 'stroke-width': 2 }));
+          partsLayer.appendChild(svgEl('circle', { cx: cx + 16, cy: p.y + 98, r: 5.5, fill: powerIsOn ? '#ef4444' : '#09090b', stroke: '#52525b', 'stroke-width': 2 }));
+          const st = svgEl('text', {
+            x: cx, y: p.y + 132, fill: powerIsOn ? '#22c55e' : '#71717a',
+            'font-size': 10, 'font-weight': 'bold', 'text-anchor': 'middle'
+          });
+          st.textContent = powerIsOn ? 'POWER ON ✓' : 'OFF';
+          partsLayer.appendChild(st);
+        }
+      });
+    }
+
+    function renderWires() {
+      wiresLayer.innerHTML = '';
+      const lv = LEVELS[curLevel];
+      wires.forEach((w, i) => {
+        const ta = lv.terminals.find(t => t.id === w.a);
+        const tb = lv.terminals.find(t => t.id === w.b);
+        if (!ta || !tb) return;
+
+        // Slight curve so overlapping wires look natural
+        const mx = (ta.x + tb.x) / 2;
+        const my = (ta.y + tb.y) / 2 + (i % 2 === 0 ? -8 : 8);
+        const d = `M ${ta.x} ${ta.y} Q ${mx} ${my} ${tb.x} ${tb.y}`;
+
+        wiresLayer.appendChild(svgEl('path', {
+          d, fill: 'none', stroke: WIRE_HEX[w.color], 'stroke-width': 5, class: 'wire-line'
+        }));
+      });
+    }
+
+    function renderTerminals() {
+      terminalsLayer.innerHTML = '';
+      const lv = LEVELS[curLevel];
+      lv.terminals.forEach(t => {
+        const isSel = selectedTerminal === t.id;
+        const dot = svgEl('circle', {
+          cx: t.x, cy: t.y, r: 9,
+          fill: isSel ? '#fbbf24' : '#18181b',
+          stroke: t.colorHint, 'stroke-width': 3,
+          class: `terminal ${isSel ? 'selected' : ''}`
+        });
+        dot.addEventListener('click', () => handleTerminalClick(t.id));
+        terminalsLayer.appendChild(dot);
+
+        const lbl = svgEl('text', {
+          x: t.x, y: t.y - 13,
+          fill: '#e4e4e7', 'font-size': 9, 'font-weight': 'bold', 'text-anchor': 'middle'
+        });
+        lbl.textContent = t.label;
+        terminalsLayer.appendChild(lbl);
+      });
+    }
+
+    function handleTerminalClick(id) {
+      if (powerIsOn) return;
+      hideMsg();
+
+      if (!selectedTerminal) {
+        selectedTerminal = id;
+        renderTerminals();
+        return;
+      }
+
+      if (selectedTerminal === id) {
+        selectedTerminal = null;
+        renderTerminals();
+        return;
+      }
+
+      // Check duplicate
+      const exists = wires.some(w =>
+        (w.a === selectedTerminal && w.b === id) ||
+        (w.a === id && w.b === selectedTerminal)
+      );
+
+      if (!exists) {
+        wires.push({ a: selectedTerminal, b: id, color: selectedColor });
+      }
+      selectedTerminal = null;
+      renderWires();
+      renderTerminals();
+    }
+
+    function undoWire() {
+      if (powerIsOn) powerIsOn = false;
+      wires.pop();
+      hideMsg();
+      winBar.classList.add('hidden');
+      renderParts();
+      renderWires();
+    }
+
+    function clearWires() {
+      powerIsOn = false;
+      selectedTerminal = null;
+      wires = [];
+      hideMsg();
+      winBar.classList.add('hidden');
+      renderParts();
+      renderWires();
+      renderTerminals();
+    }
+
+    function hasEdge(a, b, color = null) {
+      return wires.some(w => {
+        const matchPair = (w.a === a && w.b === b) || (w.a === b && w.b === a);
+        return color ? (matchPair && w.color === color) : matchPair;
+      });
+    }
+
+    function testPower() {
+      const lv = LEVELS[curLevel];
+
+      // 1. Check short circuits / forbidden wires
+      for (const [f1, f2] of lv.forbidden) {
+        if (hasEdge(f1, f2)) {
+          powerIsOn = false;
+          renderParts();
+          boardWrap.classList.remove('shake');
+          void boardWrap.offsetWidth;
+          boardWrap.classList.add('shake');
+          showMsg("💥 MCB TRIP! Short Circuit ho gaya. Galat terminals aapas mein jud gaye hain. Undo ya Reset karein.", "error");
+          return;
+        }
+      }
+
+      // 2. Check all required connections + color
+      let wrongColor = false;
+      let missing = false;
+      for (const req of lv.required) {
+        if (hasEdge(req.a, req.b, req.color)) {
+          continue;
+        } else if (hasEdge(req.a, req.b)) {
+          wrongColor = true;
+        } else {
+          missing = true;
+        }
+      }
+
+      if (wrongColor) {
+        showMsg("⚠️ Connection toh laga hai, par Wire Color galat hai! (Phase=Red, Neutral=Black, Earth=Green)", "warn");
+        return;
+      }
+
+      if (missing) {
+        showMsg("🔌 Abhi circuit adhoora hai! Saare zaroori terminals ko sahi color wire se jodein.", "warn");
+        return;
+      }
+
+      // 3. SUCCESS!
+      powerIsOn = true;
+      renderParts();
+      showMsg(lv.winMsg, "ok");
+
+      const nextBtn = document.getElementById('nextLevelBtn');
+      if (curLevel + 1 < LEVELS.length) {
+        nextBtn.textContent = `Agla Level Kholein (Level ${curLevel + 2}) →`;
+      } else {
+        nextBtn.textContent = "🔄 Saare Levels Poore Hue! Dobara Khelein";
+      }
+      winBar.classList.remove('hidden');
+    }
+
+    function nextLevel() {
+      if (curLevel + 1 < LEVELS.length) {
+        loadLevel(curLevel + 1);
+      } else {
+        loadLevel(0);
+      }
+    }
+
+    function showMsg(text, type) {
+      msgBox.classList.remove('hidden');
+      if (type === 'ok') {
+        msgBox.className = "mx-4 mt-2 p-2.5 rounded-xl text-xs font-semibold border text-center bg-emerald-500/15 border-emerald-500/40 text-emerald-300";
+      } else if (type === 'error') {
+        msgBox.className = "mx-4 mt-2 p-2.5 rounded-xl text-xs font-semibold border text-center bg-red-500/15 border-red-500/40 text-red-300";
+      } else {
+        msgBox.className = "mx-4 mt-2 p-2.5 rounded-xl text-xs font-semibold border text-center bg-amber-500/15 border-amber-500/40 text-amber-300";
+      }
+      msgBox.textContent = text;
+    }
+
+    function hideMsg() {
+      msgBox.classList.add('hidden');
+    }
+
+    // Start Level 1
+    loadLevel(0);
+  </script>
+</body>
+</html>
