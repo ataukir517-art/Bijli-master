@@ -531,7 +531,8 @@
       }
     ];
 
-    let curLevel = 0;
+    
+    let curLevel = parseInt(localStorage.getItem('bijli_master_level') || '0', 10);
     let selectedColor = 'red';
     let selectedTerminal = null;
     let wires = [];
@@ -570,6 +571,7 @@
 
     function loadLevel(idx) {
       curLevel = idx;
+      localStorage.setItem('bijli_master_level', curLevel);
       wires = [];
       selectedTerminal = null;
       powerIsOn = false;
