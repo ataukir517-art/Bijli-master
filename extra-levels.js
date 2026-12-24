@@ -1180,5 +1180,6 @@ LEVELS.push(
     forbidden: [['L', 'INV'], ['L', 'N'], ['L', 'E'], ['SL', 'SN'], ['AL', 'AN']],
     winMsg: "🏆 MUBARAK HO! Aapne Level 50 (Residential Master) poora kar liya! Ab Industrial 3-Phase / Motor / Star-Delta shuru hoga!"
   }
+  );
 
 
