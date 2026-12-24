@@ -638,5 +638,211 @@ LEVELS.push(
     ],
     forbidden: [['L', 'INV'], ['L', 'N'], ['INV', 'N'], ['L', 'EL'], ['INV', 'SL']],
     winMsg: "🏆 MUBARAK HO! Aapne poore 35 Levels jeet liye—ab aap asli Bijli Master ho!"
+  },
+
+    // Level 36: Kitchen Heavy Load (Cooker + Chimney + Earthing)
+  {
+    title: "Level 36: Kitchen Heavy Load — DP Switch se Cooker + Normal Switch se Chimney (Earthing zaroori).",
+    parts: [
+      { type: 'db', x: 16, y: 90, w: 76, h: 245, label: 'DB 32A' },
+      { type: 'switch', x: 135, y: 45, w: 78, h: 90, label: 'CHIM SW' },
+      { type: 'switch', x: 135, y: 205, w: 82, h: 125, label: 'DP SW' },
+      { type: 'socket', x: 280, y: 35, w: 112, h: 135, label: 'CHIMNEY' },
+      { type: 'socket', x: 280, y: 205, w: 112, h: 175, label: 'COOKER' }
+    ],
+    terminals: [
+      { id: 'L', x: 92, y: 135, label: 'L', colorHint: '#ef4444' },
+      { id: 'N', x: 92, y: 215, label: 'N', colorHint: '#9ca3af' },
+      { id: 'E', x: 92, y: 295, label: 'E', colorHint: '#22c55e' },
+      { id: 'CS1', x: 135, y: 90, label: 'IN', colorHint: '#ef4444' },
+      { id: 'CS2', x: 213, y: 90, label: 'OUT', colorHint: '#ef4444' },
+      { id: 'DL1', x: 135, y: 235, label: 'L-IN', colorHint: '#ef4444' },
+      { id: 'DL2', x: 217, y: 235, label: 'L-OUT', colorHint: '#ef4444' },
+      { id: 'DN1', x: 135, y: 295, label: 'N-IN', colorHint: '#9ca3af' },
+      { id: 'DN2', x: 217, y: 295, label: 'N-OUT', colorHint: '#9ca3af' },
+      { id: 'CL', x: 280, y: 75, label: 'L', colorHint: '#ef4444' },
+      { id: 'CN', x: 280, y: 130, label: 'N', colorHint: '#9ca3af' },
+      { id: 'KL', x: 280, y: 240, label: 'L', colorHint: '#ef4444' },
+      { id: 'KN', x: 280, y: 295, label: 'N', colorHint: '#9ca3af' },
+      { id: 'KE', x: 280, y: 350, label: 'E', colorHint: '#22c55e' }
+    ],
+    required: [
+      { a: 'L', b: 'CS1', color: 'red' },
+      { a: 'CS2', b: 'CL', color: 'red' },
+      { a: 'L', b: 'DL1', color: 'red' },
+      { a: 'DL2', b: 'KL', color: 'red' },
+      { a: 'N', b: 'CN', color: 'black' },
+      { a: 'N', b: 'DN1', color: 'black' },
+      { a: 'DN2', b: 'KN', color: 'black' },
+      { a: 'E', b: 'KE', color: 'green' }
+    ],
+    forbidden: [['L', 'N'], ['L', 'E'], ['DL1', 'DN1'], ['KL', 'KN'], ['CL', 'CN']],
+    winMsg: "✅ Kitchen Master! Cooker aur Chimney dono bilkul safe aur alag switch se ready!"
+  },
+
+  // Level 37: Bedroom AC + Stabilizer
+  {
+    title: "Level 37: Split AC Wiring — DB → DP Switch → Stabilizer → AC (Earth zaroori).",
+    parts: [
+      { type: 'db', x: 16, y: 100, w: 72, h: 220, label: 'DB 25A' },
+      { type: 'switch', x: 118, y: 120, w: 78, h: 135, label: 'DP SW' },
+      { type: 'switch', x: 222, y: 120, w: 76, h: 135, label: 'STAB' },
+      { type: 'socket', x: 320, y: 105, w: 86, h: 205, label: 'SPLIT AC' }
+    ],
+    terminals: [
+      { id: 'L', x: 88, y: 145, label: 'L', colorHint: '#ef4444' },
+      { id: 'N', x: 88, y: 215, label: 'N', colorHint: '#9ca3af' },
+      { id: 'E', x: 88, y: 285, label: 'E', colorHint: '#22c55e' },
+      { id: 'D1', x: 118, y: 155, label: 'L-I', colorHint: '#ef4444' },
+      { id: 'D2', x: 196, y: 155, label: 'L-O', colorHint: '#ef4444' },
+      { id: 'DN1', x: 118, y: 215, label: 'N-I', colorHint: '#9ca3af' },
+      { id: 'DN2', x: 196, y: 215, label: 'N-O', colorHint: '#9ca3af' },
+      { id: 'ST1', x: 222, y: 155, label: 'IN', colorHint: '#ef4444' },
+      { id: 'ST2', x: 298, y: 155, label: 'OUT', colorHint: '#facc15' },
+      { id: 'AL', x: 320, y: 155, label: 'L', colorHint: '#facc15' },
+      { id: 'AN', x: 320, y: 215, label: 'N', colorHint: '#9ca3af' },
+      { id: 'AE', x: 320, y: 285, label: 'E', colorHint: '#22c55e' }
+    ],
+    required: [
+      { a: 'L', b: 'D1', color: 'red' },
+      { a: 'D2', b: 'ST1', color: 'red' },
+      { a: 'ST2', b: 'AL', color: 'yellow' },
+      { a: 'N', b: 'DN1', color: 'black' },
+      { a: 'DN2', b: 'AN', color: 'black' },
+      { a: 'E', b: 'AE', color: 'green' }
+    ],
+    forbidden: [['L', 'N'], ['L', 'E'], ['D1', 'DN1'], ['AL', 'AN']],
+    winMsg: "✅ Shabaash! Stabilizer se AC ka output bilkul protected aur ON hai!"
+  },
+
+  // Level 38: Room Inverter + Main Changeover
+  {
+    title: "Level 38: Inverter + Main — Bulb ko Yellow (INV) se aur AC Socket ko Red (Main) se jodo.",
+    parts: [
+      { type: 'db', x: 16, y: 75, w: 78, h: 270, label: 'MAIN/INV' },
+      { type: 'switch', x: 140, y: 40, w: 78, h: 85, label: 'SW (INV)' },
+      { type: 'bulb', x: 285, y: 25, w: 98, h: 120, label: 'LED BULB' },
+      { type: 'switch', x: 140, y: 170, w: 78, h: 85, label: 'REGULATOR' },
+      { type: 'bulb', x: 285, y: 160, w: 98, h: 115, label: 'FAN (INV)' },
+      { type: 'socket', x: 285, y: 290, w: 110, h: 105, label: 'AC SOCKET' }
+    ],
+    terminals: [
+      { id: 'L', x: 94, y: 120, label: 'L', colorHint: '#ef4444' },
+      { id: 'INV', x: 94, y: 180, label: 'INV', colorHint: '#facc15' },
+      { id: 'N', x: 94, y: 245, label: 'N', colorHint: '#9ca3af' },
+      { id: 'E', x: 94, y: 310, label: 'E', colorHint: '#22c55e' },
+      { id: 'S1', x: 140, y: 80, label: 'IN', colorHint: '#facc15' },
+      { id: 'S2', x: 218, y: 80, label: 'OUT', colorHint: '#facc15' },
+      { id: 'BL', x: 285, y: 70, label: 'INV', colorHint: '#facc15' },
+      { id: 'BN', x: 285, y: 120, label: 'N', colorHint: '#9ca3af' },
+      { id: 'R1', x: 140, y: 210, label: 'IN', colorHint: '#facc15' },
+      { id: 'R2', x: 218, y: 210, label: 'OUT', colorHint: '#facc15' },
+      { id: 'FL', x: 285, y: 205, label: 'INV', colorHint: '#facc15' },
+      { id: 'FN', x: 285, y: 250, label: 'N', colorHint: '#9ca3af' },
+      { id: 'SL', x: 285, y: 315, label: 'L', colorHint: '#ef4444' },
+      { id: 'SN', x: 285, y: 345, label: 'N', colorHint: '#9ca3af' },
+      { id: 'SE', x: 285, y: 375, label: 'E', colorHint: '#22c55e' }
+    ],
+    required: [
+      { a: 'INV', b: 'S1', color: 'yellow' },
+      { a: 'S2', b: 'BL', color: 'yellow' },
+      { a: 'INV', b: 'R1', color: 'yellow' },
+      { a: 'R2', b: 'FL', color: 'yellow' },
+      { a: 'L', b: 'SL', color: 'red' },
+      { a: 'N', b: 'BN', color: 'black' },
+      { a: 'N', b: 'FN', color: 'black' },
+      { a: 'N', b: 'SN', color: 'black' },
+      { a: 'E', b: 'SE', color: 'green' }
+    ],
+    forbidden: [['L', 'INV'], ['L', 'N'], ['BL', 'BN'], ['SL', 'SN']],
+    winMsg: "✅ Ustad! Light aur Fan Inverter par aur AC Main Phase par bilkul perfect!"
+  },
+
+  // Level 39: Full Bathroom (Geyser + Exhaust + Mirror Light)
+  {
+    title: "Level 39: Full Bathroom — Geyser (DP SW), Exhaust (SW) aur Mirror Light (SW) ki wiring.",
+    parts: [
+      { type: 'db', x: 14, y: 75, w: 72, h: 270, label: 'DB' },
+      { type: 'switch', x: 125, y: 35, w: 72, h: 75, label: 'MIR SW' },
+      { type: 'bulb', x: 290, y: 25, w: 98, h: 105, label: 'MIRROR' },
+      { type: 'switch', x: 125, y: 140, w: 72, h: 75, label: 'EXH SW' },
+      { type: 'socket', x: 290, y: 145, w: 102, h: 100, label: 'EXHAUST' },
+      { type: 'switch', x: 125, y: 250, w: 78, h: 120, label: 'DP SW' },
+      { type: 'socket', x: 285, y: 265, w: 110, h: 120, label: 'GEYSER' }
+    ],
+    terminals: [
+      { id: 'L', x: 86, y: 125, label: 'L', colorHint: '#ef4444' },
+      { id: 'N', x: 86, y: 215, label: 'N', colorHint: '#9ca3af' },
+      { id: 'E', x: 86, y: 305, label: 'E', colorHint: '#22c55e' },
+      { id: 'M1', x: 125, y: 72, label: 'I', colorHint: '#ef4444' },
+      { id: 'M2', x: 197, y: 72, label: 'O', colorHint: '#ef4444' },
+      { id: 'ML', x: 290, y: 65, label: 'L', colorHint: '#ef4444' },
+      { id: 'MN', x: 290, y: 110, label: 'N', colorHint: '#9ca3af' },
+      { id: 'E1', x: 125, y: 178, label: 'I', colorHint: '#ef4444' },
+      { id: 'E2', x: 197, y: 178, label: 'O', colorHint: '#ef4444' },
+      { id: 'EL', x: 290, y: 175, label: 'L', colorHint: '#ef4444' },
+      { id: 'EN', x: 290, y: 215, label: 'N', colorHint: '#9ca3af' },
+      { id: 'DL1', x: 125, y: 280, label: 'L-I', colorHint: '#ef4444' },
+      { id: 'DL2', x: 203, y: 280, label: 'L-O', colorHint: '#ef4444' },
+      { id: 'DN1', x: 125, y: 335, label: 'N-I', colorHint: '#9ca3af' },
+      { id: 'DN2', x: 203, y: 335, label: 'N-O', colorHint: '#9ca3af' },
+      { id: 'GL', x: 285, y: 290, label: 'L', colorHint: '#ef4444' },
+      { id: 'GN', x: 285, y: 330, label: 'N', colorHint: '#9ca3af' },
+      { id: 'GE', x: 285, y: 365, label: 'E', colorHint: '#22c55e' }
+    ],
+    required: [
+      { a: 'L', b: 'M1', color: 'red' },
+      { a: 'M2', b: 'ML', color: 'red' },
+      { a: 'L', b: 'E1', color: 'red' },
+      { a: 'E2', b: 'EL', color: 'red' },
+      { a: 'L', b: 'DL1', color: 'red' },
+      { a: 'DL2', b: 'GL', color: 'red' },
+      { a: 'N', b: 'MN', color: 'black' },
+      { a: 'N', b: 'EN', color: 'black' },
+      { a: 'N', b: 'DN1', color: 'black' },
+      { a: 'DN2', b: 'GN', color: 'black' },
+      { a: 'E', b: 'GE', color: 'green' }
+    ],
+    forbidden: [['L', 'N'], ['L', 'E'], ['DL1', 'DN1'], ['GL', 'GN']],
+    winMsg: "✅ Real Site Champion! Poora Bathroom Earthing ke saath safe hai!"
+  },
+
+  // Level 40: Washing Machine + Dryer Dual Point
+  {
+    title: "Level 40: Laundry Area — Washing Machine aur Dryer dono ko alag Switch aur Earth do.",
+    parts: [
+      { type: 'db', x: 16, y: 90, w: 74, h: 240, label: 'DB 20A' },
+      { type: 'switch', x: 135, y: 65, w: 78, h: 90, label: 'WM SW' },
+      { type: 'switch', x: 135, y: 215, w: 78, h: 90, label: 'DRY SW' },
+      { type: 'socket', x: 280, y: 40, w: 112, h: 150, label: 'WASHING' },
+      { type: 'socket', x: 280, y: 215, w: 112, h: 150, label: 'DRYER' }
+    ],
+    terminals: [
+      { id: 'L', x: 90, y: 135, label: 'L', colorHint: '#ef4444' },
+      { id: 'N', x: 90, y: 210, label: 'N', colorHint: '#9ca3af' },
+      { id: 'E', x: 90, y: 285, label: 'E', colorHint: '#22c55e' },
+      { id: 'W1', x: 135, y: 110, label: 'IN', colorHint: '#ef4444' },
+      { id: 'W2', x: 213, y: 110, label: 'OUT', colorHint: '#ef4444' },
+      { id: 'D1', x: 135, y: 260, label: 'IN', colorHint: '#ef4444' },
+      { id: 'D2', x: 213, y: 260, label: 'OUT', colorHint: '#ef4444' },
+      { id: 'WL', x: 280, y: 75, label: 'L', colorHint: '#ef4444' },
+      { id: 'WN', x: 280, y: 115, label: 'N', colorHint: '#9ca3af' },
+      { id: 'WE', x: 280, y: 155, label: 'E', colorHint: '#22c55e' },
+      { id: 'DL', x: 280, y: 250, label: 'L', colorHint: '#ef4444' },
+      { id: 'DN', x: 280, y: 290, label: 'N', colorHint: '#9ca3af' },
+      { id: 'DE', x: 280, y: 330, label: 'E', colorHint: '#22c55e' }
+    ],
+    required: [
+      { a: 'L', b: 'W1', color: 'red' },
+      { a: 'W2', b: 'WL', color: 'red' },
+      { a: 'L', b: 'D1', color: 'red' },
+      { a: 'D2', b: 'DL', color: 'red' },
+      { a: 'N', b: 'WN', color: 'black' },
+      { a: 'N', b: 'DN', color: 'black' },
+      { a: 'E', b: 'WE', color: 'green' },
+      { a: 'E', b: 'DE', color: 'green' }
+    ],
+    forbidden: [['L', 'N'], ['L', 'E'], ['WL', 'WN'], ['DL', 'DN']],
+    winMsg: "✅ Shabaash! Laundry Area ke dono heavy points bilkul safe hain!"
   }
-);
+
