@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Bijli Master — Interactive Wiring Game</title>
   <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="manifest" href="manifest.webmanifest">
+  <link rel="manifest" href="manifest.webmanifest">
   <style>
     body { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
     .terminal { cursor: pointer; transition: transform 0.15s, filter 0.15s; }
@@ -23,7 +23,6 @@
 <body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col items-center justify-center p-3 font-sans">
 
   <div class="w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden">
-    
     <!-- Header -->
     <div class="flex items-center justify-between px-4 py-3 border-b border-zinc-800 bg-zinc-900/90">
       <div>
@@ -32,7 +31,7 @@
       </div>
       <div class="flex items-center gap-2">
         <span id="levelBadge" class="text-xs font-bold bg-amber-400/15 text-amber-400 border border-amber-400/30 px-2.5 py-1 rounded-full">
-          Level 1 / 3
+          Level 1 / 10
         </span>
       </div>
     </div>
@@ -64,38 +63,37 @@
     <div class="px-4 pt-3 pb-2">
       <div class="text-[11px] text-zinc-400 mb-1.5 font-medium">1. Wire Color Chuno (Phir dot par tap karo):</div>
       <div class="grid grid-cols-3 gap-2">
-        <button data-color="red" class="color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border-2 border-red-500 bg-red-500/20 text-red-200 text-xs font-bold transition">
+        <button data-color="red" class="color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border-2 border-red-500 bg-red-500/20 text-xs font-bold text-red-300">
           <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span> Phase (Red)
         </button>
-        <button data-color="black" class="color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border border-zinc-700 bg-zinc-800 text-zinc-200 text-xs font-bold transition">
+        <button data-color="black" class="color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border border-zinc-700 bg-zinc-800/80 text-xs font-medium text-zinc-300">
           <span class="w-3 h-3 rounded-full bg-zinc-950 border border-zinc-400 inline-block"></span> Neutral (Blk)
         </button>
-        <button data-color="green" class="color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border border-zinc-700 bg-zinc-800 text-emerald-300 text-xs font-bold transition">
+        <button data-color="green" class="color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border border-zinc-700 bg-zinc-800/80 text-xs font-medium text-zinc-300">
           <span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span> Earth (Grn)
         </button>
       </div>
     </div>
 
     <!-- Action Buttons -->
-    <div class="px-4 pb-4 pt-2 flex gap-2">
-      <button onclick="undoWire()" class="px-3.5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold border border-zinc-700 transition">
+    <div class="px-4 pb-3 pt-1 flex gap-2">
+      <button onclick="undoWire()" class="px-3 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 border border-zinc-700">
         ↩ Undo
       </button>
-      <button onclick="clearWires()" class="px-3.5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold border border-zinc-700 transition">
+      <button onclick="clearWires()" class="px-3 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 border border-zinc-700">
         🗑 Reset
       </button>
-      <button id="powerBtn" onclick="testPower()" class="flex-1 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 text-xs sm:text-sm font-extrabold transition shadow-lg">
+      <button onclick="testPower()" class="flex-1 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-xs shadow-lg shadow-amber-400/20">
         ⚡ Power ON Test
       </button>
     </div>
 
-    <!-- Next Level Footer (Hidden until won) -->
+    <!-- Next Level Footer -->
     <div id="winBar" class="hidden px-4 pb-4">
-      <button id="nextLevelBtn" onclick="nextLevel()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-sm font-extrabold transition">
+      <button id="nextLevelBtn" onclick="nextLevel()" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs">
         Agla Level Kholein →
       </button>
     </div>
-
   </div>
 
   <p class="text-[11px] text-zinc-500 mt-3 text-center">Tip: Ek dot par tap karein, phir doosre dot par tap karke wire jodein.</p>
@@ -103,7 +101,7 @@
   <script>
     const WIRE_HEX = {
       red: '#ef4444',
-      black: '#9ca3af', // visible dark-grey/black on dark board
+      black: '#9ca3af',
       green: '#22c55e'
     };
 
@@ -124,15 +122,13 @@
           { a: 'L', b: 'BL', color: 'red' },
           { a: 'N', b: 'BN', color: 'black' }
         ],
-        forbidden: [
-          ['L', 'N'], ['BL', 'BN'], ['L', 'BN'], ['N', 'BL']
-        ],
+        forbidden: [['L', 'N'], ['BL', 'BN'], ['L', 'BN'], ['N', 'BL']],
         winMsg: "✅ Shabaash! Bulb jal gaya! Aapne Phase aur Neutral bilkul sahi joda."
       },
       {
         title: "Level 2: Switch se Bulb control karo! (MCB → Switch → Bulb + Neutral).",
         parts: [
-          { type: 'db', x: 15, y: 80, w: 80, h: 160, label: 'DB' },
+          { type: 'db', x: 15, y: 80, w: 80, h: 160, label: 'DB / MCB' },
           { type: 'switch', x: 140, y: 55, w: 70, h: 90, label: 'SWITCH' },
           { type: 'bulb', x: 260, y: 100, w: 80, h: 120, label: 'BULB' }
         ],
@@ -149,10 +145,8 @@
           { a: 'S2', b: 'BL', color: 'red' },
           { a: 'N', b: 'BN', color: 'black' }
         ],
-        forbidden: [
-          ['L', 'N'], ['BL', 'BN'], ['L', 'BN'], ['N', 'BL'], ['S1', 'N'], ['S2', 'N']
-        ],
-        winMsg: "✅ Zabardast! Ab Switch ON/OFF se Bulb bilkul sahi chalega."
+        forbidden: [['L', 'N'], ['BL', 'BN'], ['L', 'BN'], ['N', 'BL'], ['S1', 'N'], ['S2', 'N']],
+        winMsg: "✅ Zabardast! Ab Switch ON/OFF se Bulb bilkul sahi chalega!"
       },
       {
         title: "Level 3: Socket ki poori Safety Wiring karo (Phase, Neutral + Earth).",
@@ -173,12 +167,9 @@
           { a: 'N', b: 'SN', color: 'black' },
           { a: 'E', b: 'SE', color: 'green' }
         ],
-        forbidden: [
-          ['L', 'N'], ['L', 'E'], ['L', 'SN'], ['L', 'SE'], ['N', 'SL'], ['E', 'SL']
-        ],
-        winMsg: "✅ Perfect! Earthing ke saath Socket bilkul safe aur ON hai."];
+        forbidden: [['L', 'N'], ['L', 'E'], ['L', 'SN'], ['L', 'SE'], ['N', 'SL'], ['E', 'SL']],
+        winMsg: "✅ Perfect! Earthing ke saath Socket bilkul safe aur ON hai."
       },
-            ,
       {
         title: "Level 4: 2-Way Switch (Seedhiyon wali wiring)! Dono switch ko aapas mein jodo.",
         parts: [
@@ -191,10 +182,10 @@
           { id: 'L', x: 78, y: 115, label: 'L', colorHint: '#ef4444' },
           { id: 'N', x: 78, y: 195, label: 'N', colorHint: '#9ca3af' },
           { id: 'A1', x: 130, y: 130, label: 'C1', colorHint: '#ef4444' },
-          { id: 'A2', x: 164, y: 65, label: 'L1', colorHint: '#facc15' },
-          { id: 'A3', x: 164, y: 105, label: 'L2', colorHint: '#facc15' },
-          { id: 'B1', x: 185, y: 65, label: 'L1', colorHint: '#facc15' },
-          { id: 'B2', x: 185, y: 105, label: 'L2', colorHint: '#facc15' },
+          { id: 'A2', x: 164, y: 65, label: 'L1', colorHint: '#ef4444' },
+          { id: 'A3', x: 164, y: 105, label: 'L2', colorHint: '#ef4444' },
+          { id: 'B1', x: 185, y: 65, label: 'L1', colorHint: '#ef4444' },
+          { id: 'B2', x: 185, y: 105, label: 'L2', colorHint: '#ef4444' },
           { id: 'B3', x: 253, y: 130, label: 'C2', colorHint: '#ef4444' },
           { id: 'BL', x: 274, y: 130, label: 'L', colorHint: '#ef4444' },
           { id: 'BN', x: 274, y: 195, label: 'N', colorHint: '#9ca3af' }
@@ -206,10 +197,8 @@
           { a: 'B3', b: 'BL', color: 'red' },
           { a: 'N', b: 'BN', color: 'black' }
         ],
-        forbidden: [
-          ['L', 'N'], ['BL', 'BN'], ['L', 'BN'], ['N', 'BL'], ['A2', 'N'], ['B1', 'N']
-        ],
-        winMsg: "✅ kamaal! 2-Way Switch wiring bilkul perfect hai—ab dono taraf se Bulb ON/OFF hoga!"
+        forbidden: [['L', 'N'], ['BL', 'BN'], ['L', 'BN'], ['N', 'BL'], ['A2', 'N'], ['B1', 'N']],
+        winMsg: "✅ Kamaal! 2-Way Switch wiring bilkul perfect hai—dono taraf se Bulb ON/OFF hoga!"
       },
       {
         title: "Level 5: Ceiling Fan + Regulator wiring (MCB → Regulator → Fan + Neutral).",
@@ -231,16 +220,151 @@
           { a: 'R2', b: 'FL', color: 'red' },
           { a: 'N', b: 'FN', color: 'black' }
         ],
-        forbidden: [
-          ['L', 'N'], ['FL', 'FN'], ['L', 'FN'], ['N', 'FL'], ['R1', 'N'], ['R2', 'N']
+        forbidden: [['L', 'N'], ['FL', 'FN'], ['L', 'FN'], ['N', 'FL'], ['R1', 'N'], ['R2', 'N']],
+        winMsg: "✅ Shabaash! Regulator ke saath Fan ki speed control wiring complete!"
+      },
+      {
+        title: "Level 6: Switch ke saath Safe Socket (MCB → Switch → Socket + Neutral + Earth).",
+        parts: [
+          { type: 'db', x: 10, y: 65, w: 70, h: 190, label: 'DB' },
+          { type: 'switch', x: 115, y: 40, w: 70, h: 85, label: 'SWITCH' },
+          { type: 'socket', x: 235, y: 80, w: 100, h: 160, label: 'SOCKET' }
         ],
-        winMsg: "✅ Shabaash! Regulator ke saath Fan ki speed control wiring complete!
+        terminals: [
+          { id: 'L', x: 80, y: 100, label: 'L', colorHint: '#ef4444' },
+          { id: 'N', x: 80, y: 160, label: 'N', colorHint: '#9ca3af' },
+          { id: 'E', x: 80, y: 220, label: 'E', colorHint: '#22c55e' },
+          { id: 'S1', x: 115, y: 85, label: 'IN', colorHint: '#ef4444' },
+          { id: 'S2', x: 185, y: 85, label: 'OUT', colorHint: '#ef4444' },
+          { id: 'SL', x: 235, y: 105, label: 'L', colorHint: '#ef4444' },
+          { id: 'SN', x: 235, y: 160, label: 'N', colorHint: '#9ca3af' },
+          { id: 'SE', x: 235, y: 215, label: 'E', colorHint: '#22c55e' }
+        ],
+        required: [
+          { a: 'L', b: 'S1', color: 'red' },
+          { a: 'S2', b: 'SL', color: 'red' },
+          { a: 'N', b: 'SN', color: 'black' },
+          { a: 'E', b: 'SE', color: 'green' }
+        ],
+        forbidden: [['L', 'N'], ['L', 'E'], ['S1', 'N'], ['S2', 'N'], ['L', 'SN']],
+        winMsg: "✅ Bahut badiya! Switch controlled safe Socket bilkul ready hai."
+      },
+      {
+        title: "Level 7: 2 Bulb Parallel Connection (Ek MCB se dono Bulb ko Phase & Neutral do).",
+        parts: [
+          { type: 'db', x: 12, y: 80, w: 68, h: 160, label: 'DB' },
+          { type: 'bulb', x: 135, y: 95, w: 72, h: 115, label: 'BULB 1' },
+          { type: 'bulb', x: 260, y: 95, w: 72, h: 115, label: 'BULB 2' }
+        ],
+        terminals: [
+          { id: 'L', x: 80, y: 120, label: 'L', colorHint: '#ef4444' },
+          { id: 'N', x: 80, y: 200, label: 'N', colorHint: '#9ca3af' },
+          { id: 'B1L', x: 135, y: 125, label: 'L', colorHint: '#ef4444' },
+          { id: 'B1N', x: 135, y: 195, label: 'N', colorHint: '#9ca3af' },
+          { id: 'B2L', x: 260, y: 125, label: 'L', colorHint: '#ef4444' },
+          { id: 'B2N', x: 260, y: 195, label: 'N', colorHint: '#9ca3af' }
+        ],
+        required: [
+          { a: 'L', b: 'B1L', color: 'red' },
+          { a: 'B1L', b: 'B2L', color: 'red' },
+          { a: 'N', b: 'B1N', color: 'black' },
+          { a: 'B1N', b: 'B2N', color: 'black' }
+        ],
+        forbidden: [['L', 'N'], ['B1L', 'B1N'], ['B2L', 'B2N'], ['L', 'B1N'], ['N', 'B1L']],
+        winMsg: "✅ Shandaar! Dono Bulb parallel mein barabar roshni denge."
+      },
+      {
+        title: "Level 8: Exhaust Fan + Earthing (Switch → Fan + Neutral + Earth body wire).",
+        parts: [
+          { type: 'db', x: 12, y: 65, w: 68, h: 190, label: 'DB' },
+          { type: 'switch', x: 115, y: 40, w: 68, h: 85, label: 'SWITCH' },
+          { type: 'socket', x: 235, y: 80, w: 96, h: 160, label: 'EXHAUST' }
+        ],
+        terminals: [
+          { id: 'L', x: 80, y: 100, label: 'L', colorHint: '#ef4444' },
+          { id: 'N', x: 80, y: 160, label: 'N', colorHint: '#9ca3af' },
+          { id: 'E', x: 80, y: 220, label: 'E', colorHint: '#22c55e' },
+          { id: 'S1', x: 115, y: 85, label: 'IN', colorHint: '#ef4444' },
+          { id: 'S2', x: 183, y: 85, label: 'OUT', colorHint: '#ef4444' },
+          { id: 'FL', x: 235, y: 105, label: 'L', colorHint: '#ef4444' },
+          { id: 'FN', x: 235, y: 160, label: 'N', colorHint: '#9ca3af' },
+          { id: 'FE', x: 235, y: 215, label: 'E', colorHint: '#22c55e' }
+        ],
+        required: [
+          { a: 'L', b: 'S1', color: 'red' },
+          { a: 'S2', b: 'FL', color: 'red' },
+          { a: 'N', b: 'FN', color: 'black' },
+          { a: 'E', b: 'FE', color: 'green' }
+        ],
+        forbidden: [['L', 'N'], ['L', 'E'], ['L', 'FN'], ['S1', 'E'], ['S2', 'N']],
+        winMsg: "✅ Perfect! Metal body Exhaust Fan Earthing ke saath bilkul safe hai."
+      },
+      {
+        title: "Level 9: Geyser / AC Power Point (DP Switch → Power Socket with Earthing).",
+        parts: [
+          { type: 'db', x: 12, y: 65, w: 68, h: 190, label: 'DB 20A' },
+          { type: 'switch', x: 115, y: 75, w: 72, h: 125, label: 'DP SW' },
+          { type: 'socket', x: 235, y: 80, w: 96, h: 160, label: 'AC / GYS' }
+        ],
+        terminals: [
+          { id: 'L', x: 80, y: 100, label: 'L', colorHint: '#ef4444' },
+          { id: 'N', x: 80, y: 160, label: 'N', colorHint: '#9ca3af' },
+          { id: 'E', x: 80, y: 220, label: 'E', colorHint: '#22c55e' },
+          { id: 'DL1', x: 115, y: 105, label: 'L-IN', colorHint: '#ef4444' },
+          { id: 'DL2', x: 187, y: 105, label: 'L-OUT', colorHint: '#ef4444' },
+          { id: 'DN1', x: 115, y: 160, label: 'N-IN', colorHint: '#9ca3af' },
+          { id: 'DN2', x: 187, y: 160, label: 'N-OUT', colorHint: '#9ca3af' },
+          { id: 'SL', x: 235, y: 105, label: 'L', colorHint: '#ef4444' },
+          { id: 'SN', x: 235, y: 160, label: 'N', colorHint: '#9ca3af' },
+          { id: 'SE', x: 235, y: 215, label: 'E', colorHint: '#22c55e' }
+        ],
+        required: [
+          { a: 'L', b: 'DL1', color: 'red' },
+          { a: 'DL2', b: 'SL', color: 'red' },
+          { a: 'N', b: 'DN1', color: 'black' },
+          { a: 'DN2', b: 'SN', color: 'black' },
+          { a: 'E', b: 'SE', color: 'green' }
+        ],
+        forbidden: [['L', 'N'], ['DL1', 'DN1'], ['DL2', 'DN2'], ['L', 'DN1'], ['N', 'DL1']],
+        winMsg: "✅ Ustad! DP Switch se Phase aur Neutral dono safely cut honge."
+      },
+      {
+        title: "Level 10: Room Board Master (1 Switch se Bulb + Direct Safe Socket).",
+        parts: [
+          { type: 'db', x: 10, y: 65, w: 66, h: 190, label: 'DB' },
+          { type: 'switch', x: 108, y: 35, w: 66, h: 80, label: 'SW' },
+          { type: 'bulb', x: 205, y: 30, w: 64, h: 95, label: 'BULB' },
+          { type: 'socket', x: 225, y: 145, w: 96, h: 135, label: 'SOCKET' }
+        ],
+        terminals: [
+          { id: 'L', x: 76, y: 100, label: 'L', colorHint: '#ef4444' },
+          { id: 'N', x: 76, y: 160, label: 'N', colorHint: '#9ca3af' },
+          { id: 'E', x: 76, y: 220, label: 'E', colorHint: '#22c55e' },
+          { id: 'S1', x: 108, y: 75, label: 'IN', colorHint: '#ef4444' },
+          { id: 'S2', x: 174, y: 75, label: 'OUT', colorHint: '#ef4444' },
+          { id: 'BL', x: 205, y: 75, label: 'L', colorHint: '#ef4444' },
+          { id: 'BN', x: 269, y: 105, label: 'N', colorHint: '#9ca3af' },
+          { id: 'SL', x: 225, y: 170, label: 'L', colorHint: '#ef4444' },
+          { id: 'SN', x: 225, y: 205, label: 'N', colorHint: '#9ca3af' },
+          { id: 'SE', x: 225, y: 245, label: 'E', colorHint: '#22c55e' }
+        ],
+        required: [
+          { a: 'L', b: 'S1', color: 'red' },
+          { a: 'S2', b: 'BL', color: 'red' },
+          { a: 'L', b: 'SL', color: 'red' },
+          { a: 'N', b: 'SN', color: 'black' },
+          { a: 'SN', b: 'BN', color: 'black' },
+          { a: 'E', b: 'SE', color: 'green' }
+        ],
+        forbidden: [['L', 'N'], ['L', 'E'], ['BL', 'BN'], ['SL', 'SN'], ['S1', 'N']],
+        winMsg: "🏆 Mubarak ho! Aapne Level 10 poora kar liya—ab aap asli Bijli Master ho!"
+      }
     ];
 
     let curLevel = 0;
     let selectedColor = 'red';
     let selectedTerminal = null;
-    let wires = []; // { a, b, color }
+    let wires = [];
     let powerIsOn = false;
 
     const partsLayer = document.getElementById('partsLayer');
@@ -250,19 +374,18 @@
     const winBar = document.getElementById('winBar');
     const boardWrap = document.getElementById('boardWrap');
 
-    // Color buttons
     document.querySelectorAll('.color-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         selectedColor = btn.dataset.color;
         document.querySelectorAll('.color-btn').forEach(b => {
-          b.className = "color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border border-zinc-700 bg-zinc-800 text-zinc-200 text-xs font-bold transition";
+          b.className = "color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border border-zinc-700 bg-zinc-800/80 text-xs font-medium text-zinc-300";
         });
         if (selectedColor === 'red') {
-          btn.className = "color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border-2 border-red-500 bg-red-500/20 text-red-200 text-xs font-bold transition";
+          btn.className = "color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border-2 border-red-500 bg-red-500/20 text-xs font-bold text-red-300";
         } else if (selectedColor === 'black') {
-          btn.className = "color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border-2 border-zinc-300 bg-zinc-700 text-white text-xs font-bold transition";
+          btn.className = "color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border-2 border-zinc-300 bg-zinc-700/60 text-xs font-bold text-white";
         } else {
-          btn.className = "color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border-2 border-emerald-400 bg-emerald-500/20 text-emerald-200 text-xs font-bold transition";
+          btn.className = "color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border-2 border-emerald-400 bg-emerald-500/20 text-xs font-bold text-emerald-300";
         }
       });
     });
@@ -293,64 +416,46 @@
     function renderParts() {
       partsLayer.innerHTML = '';
       const lv = LEVELS[curLevel];
-
       lv.parts.forEach(p => {
-        // Outer Box
         partsLayer.appendChild(svgEl('rect', {
           x: p.x, y: p.y, width: p.w, height: p.h, rx: 12,
           fill: '#18181b', stroke: '#3f3f46', 'stroke-width': 2
         }));
-
-        // Label
         const lbl = svgEl('text', {
           x: p.x + p.w / 2, y: p.y + 18,
-          fill: '#fbbf24', 'font-size': 10, 'font-weight': 'bold',
-          'text-anchor': 'middle'
+          fill: '#fbbf24', 'font-size': 9, 'font-weight': 'bold', 'text-anchor': 'middle'
         });
         lbl.textContent = p.label;
         partsLayer.appendChild(lbl);
 
         if (p.type === 'db') {
-          // MCB Switch visual
           partsLayer.appendChild(svgEl('rect', {
-            x: p.x + 18, y: p.y + 34, width: p.w - 36, height: 32, rx: 4,
-            fill: '#27272a', stroke: '#52525b', 'stroke-width': 1.5
-          }));
-          partsLayer.appendChild(svgEl('rect', {
-            x: p.x + 28, y: p.y + 42, width: p.w - 56, height: 14, rx: 2,
-            fill: powerIsOn ? '#22c55e' : '#ef4444'
+            x: p.x + 12, y: p.y + 34, width: p.w - 24, height: 22, rx: 4,
+            fill: powerIsOn ? '#22c55e' : '#ef4444', stroke: '#71717a', 'stroke-width': 1
           }));
         } else if (p.type === 'bulb') {
-          const cx = p.x + p.w / 2, cy = p.y + 62;
-          const bulb = svgEl('circle', {
-            cx, cy, r: 24,
+          const cx = p.x + p.w / 2;
+          const cy = p.y + p.h / 2 + 4;
+          partsLayer.appendChild(svgEl('circle', {
+            cx, cy, r: 20,
             fill: powerIsOn ? '#fde047' : '#27272a',
             stroke: powerIsOn ? '#facc15' : '#52525b',
             'stroke-width': 2.5,
             class: powerIsOn ? 'bulb-glow' : ''
-          });
-          partsLayer.appendChild(bulb);
-          partsLayer.appendChild(svgEl('rect', {
-            x: cx - 10, y: cy + 22, width: 20, height: 14, rx: 3, fill: '#52525b'
           }));
         } else if (p.type === 'switch') {
           partsLayer.appendChild(svgEl('rect', {
-            x: p.x + 16, y: p.y + 32, width: p.w - 32, height: 42, rx: 6,
+            x: p.x + 14, y: p.y + 30, width: p.w - 28, height: p.h - 42, rx: 6,
             fill: '#27272a', stroke: '#71717a', 'stroke-width': 1.5
-          }));
-          partsLayer.appendChild(svgEl('rect', {
-            x: p.x + 24, y: p.y + (powerIsOn ? 38 : 50), width: p.w - 48, height: 16, rx: 2,
-            fill: powerIsOn ? '#fbbf24' : '#52525b'
           }));
         } else if (p.type === 'socket') {
           const cx = p.x + p.w / 2;
-          // 3 pin holes
-          partsLayer.appendChild(svgEl('circle', { cx: cx, cy: p.y + 65, r: 6, fill: powerIsOn ? '#22c55e' : '#09090b', stroke: '#52525b', 'stroke-width': 2 }));
-          partsLayer.appendChild(svgEl('circle', { cx: cx - 16, cy: p.y + 98, r: 5.5, fill: powerIsOn ? '#9ca3af' : '#09090b', stroke: '#52525b', 'stroke-width': 2 }));
-          partsLayer.appendChild(svgEl('circle', { cx: cx + 16, cy: p.y + 98, r: 5.5, fill: powerIsOn ? '#ef4444' : '#09090b', stroke: '#52525b', 'stroke-width': 2 }));
+          partsLayer.appendChild(svgEl('circle', { cx, cy: p.y + 50, r: 6, fill: powerIsOn ? '#22c55e' : '#3f3f46' }));
+          partsLayer.appendChild(svgEl('circle', { cx: cx - 14, cy: p.y + 82, r: 5, fill: powerIsOn ? '#9ca3af' : '#3f3f46' }));
+          partsLayer.appendChild(svgEl('circle', { cx: cx + 14, cy: p.y + 82, r: 5, fill: powerIsOn ? '#ef4444' : '#3f3f46' }));
           const st = svgEl('text', {
-            x: cx, y: p.y + 132, fill: powerIsOn ? '#22c55e' : '#71717a',
-            'font-size': 10, 'font-weight': 'bold', 'text-anchor': 'middle'
+            x: cx, y: p.y + p.h - 14, fill: powerIsOn ? '#22c55e' : '#71717a',
+            'font-size': 9, 'font-weight': 'bold', 'text-anchor': 'middle'
           });
           st.textContent = powerIsOn ? 'POWER ON ✓' : 'OFF';
           partsLayer.appendChild(st);
@@ -361,18 +466,15 @@
     function renderWires() {
       wiresLayer.innerHTML = '';
       const lv = LEVELS[curLevel];
-      wires.forEach((w, i) => {
-        const ta = lv.terminals.find(t => t.id === w.a);
-        const tb = lv.terminals.find(t => t.id === w.b);
-        if (!ta || !tb) return;
-
-        // Slight curve so overlapping wires look natural
-        const mx = (ta.x + tb.x) / 2;
-        const my = (ta.y + tb.y) / 2 + (i % 2 === 0 ? -8 : 8);
-        const d = `M ${ta.x} ${ta.y} Q ${mx} ${my} ${tb.x} ${tb.y}`;
-
+      const byId = Object.fromEntries(lv.terminals.map(t => [t.id, t]));
+      wires.forEach(w => {
+        const t1 = byId[w.a], t2 = byId[w.b];
+        if (!t1 || !t2) return;
+        const midX = (t1.x + t2.x) / 2;
+        const midY = (t1.y + t2.y) / 2 - 12;
         wiresLayer.appendChild(svgEl('path', {
-          d, fill: 'none', stroke: WIRE_HEX[w.color], 'stroke-width': 5, class: 'wire-line'
+          d: `M ${t1.x} ${t1.y} Q ${midX} ${midY} ${t2.x} ${t2.y}`,
+          fill: 'none', stroke: WIRE_HEX[w.color], 'stroke-width': 4, class: 'wire-line'
         }));
       });
     }
@@ -381,62 +483,49 @@
       terminalsLayer.innerHTML = '';
       const lv = LEVELS[curLevel];
       lv.terminals.forEach(t => {
-        const isSel = selectedTerminal === t.id;
-        const dot = svgEl('circle', {
+        const g = svgEl('g', { class: 'terminal' + (selectedTerminal === t.id ? ' selected' : '') });
+        const circle = svgEl('circle', {
           cx: t.x, cy: t.y, r: 9,
-          fill: isSel ? '#fbbf24' : '#18181b',
-          stroke: t.colorHint, 'stroke-width': 3,
-          class: `terminal ${isSel ? 'selected' : ''}`
+          fill: selectedTerminal === t.id ? '#fbbf24' : '#09090b',
+          stroke: t.colorHint, 'stroke-width': 2.5
         });
-        dot.addEventListener('click', () => handleTerminalClick(t.id));
-        terminalsLayer.appendChild(dot);
-
-        const lbl = svgEl('text', {
-          x: t.x, y: t.y - 13,
-          fill: '#e4e4e7', 'font-size': 9, 'font-weight': 'bold', 'text-anchor': 'middle'
+        const txt = svgEl('text', {
+          x: t.x, y: t.y - 12, fill: '#e4e4e7',
+          'font-size': 8.5, 'font-weight': 'bold', 'text-anchor': 'middle'
         });
-        lbl.textContent = t.label;
-        terminalsLayer.appendChild(lbl);
+        txt.textContent = t.label;
+        g.appendChild(circle);
+        g.appendChild(txt);
+        g.addEventListener('click', () => onTerminalClick(t.id));
+        terminalsLayer.appendChild(g);
       });
     }
 
-    function handleTerminalClick(id) {
+    function onTerminalClick(id) {
       if (powerIsOn) return;
       hideMsg();
-
       if (!selectedTerminal) {
         selectedTerminal = id;
-        renderTerminals();
-        return;
-      }
-
-      if (selectedTerminal === id) {
+      } else if (selectedTerminal === id) {
         selectedTerminal = null;
-        renderTerminals();
-        return;
+      } else {
+        const exists = wires.some(w => (w.a === selectedTerminal && w.b === id) || (w.a === id && w.b === selectedTerminal));
+        if (!exists) wires.push({ a: selectedTerminal, b: id, color: selectedColor });
+        selectedTerminal = null;
       }
-
-      // Check duplicate
-      const exists = wires.some(w =>
-        (w.a === selectedTerminal && w.b === id) ||
-        (w.a === id && w.b === selectedTerminal)
-      );
-
-      if (!exists) {
-        wires.push({ a: selectedTerminal, b: id, color: selectedColor });
-      }
-      selectedTerminal = null;
       renderWires();
       renderTerminals();
     }
 
     function undoWire() {
-      if (powerIsOn) powerIsOn = false;
       wires.pop();
+      powerIsOn = false;
+      selectedTerminal = null;
       hideMsg();
       winBar.classList.add('hidden');
       renderParts();
       renderWires();
+      renderTerminals();
     }
 
     function clearWires() {
@@ -459,8 +548,6 @@
 
     function testPower() {
       const lv = LEVELS[curLevel];
-
-      // 1. Check short circuits / forbidden wires
       for (const [f1, f2] of lv.forbidden) {
         if (hasEdge(f1, f2)) {
           powerIsOn = false;
@@ -473,30 +560,23 @@
         }
       }
 
-      // 2. Check all required connections + color
       let wrongColor = false;
       let missing = false;
       for (const req of lv.required) {
-        if (hasEdge(req.a, req.b, req.color)) {
-          continue;
-        } else if (hasEdge(req.a, req.b)) {
-          wrongColor = true;
-        } else {
-          missing = true;
-        }
+        if (hasEdge(req.a, req.b, req.color)) continue;
+        else if (hasEdge(req.a, req.b)) wrongColor = true;
+        else missing = true;
       }
 
       if (wrongColor) {
         showMsg("⚠️ Connection toh laga hai, par Wire Color galat hai! (Phase=Red, Neutral=Black, Earth=Green)", "warn");
         return;
       }
-
       if (missing) {
         showMsg("🔌 Abhi circuit adhoora hai! Saare zaroori terminals ko sahi color wire se jodein.", "warn");
         return;
       }
 
-      // 3. SUCCESS!
       powerIsOn = true;
       renderParts();
       showMsg(lv.winMsg, "ok");
@@ -511,11 +591,8 @@
     }
 
     function nextLevel() {
-      if (curLevel + 1 < LEVELS.length) {
-        loadLevel(curLevel + 1);
-      } else {
-        loadLevel(0);
-      }
+      if (curLevel + 1 < LEVELS.length) loadLevel(curLevel + 1);
+      else loadLevel(0);
     }
 
     function showMsg(text, type) {
@@ -537,7 +614,8 @@
     // Start Level 1
     loadLevel(0);
   </script>
-    <button id="installBtn" style="display:none; position:fixed; bottom:16px; right:16px; background:#fbbf24; color:#09090b; font-weight:bold; border:none; padding:12px 18px; border-radius:10px; z-index:999;">
+
+  <button id="installBtn" style="display:none; position:fixed; bottom:16px; right:16px; background:#fbbf24; color:#09090b; font-weight:bold; border:none; padding:12px 18px; border-radius:10px; z-index:999;">
     📲 Install App
   </button>
   <script>
