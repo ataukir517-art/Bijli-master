@@ -844,5 +844,341 @@ LEVELS.push(
     ],
     forbidden: [['L', 'N'], ['L', 'E'], ['WL', 'WN'], ['DL', 'DN']],
     winMsg: "✅ Shabaash! Laundry Area ke dono heavy points bilkul safe hain!"
+  },
+    // Level 41: Master 1BHK (Room + Attached Bathroom: Light, Fan, AC, Geyser, Exhaust)
+  {
+    title: "Level 41: Master 1BHK — Room (Light + Fan + AC) + Attached Bathroom (Geyser + Exhaust) ek hi DB se!",
+    parts: [
+      { type: 'db', x: 12, y: 65, w: 66, h: 290, label: 'MAIN DB' },
+      { type: 'switch', x: 112, y: 20, w: 64, h: 68, label: 'LT SW' },
+      { type: 'bulb', x: 225, y: 15, w: 80, h: 78, label: 'LIGHT' },
+      { type: 'switch', x: 112, y: 100, w: 64, h: 68, label: 'REG' },
+      { type: 'bulb', x: 225, y: 98, w: 80, h: 76, label: 'FAN' },
+      { type: 'switch', x: 112, y: 185, w: 66, h: 75, label: 'AC DP' },
+      { type: 'socket', x: 322, y: 175, w: 86, h: 95, label: 'AC' },
+      { type: 'switch', x: 112, y: 275, w: 66, h: 75, label: 'EXH SW' },
+      { type: 'socket', x: 225, y: 275, w: 82, h: 95, label: 'EXHAUST' },
+      { type: 'socket', x: 322, y: 280, w: 86, h: 95, label: 'GEYSER' }
+    ],
+    terminals: [
+      { id: 'L', x: 78, y: 115, label: 'L', colorHint: '#ef4444' },
+      { id: 'N', x: 78, y: 215, label: 'N', colorHint: '#9ca3af' },
+      { id: 'E', x: 78, y: 315, label: 'E', colorHint: '#22c55e' },
+      { id: 'LS1', x: 112, y: 54, label: 'I', colorHint: '#ef4444' },
+      { id: 'LS2', x: 176, y: 54, label: 'O', colorHint: '#ef4444' },
+      { id: 'LL', x: 225, y: 40, label: 'L', colorHint: '#ef4444' },
+      { id: 'LN', x: 225, y: 74, label: 'N', colorHint: '#9ca3af' },
+      { id: 'RS1', x: 112, y: 134, label: 'I', colorHint: '#ef4444' },
+      { id: 'RS2', x: 176, y: 134, label: 'O', colorHint: '#ef4444' },
+      { id: 'FL', x: 225, y: 122, label: 'L', colorHint: '#ef4444' },
+      { id: 'FN', x: 225, y: 156, label: 'N', colorHint: '#9ca3af' },
+      { id: 'AD1', x: 112, y: 210, label: 'L-I', colorHint: '#ef4444' },
+      { id: 'AD2', x: 178, y: 210, label: 'L-O', colorHint: '#ef4444' },
+      { id: 'AL', x: 322, y: 200, label: 'L', colorHint: '#ef4444' },
+      { id: 'AN', x: 322, y: 228, label: 'N', colorHint: '#9ca3af' },
+      { id: 'AE', x: 322, y: 256, label: 'E', colorHint: '#22c55e' },
+      { id: 'ES1', x: 112, y: 312, label: 'I', colorHint: '#ef4444' },
+      { id: 'ES2', x: 178, y: 312, label: 'O', colorHint: '#ef4444' },
+      { id: 'EL', x: 225, y: 300, label: 'L', colorHint: '#ef4444' },
+      { id: 'EN', x: 225, y: 335, label: 'N', colorHint: '#9ca3af' },
+      { id: 'GL', x: 322, y: 305, label: 'L', colorHint: '#ef4444' },
+      { id: 'GN', x: 322, y: 332, label: 'N', colorHint: '#9ca3af' },
+      { id: 'GE', x: 322, y: 358, label: 'E', colorHint: '#22c55e' }
+    ],
+    required: [
+      { a: 'L', b: 'LS1', color: 'red' }, { a: 'LS2', b: 'LL', color: 'red' },
+      { a: 'L', b: 'RS1', color: 'red' }, { a: 'RS2', b: 'FL', color: 'red' },
+      { a: 'L', b: 'AD1', color: 'red' }, { a: 'AD2', b: 'AL', color: 'red' },
+      { a: 'L', b: 'ES1', color: 'red' }, { a: 'ES2', b: 'EL', color: 'red' },
+      { a: 'L', b: 'GL', color: 'red' },
+      { a: 'N', b: 'LN', color: 'black' }, { a: 'N', b: 'FN', color: 'black' },
+      { a: 'N', b: 'AN', color: 'black' }, { a: 'N', b: 'EN', color: 'black' },
+      { a: 'N', b: 'GN', color: 'black' },
+      { a: 'E', b: 'AE', color: 'green' }, { a: 'E', b: 'GE', color: 'green' }
+    ],
+    forbidden: [['L', 'N'], ['L', 'E'], ['AL', 'AN'], ['GL', 'GN']],
+    winMsg: "🔥 Wah! Poora 1BHK Room + Bathroom (Light, Fan, AC, Geyser, Exhaust) bilkul safe aur ON!"
+  },
+
+  // Level 42: Staircase 3-Way (2-Way + Intermediate Switch)
+  {
+    title: "Level 42: 3-Floor Staircase — 2-Way SW1 + Intermediate + 2-Way SW2 se 1 Light control karo.",
+    parts: [
+      { type: 'db', x: 14, y: 120, w: 66, h: 185, label: 'DB' },
+      { type: 'switch', x: 105, y: 40, w: 68, h: 88, label: 'SW-1' },
+      { type: 'switch', x: 205, y: 40, w: 72, h: 88, label: 'INTER' },
+      { type: 'switch', x: 310, y: 40, w: 68, h: 88, label: 'SW-2' },
+      { type: 'bulb', x: 280, y: 210, w: 96, h: 125, label: 'STAIR LT' }
+    ],
+    terminals: [
+      { id: 'L', x: 80, y: 165, label: 'L', colorHint: '#ef4444' },
+      { id: 'N', x: 80, y: 265, label: 'N', colorHint: '#9ca3af' },
+      { id: 'A1', x: 105, y: 85, label: 'C', colorHint: '#ef4444' },
+      { id: 'A2', x: 173, y: 65, label: 'L1', colorHint: '#facc15' },
+      { id: 'A3', x: 173, y: 105, label: 'L2', colorHint: '#facc15' },
+      { id: 'I1', x: 205, y: 65, label: 'I1', colorHint: '#facc15' },
+      { id: 'I2', x: 205, y: 105, label: 'I2', colorHint: '#facc15' },
+      { id: 'I3', x: 277, y: 65, label: 'O1', colorHint: '#facc15' },
+      { id: 'I4', x: 277, y: 105, label: 'O2', colorHint: '#facc15' },
+      { id: 'B1', x: 310, y: 65, label: 'L1', colorHint: '#facc15' },
+      { id: 'B2', x: 310, y: 105, label: 'L2', colorHint: '#facc15' },
+      { id: 'B3', x: 344, y: 128, label: 'C', colorHint: '#ef4444' },
+      { id: 'BL', x: 280, y: 245, label: 'L', colorHint: '#ef4444' },
+      { id: 'BN', x: 280, y: 300, label: 'N', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'L', b: 'A1', color: 'red' },
+      { a: 'A2', b: 'I1', color: 'yellow' }, { a: 'A3', b: 'I2', color: 'yellow' },
+      { a: 'I3', b: 'B1', color: 'yellow' }, { a: 'I4', b: 'B2', color: 'yellow' },
+      { a: 'B3', b: 'BL', color: 'red' }, { a: 'N', b: 'BN', color: 'black' }
+    ],
+    forbidden: [['L', 'N'], ['BL', 'BN'], ['A2', 'N']],
+    winMsg: "✅ Ustad! Ab 3 alag floor se ek hi staircase light ON/OFF hogi!"
+  },
+
+  // Level 43: Kitchen Trio (Fridge + Microwave + RO Purifier)
+  {
+    title: "Level 43: Kitchen Trio — Fridge, Microwave aur RO Purifier (teeno ko Earth zaroori).",
+    parts: [
+      { type: 'db', x: 14, y: 80, w: 70, h: 260, label: 'DB 20A' },
+      { type: 'switch', x: 122, y: 35, w: 70, h: 75, label: 'FRDG SW' },
+      { type: 'switch', x: 122, y: 145, w: 70, h: 75, label: 'MICRO SW' },
+      { type: 'switch', x: 122, y: 255, w: 70, h: 75, label: 'RO SW' },
+      { type: 'socket', x: 280, y: 20, w: 112, h: 112, label: 'FRIDGE' },
+      { type: 'socket', x: 280, y: 148, w: 112, h: 112, label: 'MICROWAVE' },
+      { type: 'socket', x: 280, y: 276, w: 112, h: 112, label: 'RO WATER' }
+    ],
+    terminals: [
+      { id: 'L', x: 84, y: 130, label: 'L', colorHint: '#ef4444' },
+      { id: 'N', x: 84, y: 210, label: 'N', colorHint: '#9ca3af' },
+      { id: 'E', x: 84, y: 290, label: 'E', colorHint: '#22c55e' },
+      { id: 'F1', x: 122, y: 72, label: 'I', colorHint: '#ef4444' }, { id: 'F2', x: 192, y: 72, label: 'O', colorHint: '#ef4444' },
+      { id: 'M1', x: 122, y: 182, label: 'I', colorHint: '#ef4444' }, { id: 'M2', x: 192, y: 182, label: 'O', colorHint: '#ef4444' },
+      { id: 'R1', x: 122, y: 292, label: 'I', colorHint: '#ef4444' }, { id: 'R2', x: 192, y: 292, label: 'O', colorHint: '#ef4444' },
+      { id: 'FL', x: 280, y: 48, label: 'L', colorHint: '#ef4444' }, { id: 'FN', x: 280, y: 78, label: 'N', colorHint: '#9ca3af' }, { id: 'FE', x: 280, y: 108, label: 'E', colorHint: '#22c55e' },
+      { id: 'ML', x: 280, y: 176, label: 'L', colorHint: '#ef4444' }, { id: 'MN', x: 280, y: 206, label: 'N', colorHint: '#9ca3af' }, { id: 'ME', x: 280, y: 236, label: 'E', colorHint: '#22c55e' },
+      { id: 'RL', x: 280, y: 304, label: 'L', colorHint: '#ef4444' }, { id: 'RN', x: 280, y: 334, label: 'N', colorHint: '#9ca3af' }, { id: 'RE', x: 280, y: 364, label: 'E', colorHint: '#22c55e' }
+    ],
+    required: [
+      { a: 'L', b: 'F1', color: 'red' }, { a: 'F2', b: 'FL', color: 'red' },
+      { a: 'L', b: 'M1', color: 'red' }, { a: 'M2', b: 'ML', color: 'red' },
+      { a: 'L', b: 'R1', color: 'red' }, { a: 'R2', b: 'RL', color: 'red' },
+      { a: 'N', b: 'FN', color: 'black' }, { a: 'N', b: 'MN', color: 'black' }, { a: 'N', b: 'RN', color: 'black' },
+      { a: 'E', b: 'FE', color: 'green' }, { a: 'E', b: 'ME', color: 'green' }, { a: 'E', b: 'RE', color: 'green' }
+    ],
+    forbidden: [['L', 'N'], ['L', 'E'], ['FL', 'FN'], ['ML', 'MN']],
+    winMsg: "✅ Shabaash! Fridge, Microwave aur RO teeno Earthing ke saath ready!"
+  },
+
+  // Level 44: Water Pump + Overhead Tank Float Switch
+  {
+    title: "Level 44: Auto Water Pump — DB → Float Switch → Pump Motor (Tank full hone par auto OFF).",
+    parts: [
+      { type: 'db', x: 16, y: 100, w: 74, h: 220, label: 'DB 16A' },
+      { type: 'switch', x: 135, y: 55, w: 80, h: 90, label: 'MAIN SW' },
+      { type: 'switch', x: 135, y: 205, w: 80, h: 90, label: 'FLOAT SW' },
+      { type: 'socket', x: 280, y: 115, w: 112, h: 190, label: 'WATER PUMP' }
+    ],
+    terminals: [
+      { id: 'L', x: 90, y: 145, label: 'L', colorHint: '#ef4444' },
+      { id: 'N', x: 90, y: 215, label: 'N', colorHint: '#9ca3af' },
+      { id: 'E', x: 90, y: 285, label: 'E', colorHint: '#22c55e' },
+      { id: 'S1', x: 135, y: 100, label: 'IN', colorHint: '#ef4444' }, { id: 'S2', x: 215, y: 100, label: 'OUT', colorHint: '#ef4444' },
+      { id: 'F1', x: 135, y: 250, label: 'IN', colorHint: '#ef4444' }, { id: 'F2', x: 215, y: 250, label: 'OUT', colorHint: '#facc15' },
+      { id: 'PL', x: 280, y: 155, label: 'L', colorHint: '#facc15' },
+      { id: 'PN', x: 280, y: 215, label: 'N', colorHint: '#9ca3af' },
+      { id: 'PE', x: 280, y: 275, label: 'E', colorHint: '#22c55e' }
+    ],
+    required: [
+      { a: 'L', b: 'S1', color: 'red' },
+      { a: 'S2', b: 'F1', color: 'red' },
+      { a: 'F2', b: 'PL', color: 'yellow' },
+      { a: 'N', b: 'PN', color: 'black' },
+      { a: 'E', b: 'PE', color: 'green' }
+    ],
+    forbidden: [['L', 'N'], ['PL', 'PN'], ['L', 'E']],
+    winMsg: "✅ Perfect! Ab Float Switch ke saath tanki kabhi overflow nahi hogi!"
+  },
+
+  // Level 45: Outdoor Gate Lights + Motion Sensor
+  {
+    title: "Level 45: Smart Gate Lights — Sensor se dono outdoor lights ek saath control karo.",
+    parts: [
+      { type: 'db', x: 16, y: 110, w: 72, h: 205, label: 'DB' },
+      { type: 'switch', x: 125, y: 115, w: 78, h: 120, label: 'SENSOR' },
+      { type: 'bulb', x: 280, y: 40, w: 102, h: 125, label: 'GATE LT 1' },
+      { type: 'bulb', x: 280, y: 215, w: 102, h: 125, label: 'GATE LT 2' }
+    ],
+    terminals: [
+      { id: 'L', x: 88, y: 155, label: 'L', colorHint: '#ef4444' },
+      { id: 'N', x: 88, y: 255, label: 'N', colorHint: '#9ca3af' },
+      { id: 'SL', x: 125, y: 145, label: 'L', colorHint: '#ef4444' },
+      { id: 'SN', x: 125, y: 205, label: 'N', colorHint: '#9ca3af' },
+      { id: 'SO', x: 203, y: 175, label: 'OUT', colorHint: '#facc15' },
+      { id: 'L1', x: 280, y: 80, label: 'L', colorHint: '#facc15' }, { id: 'N1', x: 280, y: 130, label: 'N', colorHint: '#9ca3af' },
+      { id: 'L2', x: 280, y: 255, label: 'L', colorHint: '#facc15' }, { id: 'N2', x: 280, y: 305, label: 'N', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'L', b: 'SL', color: 'red' }, { a: 'N', b: 'SN', color: 'black' },
+      { a: 'SO', b: 'L1', color: 'yellow' }, { a: 'L1', b: 'L2', color: 'yellow' },
+      { a: 'N', b: 'N1', color: 'black' }, { a: 'N1', b: 'N2', color: 'black' }
+    ],
+    forbidden: [['L', 'N'], ['L1', 'N1'], ['L2', 'N2']],
+    winMsg: "✅ Smart Home Expert! Motion Sensor se dono Gate Lights chalengi!"
+  },
+
+  // Level 46: TV Unit + Soundbar + Set-Top Box (Inverter Backup)
+  {
+    title: "Level 46: Living Room TV Unit — Teeno points ko Inverter (Yellow) + Neutral + Earth do.",
+    parts: [
+      { type: 'db', x: 14, y: 90, w: 72, h: 245, label: 'INV DB' },
+      { type: 'switch', x: 122, y: 145, w: 74, h: 110, label: 'UNIT SW' },
+      { type: 'socket', x: 280, y: 30, w: 112, h: 105, label: 'SMART TV' },
+      { type: 'socket', x: 280, y: 155, w: 112, h: 105, label: 'SOUNDBAR' },
+      { type: 'socket', x: 280, y: 280, w: 112, h: 105, label: 'SET-TOP' }
+    ],
+    terminals: [
+      { id: 'INV', x: 86, y: 135, label: 'INV', colorHint: '#facc15' },
+      { id: 'N', x: 86, y: 215, label: 'N', colorHint: '#9ca3af' },
+      { id: 'E', x: 86, y: 295, label: 'E', colorHint: '#22c55e' },
+      { id: 'S1', x: 122, y: 200, label: 'IN', colorHint: '#facc15' },
+      { id: 'S2', x: 196, y: 200, label: 'OUT', colorHint: '#facc15' },
+      { id: 'TL', x: 280, y: 58, label: 'INV', colorHint: '#facc15' }, { id: 'TN', x: 280, y: 88, label: 'N', colorHint: '#9ca3af' }, { id: 'TE', x: 280, y: 118, label: 'E', colorHint: '#22c55e' },
+      { id: 'BL', x: 280, y: 183, label: 'INV', colorHint: '#facc15' }, { id: 'BN', x: 280, y: 213, label: 'N', colorHint: '#9ca3af' }, { id: 'BE', x: 280, y: 243, label: 'E', colorHint: '#22c55e' },
+      { id: 'CL', x: 280, y: 308, label: 'INV', colorHint: '#facc15' }, { id: 'CN', x: 280, y: 338, label: 'N', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'INV', b: 'S1', color: 'yellow' },
+      { a: 'S2', b: 'TL', color: 'yellow' }, { a: 'S2', b: 'BL', color: 'yellow' }, { a: 'S2', b: 'CL', color: 'yellow' },
+      { a: 'N', b: 'TN', color: 'black' }, { a: 'N', b: 'BN', color: 'black' }, { a: 'N', b: 'CN', color: 'black' },
+      { a: 'E', b: 'TE', color: 'green' }, { a: 'E', b: 'BE', color: 'green' }
+    ],
+    forbidden: [['INV', 'N'], ['TL', 'TN'], ['BL', 'BN']],
+    winMsg: "✅ Shandaar! Light jane par bhi TV aur WiFi/Set-top chalta rahega!"
+  },
+
+  // Level 47: Master Bedside Dual Control (Fan + Light 2-Way)
+  {
+    title: "Level 47: Bedside Master Control — Night Lamp + Ceiling Light dono 1 Switch se.",
+    parts: [
+      { type: 'db', x: 16, y: 110, w: 72, h: 205, label: 'DB' },
+      { type: 'switch', x: 125, y: 55, w: 78, h: 85, label: 'DOOR SW' },
+      { type: 'switch', x: 125, y: 220, w: 78, h: 85, label: 'BED SW' },
+      { type: 'bulb', x: 280, y: 40, w: 100, h: 125, label: 'CEILING LT' },
+      { type: 'bulb', x: 280, y: 215, w: 100, h: 125, label: 'NIGHT LAMP' }
+    ],
+    terminals: [
+      { id: 'L', x: 88, y: 155, label: 'L', colorHint: '#ef4444' },
+      { id: 'N', x: 88, y: 255, label: 'N', colorHint: '#9ca3af' },
+      { id: 'D1', x: 125, y: 98, label: 'I', colorHint: '#ef4444' }, { id: 'D2', x: 203, y: 98, label: 'O', colorHint: '#ef4444' },
+      { id: 'B1', x: 125, y: 262, label: 'I', colorHint: '#ef4444' }, { id: 'B2', x: 203, y: 262, label: 'O', colorHint: '#ef4444' },
+      { id: 'CL', x: 280, y: 80, label: 'L', colorHint: '#ef4444' }, { id: 'CN', x: 280, y: 130, label: 'N', colorHint: '#9ca3af' },
+      { id: 'NL', x: 280, y: 255, label: 'L', colorHint: '#ef4444' }, { id: 'NN', x: 280, y: 305, label: 'N', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'L', b: 'D1', color: 'red' }, { a: 'D2', b: 'CL', color: 'red' },
+      { a: 'L', b: 'B1', color: 'red' }, { a: 'B2', b: 'NL', color: 'red' },
+      { a: 'N', b: 'CN', color: 'black' }, { a: 'N', b: 'NN', color: 'black' }
+    ],
+    forbidden: [['L', 'N'], ['CL', 'CN'], ['NL', 'NN']],
+    winMsg: "✅ Comfortable & Safe! Bedroom Door aur Bedside wiring complete!"
+  },
+
+  // Level 48: Balcony Area (Waterproof Socket + Wall Light + Exhaust)
+  {
+    title: "Level 48: Balcony Wiring — Waterproof Socket (Earth) + Wall Light (Switch).",
+    parts: [
+      { type: 'db', x: 16, y: 95, w: 74, h: 235, label: 'ELCB DB' },
+      { type: 'switch', x: 130, y: 55, w: 78, h: 85, label: 'LT SW' },
+      { type: 'bulb', x: 280, y: 35, w: 108, h: 125, label: 'WALL LT' },
+      { type: 'switch', x: 130, y: 220, w: 78, h: 85, label: 'WP SW' },
+      { type: 'socket', x: 280, y: 195, w: 112, h: 165, label: 'WP SOCKET' }
+    ],
+    terminals: [
+      { id: 'L', x: 90, y: 140, label: 'L', colorHint: '#ef4444' },
+      { id: 'N', x: 90, y: 215, label: 'N', colorHint: '#9ca3af' },
+      { id: 'E', x: 90, y: 290, label: 'E', colorHint: '#22c55e' },
+      { id: 'S1', x: 130, y: 98, label: 'I', colorHint: '#ef4444' }, { id: 'S2', x: 208, y: 98, label: 'O', colorHint: '#ef4444' },
+      { id: 'LL', x: 280, y: 78, label: 'L', colorHint: '#ef4444' }, { id: 'LN', x: 280, y: 130, label: 'N', colorHint: '#9ca3af' },
+      { id: 'W1', x: 130, y: 262, label: 'I', colorHint: '#ef4444' }, { id: 'W2', x: 208, y: 262, label: 'O', colorHint: '#ef4444' },
+      { id: 'WL', x: 280, y: 230, label: 'L', colorHint: '#ef4444' }, { id: 'WN', x: 280, y: 278, label: 'N', colorHint: '#9ca3af' }, { id: 'WE', x: 280, y: 325, label: 'E', colorHint: '#22c55e' }
+    ],
+    required: [
+      { a: 'L', b: 'S1', color: 'red' }, { a: 'S2', b: 'LL', color: 'red' },
+      { a: 'L', b: 'W1', color: 'red' }, { a: 'W2', b: 'WL', color: 'red' },
+      { a: 'N', b: 'LN', color: 'black' }, { a: 'N', b: 'WN', color: 'black' },
+      { a: 'E', b: 'WE', color: 'green' }
+    ],
+    forbidden: [['L', 'N'], ['L', 'E'], ['WL', 'WN']],
+    winMsg: "✅ Shabaash! Outdoor Balcony point barish aur shock se bilkul safe hai!"
+  },
+
+  // Level 49: Dual Split AC with Separate DP Switches
+  {
+    title: "Level 49: Dual AC Circuit — AC-1 aur AC-2 dono ko alag-alag DP Switch + Earth do.",
+    parts: [
+      { type: 'db', x: 14, y: 80, w: 72, h: 260, label: 'DB 32A' },
+      { type: 'switch', x: 122, y: 40, w: 78, h: 120, label: 'AC1 DP' },
+      { type: 'switch', x: 122, y: 220, w: 78, h: 120, label: 'AC2 DP' },
+      { type: 'socket', x: 280, y: 30, w: 112, h: 140, label: 'AC 1 (HALL)' },
+      { type: 'socket', x: 280, y: 210, w: 112, h: 140, label: 'AC 2 (BED)' }
+    ],
+    terminals: [
+      { id: 'L', x: 86, y: 125, label: 'L', colorHint: '#ef4444' },
+      { id: 'N', x: 86, y: 210, label: 'N', colorHint: '#9ca3af' },
+      { id: 'E', x: 86, y: 295, label: 'E', colorHint: '#22c55e' },
+      { id: 'A1I', x: 122, y: 72, label: 'L-I', colorHint: '#ef4444' }, { id: 'A1O', x: 200, y: 72, label: 'L-O', colorHint: '#ef4444' },
+      { id: 'A1NI', x: 122, y: 125, label: 'N-I', colorHint: '#9ca3af' }, { id: 'A1NO', x: 200, y: 125, label: 'N-O', colorHint: '#9ca3af' },
+      { id: 'A2I', x: 122, y: 252, label: 'L-I', colorHint: '#ef4444' }, { id: 'A2O', x: 200, y: 252, label: 'L-O', colorHint: '#ef4444' },
+      { id: 'A2NI', x: 122, y: 305, label: 'N-I', colorHint: '#9ca3af' }, { id: 'A2NO', x: 200, y: 305, label: 'N-O', colorHint: '#9ca3af' },
+      { id: 'L1', x: 280, y: 65, label: 'L', colorHint: '#ef4444' }, { id: 'N1', x: 280, y: 100, label: 'N', colorHint: '#9ca3af' }, { id: 'E1', x: 280, y: 135, label: 'E', colorHint: '#22c55e' },
+      { id: 'L2', x: 280, y: 245, label: 'L', colorHint: '#ef4444' }, { id: 'N2', x: 280, y: 280, label: 'N', colorHint: '#9ca3af' }, { id: 'E2', x: 280, y: 315, label: 'E', colorHint: '#22c55e' }
+    ],
+    required: [
+      { a: 'L', b: 'A1I', color: 'red' }, { a: 'A1O', b: 'L1', color: 'red' },
+      { a: 'N', b: 'A1NI', color: 'black' }, { a: 'A1NO', b: 'N1', color: 'black' },
+      { a: 'E', b: 'E1', color: 'green' },
+      { a: 'L', b: 'A2I', color: 'red' }, { a: 'A2O', b: 'L2', color: 'red' },
+      { a: 'N', b: 'A2NI', color: 'black' }, { a: 'A2NO', b: 'N2', color: 'black' },
+      { a: 'E', b: 'E2', color: 'green' }
+    ],
+    forbidden: [['L', 'N'], ['L', 'E'], ['L1', 'N1'], ['L2', 'N2']],
+    winMsg: "✅ Pro Electrician! Dono ACs alag DP switches se safely controlled hain!"
+  },
+
+  // Level 50: Residential Grand Finale — Full House Main DB
+  {
+    title: "Level 50 (FINALE): Full House DB — Lighting (INV), Power Sockets (Main), aur Heavy AC/Geyser (DP)!",
+    parts: [
+      { type: 'db', x: 14, y: 65, w: 76, h: 290, label: 'HOUSE DB' },
+      { type: 'switch', x: 125, y: 35, w: 76, h: 78, label: 'LT SW' },
+      { type: 'bulb', x: 280, y: 25, w: 112, h: 100, label: 'HALL LIGHT' },
+      { type: 'socket', x: 280, y: 150, w: 112, h: 110, label: 'SOCKETS' },
+      { type: 'switch', x: 125, y: 245, w: 78, h: 115, label: 'MAIN DP' },
+      { type: 'socket', x: 280, y: 280, w: 112, h: 110, label: 'AC/GEYSER' }
+    ],
+    terminals: [
+      { id: 'L', x: 90, y: 110, label: 'L', colorHint: '#ef4444' },
+      { id: 'INV', x: 90, y: 170, label: 'INV', colorHint: '#facc15' },
+      { id: 'N', x: 90, y: 240, label: 'N', colorHint: '#9ca3af' },
+      { id: 'E', x: 90, y: 315, label: 'E', colorHint: '#22c55e' },
+      { id: 'S1', x: 125, y: 74, label: 'I', colorHint: '#facc15' }, { id: 'S2', x: 201, y: 74, label: 'O', colorHint: '#facc15' },
+      { id: 'HL', x: 280, y: 55, label: 'INV', colorHint: '#facc15' }, { id: 'HN', x: 280, y: 95, label: 'N', colorHint: '#9ca3af' },
+      { id: 'SL', x: 280, y: 178, label: 'L', colorHint: '#ef4444' }, { id: 'SN', x: 280, y: 208, label: 'N', colorHint: '#9ca3af' }, { id: 'SE', x: 280, y: 238, label: 'E', colorHint: '#22c55e' },
+      { id: 'D1', x: 125, y: 275, label: 'L-I', colorHint: '#ef4444' }, { id: 'D2', x: 203, y: 275, label: 'L-O', colorHint: '#ef4444' },
+      { id: 'DN1', x: 125, y: 330, label: 'N-I', colorHint: '#9ca3af' }, { id: 'DN2', x: 203, y: 330, label: 'N-O', colorHint: '#9ca3af' },
+      { id: 'AL', x: 280, y: 308, label: 'L', colorHint: '#ef4444' }, { id: 'AN', x: 280, y: 338, label: 'N', colorHint: '#9ca3af' }, { id: 'AE', x: 280, y: 368, label: 'E', colorHint: '#22c55e' }
+    ],
+    required: [
+      { a: 'INV', b: 'S1', color: 'yellow' }, { a: 'S2', b: 'HL', color: 'yellow' },
+      { a: 'L', b: 'SL', color: 'red' },
+      { a: 'L', b: 'D1', color: 'red' }, { a: 'D2', b: 'AL', color: 'red' },
+      { a: 'N', b: 'HN', color: 'black' }, { a: 'N', b: 'SN', color: 'black' },
+      { a: 'N', b: 'DN1', color: 'black' }, { a: 'DN2', b: 'AN', color: 'black' },
+      { a: 'E', b: 'SE', color: 'green' }, { a: 'E', b: 'AE', color: 'green' }
+    ],
+    forbidden: [['L', 'INV'], ['L', 'N'], ['L', 'E'], ['SL', 'SN'], ['AL', 'AN']],
+    winMsg: "🏆 MUBARAK HO! Aapne Level 50 (Residential Master) poora kar liya! Ab Industrial 3-Phase / Motor / Star-Delta shuru hoga!"
   }
+
 
