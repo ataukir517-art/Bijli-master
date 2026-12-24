@@ -2009,7 +2009,7 @@ LEVELS.push(
     ],
     forbidden: [['SA1', 'DA1'], ['T16', 'DA1'], ['T18', 'SA1']],
     winMsg: "🏆👑 CONGRATULATIONS! Phase 2 (Level 80) poora hua! Ab VFD, PLC, Transformer, Solar aur ATS (Levels 81–100) ki baari!"
-  }
+  },
   // Level 81: Step-Down Transformer (11kV Delta → 415V Star + Neutral Earthing)
   {
     title: "Level 81: Substation Trafo — HV Primary (R-Y-B) aur LV Secondary (R-Y-B-N) jodo + Neutral ko Earth (PE) karo!",
