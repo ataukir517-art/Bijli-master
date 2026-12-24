@@ -20,9 +20,9 @@
     .bulb-glow { filter: drop-shadow(0 0 22px #fde047) drop-shadow(0 0 40px #facc15); }
   </style>
 </head>
-<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col items-center justify-center p-3 font-sans">
+<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col items-center justify-center p-2 sm:p-4 font-sans">
 
-  <div class="w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden">
+  <div class="w-full max-w-lg bg-zinc-900 border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden">
     <!-- Header -->
     <div class="flex items-center justify-between px-4 py-3 border-b border-zinc-800 bg-zinc-900/90">
       <div>
@@ -31,7 +31,7 @@
       </div>
       <div class="flex items-center gap-2">
         <span id="levelBadge" class="text-xs font-bold bg-amber-400/15 text-amber-400 border border-amber-400/30 px-2.5 py-1 rounded-full">
-          Level 1 / 10
+          Level 1 / 15
         </span>
       </div>
     </div>
@@ -41,15 +41,15 @@
       <p id="taskText" class="text-xs sm:text-sm text-zinc-200 font-medium leading-snug"></p>
     </div>
 
-    <!-- Interactive Board (SVG) -->
+    <!-- Interactive Board (Bigger SVG: 420x420 for clear spacing) -->
     <div id="boardWrap" class="relative bg-zinc-950 p-2">
-      <svg id="board" viewBox="0 0 360 320" class="w-full h-auto rounded-xl border border-zinc-800 bg-[#0d1117]">
+      <svg id="board" viewBox="0 0 420 420" class="w-full h-auto rounded-xl border border-zinc-800 bg-[#0d1117]">
         <defs>
-          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1f2937" stroke-width="0.6"/>
+          <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse">
+            <path d="M 21 0 L 0 0 0 21" fill="none" stroke="#1f2937" stroke-width="0.6"/>
           </pattern>
         </defs>
-        <rect width="360" height="320" fill="url(#grid)" />
+        <rect width="420" height="420" fill="url(#grid)" />
         <g id="partsLayer"></g>
         <g id="wiresLayer"></g>
         <g id="terminalsLayer"></g>
@@ -59,18 +59,21 @@
     <!-- Feedback Box -->
     <div id="msgBox" class="hidden mx-4 mt-2 p-2.5 rounded-xl text-xs font-medium border text-center"></div>
 
-    <!-- Wire Color Selector -->
+    <!-- Wire Color Selector (4 Colors) -->
     <div class="px-4 pt-3 pb-2">
       <div class="text-[11px] text-zinc-400 mb-1.5 font-medium">1. Wire Color Chuno (Phir dot par tap karo):</div>
-      <div class="grid grid-cols-3 gap-2">
-        <button data-color="red" class="color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border-2 border-red-500 bg-red-500/20 text-xs font-bold text-red-300">
-          <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span> Phase (Red)
+      <div class="grid grid-cols-4 gap-1.5">
+        <button data-color="red" class="color-btn flex items-center justify-center gap-1 py-2 rounded-xl border-2 border-red-500 bg-red-500/20 text-[11px] font-bold text-red-300">
+          <span class="w-2.5 h-2.5 rounded-full bg-red-500 inline-block"></span> Phase (R)
         </button>
-        <button data-color="black" class="color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border border-zinc-700 bg-zinc-800/80 text-xs font-medium text-zinc-300">
-          <span class="w-3 h-3 rounded-full bg-zinc-950 border border-zinc-400 inline-block"></span> Neutral (Blk)
+        <button data-color="yellow" class="color-btn flex items-center justify-center gap-1 py-2 rounded-xl border border-zinc-700 bg-zinc-800/80 text-[11px] font-medium text-zinc-300">
+          <span class="w-2.5 h-2.5 rounded-full bg-yellow-400 inline-block"></span> Inv / (Y)
         </button>
-        <button data-color="green" class="color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border border-zinc-700 bg-zinc-800/80 text-xs font-medium text-zinc-300">
-          <span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span> Earth (Grn)
+        <button data-color="black" class="color-btn flex items-center justify-center gap-1 py-2 rounded-xl border border-zinc-700 bg-zinc-800/80 text-[11px] font-medium text-zinc-300">
+          <span class="w-2.5 h-2.5 rounded-full bg-zinc-950 border border-zinc-400 inline-block"></span> Neutral
+        </button>
+        <button data-color="green" class="color-btn flex items-center justify-center gap-1 py-2 rounded-xl border border-zinc-700 bg-zinc-800/80 text-[11px] font-medium text-zinc-300">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> Earth
         </button>
       </div>
     </div>
@@ -101,6 +104,7 @@
   <script>
     const WIRE_HEX = {
       red: '#ef4444',
+      yellow: '#facc15',
       black: '#9ca3af',
       green: '#22c55e'
     };
@@ -109,14 +113,14 @@
       {
         title: "Level 1: DB se seedha Bulb jodo (Phase = Red, Neutral = Black).",
         parts: [
-          { type: 'db', x: 20, y: 80, w: 90, h: 160, label: 'DB / MCB' },
-          { type: 'bulb', x: 240, y: 95, w: 80, h: 120, label: 'BULB' }
+          { type: 'db', x: 25, y: 120, w: 95, h: 180, label: 'DB / MCB' },
+          { type: 'bulb', x: 290, y: 135, w: 95, h: 140, label: 'BULB' }
         ],
         terminals: [
-          { id: 'L', x: 110, y: 125, label: 'L (MCB)', colorHint: '#ef4444' },
-          { id: 'N', x: 110, y: 195, label: 'N (Link)', colorHint: '#9ca3af' },
-          { id: 'BL', x: 240, y: 125, label: 'L', colorHint: '#ef4444' },
-          { id: 'BN', x: 240, y: 195, label: 'N', colorHint: '#9ca3af' }
+          { id: 'L', x: 120, y: 170, label: 'L (MCB)', colorHint: '#ef4444' },
+          { id: 'N', x: 120, y: 250, label: 'N (Link)', colorHint: '#9ca3af' },
+          { id: 'BL', x: 290, y: 170, label: 'L', colorHint: '#ef4444' },
+          { id: 'BN', x: 290, y: 250, label: 'N', colorHint: '#9ca3af' }
         ],
         required: [
           { a: 'L', b: 'BL', color: 'red' },
@@ -128,17 +132,17 @@
       {
         title: "Level 2: Switch se Bulb control karo! (MCB → Switch → Bulb + Neutral).",
         parts: [
-          { type: 'db', x: 15, y: 80, w: 80, h: 160, label: 'DB / MCB' },
-          { type: 'switch', x: 140, y: 55, w: 70, h: 90, label: 'SWITCH' },
-          { type: 'bulb', x: 260, y: 100, w: 80, h: 120, label: 'BULB' }
+          { type: 'db', x: 20, y: 120, w: 85, h: 180, label: 'DB / MCB' },
+          { type: 'switch', x: 165, y: 60, w: 85, h: 95, label: 'SWITCH' },
+          { type: 'bulb', x: 300, y: 140, w: 90, h: 135, label: 'BULB' }
         ],
         terminals: [
-          { id: 'L', x: 95, y: 120, label: 'L', colorHint: '#ef4444' },
-          { id: 'N', x: 95, y: 205, label: 'N', colorHint: '#9ca3af' },
-          { id: 'S1', x: 140, y: 100, label: 'IN', colorHint: '#ef4444' },
-          { id: 'S2', x: 210, y: 100, label: 'OUT', colorHint: '#ef4444' },
-          { id: 'BL', x: 260, y: 130, label: 'L', colorHint: '#ef4444' },
-          { id: 'BN', x: 260, y: 205, label: 'N', colorHint: '#9ca3af' }
+          { id: 'L', x: 105, y: 165, label: 'L', colorHint: '#ef4444' },
+          { id: 'N', x: 105, y: 255, label: 'N', colorHint: '#9ca3af' },
+          { id: 'S1', x: 165, y: 110, label: 'IN', colorHint: '#ef4444' },
+          { id: 'S2', x: 250, y: 110, label: 'OUT', colorHint: '#ef4444' },
+          { id: 'BL', x: 300, y: 175, label: 'L', colorHint: '#ef4444' },
+          { id: 'BN', x: 300, y: 255, label: 'N', colorHint: '#9ca3af' }
         ],
         required: [
           { a: 'L', b: 'S1', color: 'red' },
@@ -151,16 +155,16 @@
       {
         title: "Level 3: Socket ki poori Safety Wiring karo (Phase, Neutral + Earth).",
         parts: [
-          { type: 'db', x: 15, y: 65, w: 85, h: 190, label: 'DB / MCB' },
-          { type: 'socket', x: 235, y: 80, w: 100, h: 160, label: 'SOCKET' }
+          { type: 'db', x: 20, y: 100, w: 90, h: 220, label: 'DB / MCB' },
+          { type: 'socket', x: 280, y: 115, w: 110, h: 185, label: 'SOCKET' }
         ],
         terminals: [
-          { id: 'L', x: 100, y: 105, label: 'L', colorHint: '#ef4444' },
-          { id: 'N', x: 100, y: 160, label: 'N', colorHint: '#9ca3af' },
-          { id: 'E', x: 100, y: 215, label: 'E', colorHint: '#22c55e' },
-          { id: 'SL', x: 235, y: 105, label: 'L', colorHint: '#ef4444' },
-          { id: 'SN', x: 235, y: 160, label: 'N', colorHint: '#9ca3af' },
-          { id: 'SE', x: 235, y: 215, label: 'E', colorHint: '#22c55e' }
+          { id: 'L', x: 110, y: 145, label: 'L', colorHint: '#ef4444' },
+          { id: 'N', x: 110, y: 210, label: 'N', colorHint: '#9ca3af' },
+          { id: 'E', x: 110, y: 275, label: 'E', colorHint: '#22c55e' },
+          { id: 'SL', x: 280, y: 145, label: 'L', colorHint: '#ef4444' },
+          { id: 'SN', x: 280, y: 210, label: 'N', colorHint: '#9ca3af' },
+          { id: 'SE', x: 280, y: 275, label: 'E', colorHint: '#22c55e' }
         ],
         required: [
           { a: 'L', b: 'SL', color: 'red' },
@@ -171,49 +175,49 @@
         winMsg: "✅ Perfect! Earthing ke saath Socket bilkul safe aur ON hai."
       },
       {
-        title: "Level 4: 2-Way Switch (Seedhiyon wali wiring)! Dono switch ko aapas mein jodo.",
+        title: "Level 4: 2-Way Switch (Seedhiyon wali wiring)! Traveler wire Yellow se jodo.",
         parts: [
-          { type: 'db', x: 10, y: 80, w: 68, h: 150, label: 'DB' },
-          { type: 'switch', x: 96, y: 40, w: 68, h: 90, label: 'SW-1' },
-          { type: 'switch', x: 185, y: 40, w: 68, h: 90, label: 'SW-2' },
-          { type: 'bulb', x: 274, y: 100, w: 72, h: 120, label: 'BULB' }
+          { type: 'db', x: 15, y: 130, w: 72, h: 180, label: 'DB' },
+          { type: 'switch', x: 118, y: 45, w: 75, h: 100, label: 'SW-1' },
+          { type: 'switch', x: 225, y: 45, w: 75, h: 100, label: 'SW-2' },
+          { type: 'bulb', x: 315, y: 185, w: 85, h: 135, label: 'BULB' }
         ],
         terminals: [
-          { id: 'L', x: 78, y: 115, label: 'L', colorHint: '#ef4444' },
-          { id: 'N', x: 78, y: 195, label: 'N', colorHint: '#9ca3af' },
-          { id: 'A1', x: 130, y: 130, label: 'C1', colorHint: '#ef4444' },
-          { id: 'A2', x: 164, y: 65, label: 'L1', colorHint: '#ef4444' },
-          { id: 'A3', x: 164, y: 105, label: 'L2', colorHint: '#ef4444' },
-          { id: 'B1', x: 185, y: 65, label: 'L1', colorHint: '#ef4444' },
-          { id: 'B2', x: 185, y: 105, label: 'L2', colorHint: '#ef4444' },
-          { id: 'B3', x: 253, y: 130, label: 'C2', colorHint: '#ef4444' },
-          { id: 'BL', x: 274, y: 130, label: 'L', colorHint: '#ef4444' },
-          { id: 'BN', x: 274, y: 195, label: 'N', colorHint: '#9ca3af' }
+          { id: 'L', x: 87, y: 170, label: 'L', colorHint: '#ef4444' },
+          { id: 'N', x: 87, y: 270, label: 'N', colorHint: '#9ca3af' },
+          { id: 'A1', x: 155, y: 145, label: 'C1', colorHint: '#ef4444' },
+          { id: 'A2', x: 193, y: 75, label: 'L1', colorHint: '#facc15' },
+          { id: 'A3', x: 193, y: 118, label: 'L2', colorHint: '#facc15' },
+          { id: 'B1', x: 225, y: 75, label: 'L1', colorHint: '#facc15' },
+          { id: 'B2', x: 225, y: 118, label: 'L2', colorHint: '#facc15' },
+          { id: 'B3', x: 262, y: 145, label: 'C2', colorHint: '#ef4444' },
+          { id: 'BL', x: 315, y: 215, label: 'L', colorHint: '#ef4444' },
+          { id: 'BN', x: 315, y: 280, label: 'N', colorHint: '#9ca3af' }
         ],
         required: [
           { a: 'L', b: 'A1', color: 'red' },
-          { a: 'A2', b: 'B1', color: 'red' },
-          { a: 'A3', b: 'B2', color: 'red' },
+          { a: 'A2', b: 'B1', color: 'yellow' },
+          { a: 'A3', b: 'B2', color: 'yellow' },
           { a: 'B3', b: 'BL', color: 'red' },
           { a: 'N', b: 'BN', color: 'black' }
         ],
         forbidden: [['L', 'N'], ['BL', 'BN'], ['L', 'BN'], ['N', 'BL'], ['A2', 'N'], ['B1', 'N']],
-        winMsg: "✅ Kamaal! 2-Way Switch wiring bilkul perfect hai—dono taraf se Bulb ON/OFF hoga!"
+        winMsg: "✅ Kamaal! Yellow traveler wires ke saath 2-Way Switch wiring bilkul perfect hai!"
       },
       {
         title: "Level 5: Ceiling Fan + Regulator wiring (MCB → Regulator → Fan + Neutral).",
         parts: [
-          { type: 'db', x: 15, y: 80, w: 80, h: 160, label: 'DB' },
-          { type: 'switch', x: 135, y: 55, w: 78, h: 90, label: 'REGULATOR' },
-          { type: 'bulb', x: 258, y: 95, w: 82, h: 120, label: 'FAN' }
+          { type: 'db', x: 20, y: 120, w: 85, h: 180, label: 'DB' },
+          { type: 'switch', x: 160, y: 60, w: 90, h: 95, label: 'REGULATOR' },
+          { type: 'bulb', x: 300, y: 140, w: 95, h: 140, label: 'FAN' }
         ],
         terminals: [
-          { id: 'L', x: 95, y: 120, label: 'L', colorHint: '#ef4444' },
-          { id: 'N', x: 95, y: 200, label: 'N', colorHint: '#9ca3af' },
-          { id: 'R1', x: 135, y: 100, label: 'IN', colorHint: '#ef4444' },
-          { id: 'R2', x: 213, y: 100, label: 'OUT', colorHint: '#ef4444' },
-          { id: 'FL', x: 258, y: 125, label: 'L', colorHint: '#ef4444' },
-          { id: 'FN', x: 258, y: 200, label: 'N', colorHint: '#9ca3af' }
+          { id: 'L', x: 105, y: 165, label: 'L', colorHint: '#ef4444' },
+          { id: 'N', x: 105, y: 255, label: 'N', colorHint: '#9ca3af' },
+          { id: 'R1', x: 160, y: 110, label: 'IN', colorHint: '#ef4444' },
+          { id: 'R2', x: 250, y: 110, label: 'OUT', colorHint: '#ef4444' },
+          { id: 'FL', x: 300, y: 175, label: 'L', colorHint: '#ef4444' },
+          { id: 'FN', x: 300, y: 255, label: 'N', colorHint: '#9ca3af' }
         ],
         required: [
           { a: 'L', b: 'R1', color: 'red' },
@@ -226,19 +230,19 @@
       {
         title: "Level 6: Switch ke saath Safe Socket (MCB → Switch → Socket + Neutral + Earth).",
         parts: [
-          { type: 'db', x: 10, y: 65, w: 70, h: 190, label: 'DB' },
-          { type: 'switch', x: 115, y: 40, w: 70, h: 85, label: 'SWITCH' },
-          { type: 'socket', x: 235, y: 80, w: 100, h: 160, label: 'SOCKET' }
+          { type: 'db', x: 18, y: 100, w: 78, h: 220, label: 'DB' },
+          { type: 'switch', x: 145, y: 45, w: 80, h: 90, label: 'SWITCH' },
+          { type: 'socket', x: 285, y: 130, w: 110, h: 190, label: 'SOCKET' }
         ],
         terminals: [
-          { id: 'L', x: 80, y: 100, label: 'L', colorHint: '#ef4444' },
-          { id: 'N', x: 80, y: 160, label: 'N', colorHint: '#9ca3af' },
-          { id: 'E', x: 80, y: 220, label: 'E', colorHint: '#22c55e' },
-          { id: 'S1', x: 115, y: 85, label: 'IN', colorHint: '#ef4444' },
-          { id: 'S2', x: 185, y: 85, label: 'OUT', colorHint: '#ef4444' },
-          { id: 'SL', x: 235, y: 105, label: 'L', colorHint: '#ef4444' },
-          { id: 'SN', x: 235, y: 160, label: 'N', colorHint: '#9ca3af' },
-          { id: 'SE', x: 235, y: 215, label: 'E', colorHint: '#22c55e' }
+          { id: 'L', x: 96, y: 145, label: 'L', colorHint: '#ef4444' },
+          { id: 'N', x: 96, y: 215, label: 'N', colorHint: '#9ca3af' },
+          { id: 'E', x: 96, y: 285, label: 'E', colorHint: '#22c55e' },
+          { id: 'S1', x: 145, y: 90, label: 'IN', colorHint: '#ef4444' },
+          { id: 'S2', x: 225, y: 90, label: 'OUT', colorHint: '#ef4444' },
+          { id: 'SL', x: 285, y: 165, label: 'L', colorHint: '#ef4444' },
+          { id: 'SN', x: 285, y: 225, label: 'N', colorHint: '#9ca3af' },
+          { id: 'SE', x: 285, y: 285, label: 'E', colorHint: '#22c55e' }
         ],
         required: [
           { a: 'L', b: 'S1', color: 'red' },
@@ -252,17 +256,17 @@
       {
         title: "Level 7: 2 Bulb Parallel Connection (Ek MCB se dono Bulb ko Phase & Neutral do).",
         parts: [
-          { type: 'db', x: 12, y: 80, w: 68, h: 160, label: 'DB' },
-          { type: 'bulb', x: 135, y: 95, w: 72, h: 115, label: 'BULB 1' },
-          { type: 'bulb', x: 260, y: 95, w: 72, h: 115, label: 'BULB 2' }
+          { type: 'db', x: 18, y: 120, w: 78, h: 190, label: 'DB' },
+          { type: 'bulb', x: 155, y: 125, w: 85, h: 135, label: 'BULB 1' },
+          { type: 'bulb', x: 305, y: 125, w: 85, h: 135, label: 'BULB 2' }
         ],
         terminals: [
-          { id: 'L', x: 80, y: 120, label: 'L', colorHint: '#ef4444' },
-          { id: 'N', x: 80, y: 200, label: 'N', colorHint: '#9ca3af' },
-          { id: 'B1L', x: 135, y: 125, label: 'L', colorHint: '#ef4444' },
-          { id: 'B1N', x: 135, y: 195, label: 'N', colorHint: '#9ca3af' },
-          { id: 'B2L', x: 260, y: 125, label: 'L', colorHint: '#ef4444' },
-          { id: 'B2N', x: 260, y: 195, label: 'N', colorHint: '#9ca3af' }
+          { id: 'L', x: 96, y: 165, label: 'L', colorHint: '#ef4444' },
+          { id: 'N', x: 96, y: 265, label: 'N', colorHint: '#9ca3af' },
+          { id: 'B1L', x: 155, y: 160, label: 'L', colorHint: '#ef4444' },
+          { id: 'B1N', x: 155, y: 235, label: 'N', colorHint: '#9ca3af' },
+          { id: 'B2L', x: 305, y: 160, label: 'L', colorHint: '#ef4444' },
+          { id: 'B2N', x: 305, y: 235, label: 'N', colorHint: '#9ca3af' }
         ],
         required: [
           { a: 'L', b: 'B1L', color: 'red' },
@@ -276,19 +280,19 @@
       {
         title: "Level 8: Exhaust Fan + Earthing (Switch → Fan + Neutral + Earth body wire).",
         parts: [
-          { type: 'db', x: 12, y: 65, w: 68, h: 190, label: 'DB' },
-          { type: 'switch', x: 115, y: 40, w: 68, h: 85, label: 'SWITCH' },
-          { type: 'socket', x: 235, y: 80, w: 96, h: 160, label: 'EXHAUST' }
+          { type: 'db', x: 18, y: 100, w: 78, h: 220, label: 'DB' },
+          { type: 'switch', x: 145, y: 45, w: 80, h: 90, label: 'SWITCH' },
+          { type: 'socket', x: 285, y: 130, w: 110, h: 190, label: 'EXHAUST' }
         ],
         terminals: [
-          { id: 'L', x: 80, y: 100, label: 'L', colorHint: '#ef4444' },
-          { id: 'N', x: 80, y: 160, label: 'N', colorHint: '#9ca3af' },
-          { id: 'E', x: 80, y: 220, label: 'E', colorHint: '#22c55e' },
-          { id: 'S1', x: 115, y: 85, label: 'IN', colorHint: '#ef4444' },
-          { id: 'S2', x: 183, y: 85, label: 'OUT', colorHint: '#ef4444' },
-          { id: 'FL', x: 235, y: 105, label: 'L', colorHint: '#ef4444' },
-          { id: 'FN', x: 235, y: 160, label: 'N', colorHint: '#9ca3af' },
-          { id: 'FE', x: 235, y: 215, label: 'E', colorHint: '#22c55e' }
+          { id: 'L', x: 96, y: 145, label: 'L', colorHint: '#ef4444' },
+          { id: 'N', x: 96, y: 215, label: 'N', colorHint: '#9ca3af' },
+          { id: 'E', x: 96, y: 285, label: 'E', colorHint: '#22c55e' },
+          { id: 'S1', x: 145, y: 90, label: 'IN', colorHint: '#ef4444' },
+          { id: 'S2', x: 225, y: 90, label: 'OUT', colorHint: '#ef4444' },
+          { id: 'FL', x: 285, y: 165, label: 'L', colorHint: '#ef4444' },
+          { id: 'FN', x: 285, y: 225, label: 'N', colorHint: '#9ca3af' },
+          { id: 'FE', x: 285, y: 285, label: 'E', colorHint: '#22c55e' }
         ],
         required: [
           { a: 'L', b: 'S1', color: 'red' },
@@ -302,21 +306,21 @@
       {
         title: "Level 9: Geyser / AC Power Point (DP Switch → Power Socket with Earthing).",
         parts: [
-          { type: 'db', x: 12, y: 65, w: 68, h: 190, label: 'DB 20A' },
-          { type: 'switch', x: 115, y: 75, w: 72, h: 125, label: 'DP SW' },
-          { type: 'socket', x: 235, y: 80, w: 96, h: 160, label: 'AC / GYS' }
+          { type: 'db', x: 18, y: 100, w: 78, h: 220, label: 'DB 20A' },
+          { type: 'switch', x: 145, y: 115, w: 85, h: 140, label: 'DP SW' },
+          { type: 'socket', x: 285, y: 115, w: 110, h: 195, label: 'AC / GYS' }
         ],
         terminals: [
-          { id: 'L', x: 80, y: 100, label: 'L', colorHint: '#ef4444' },
-          { id: 'N', x: 80, y: 160, label: 'N', colorHint: '#9ca3af' },
-          { id: 'E', x: 80, y: 220, label: 'E', colorHint: '#22c55e' },
-          { id: 'DL1', x: 115, y: 105, label: 'L-IN', colorHint: '#ef4444' },
-          { id: 'DL2', x: 187, y: 105, label: 'L-OUT', colorHint: '#ef4444' },
-          { id: 'DN1', x: 115, y: 160, label: 'N-IN', colorHint: '#9ca3af' },
-          { id: 'DN2', x: 187, y: 160, label: 'N-OUT', colorHint: '#9ca3af' },
-          { id: 'SL', x: 235, y: 105, label: 'L', colorHint: '#ef4444' },
-          { id: 'SN', x: 235, y: 160, label: 'N', colorHint: '#9ca3af' },
-          { id: 'SE', x: 235, y: 215, label: 'E', colorHint: '#22c55e' }
+          { id: 'L', x: 96, y: 145, label: 'L', colorHint: '#ef4444' },
+          { id: 'N', x: 96, y: 215, label: 'N', colorHint: '#9ca3af' },
+          { id: 'E', x: 96, y: 285, label: 'E', colorHint: '#22c55e' },
+          { id: 'DL1', x: 145, y: 150, label: 'L-IN', colorHint: '#ef4444' },
+          { id: 'DL2', x: 230, y: 150, label: 'L-OUT', colorHint: '#ef4444' },
+          { id: 'DN1', x: 145, y: 215, label: 'N-IN', colorHint: '#9ca3af' },
+          { id: 'DN2', x: 230, y: 215, label: 'N-OUT', colorHint: '#9ca3af' },
+          { id: 'SL', x: 285, y: 150, label: 'L', colorHint: '#ef4444' },
+          { id: 'SN', x: 285, y: 215, label: 'N', colorHint: '#9ca3af' },
+          { id: 'SE', x: 285, y: 285, label: 'E', colorHint: '#22c55e' }
         ],
         required: [
           { a: 'L', b: 'DL1', color: 'red' },
@@ -329,24 +333,24 @@
         winMsg: "✅ Ustad! DP Switch se Phase aur Neutral dono safely cut honge."
       },
       {
-        title: "Level 10: Room Board Master (1 Switch se Bulb + Direct Safe Socket).",
+        title: "Level 10: Room Board Master (Khule layout mein Switch → Bulb + Safe Socket).",
         parts: [
-          { type: 'db', x: 10, y: 65, w: 66, h: 190, label: 'DB' },
-          { type: 'switch', x: 108, y: 35, w: 66, h: 80, label: 'SW' },
-          { type: 'bulb', x: 205, y: 30, w: 64, h: 95, label: 'BULB' },
-          { type: 'socket', x: 225, y: 145, w: 96, h: 135, label: 'SOCKET' }
+          { type: 'db', x: 16, y: 100, w: 76, h: 240, label: 'DB' },
+          { type: 'switch', x: 145, y: 40, w: 80, h: 90, label: 'SW' },
+          { type: 'bulb', x: 295, y: 30, w: 90, h: 120, label: 'BULB' },
+          { type: 'socket', x: 285, y: 210, w: 110, h: 175, label: 'SOCKET' }
         ],
         terminals: [
-          { id: 'L', x: 76, y: 100, label: 'L', colorHint: '#ef4444' },
-          { id: 'N', x: 76, y: 160, label: 'N', colorHint: '#9ca3af' },
-          { id: 'E', x: 76, y: 220, label: 'E', colorHint: '#22c55e' },
-          { id: 'S1', x: 108, y: 75, label: 'IN', colorHint: '#ef4444' },
-          { id: 'S2', x: 174, y: 75, label: 'OUT', colorHint: '#ef4444' },
-          { id: 'BL', x: 205, y: 75, label: 'L', colorHint: '#ef4444' },
-          { id: 'BN', x: 269, y: 105, label: 'N', colorHint: '#9ca3af' },
-          { id: 'SL', x: 225, y: 170, label: 'L', colorHint: '#ef4444' },
-          { id: 'SN', x: 225, y: 205, label: 'N', colorHint: '#9ca3af' },
-          { id: 'SE', x: 225, y: 245, label: 'E', colorHint: '#22c55e' }
+          { id: 'L', x: 92, y: 145, label: 'L', colorHint: '#ef4444' },
+          { id: 'N', x: 92, y: 225, label: 'N', colorHint: '#9ca3af' },
+          { id: 'E', x: 92, y: 305, label: 'E', colorHint: '#22c55e' },
+          { id: 'S1', x: 145, y: 85, label: 'IN', colorHint: '#ef4444' },
+          { id: 'S2', x: 225, y: 85, label: 'OUT', colorHint: '#ef4444' },
+          { id: 'BL', x: 295, y: 75, label: 'L', colorHint: '#ef4444' },
+          { id: 'BN', x: 295, y: 130, label: 'N', colorHint: '#9ca3af' },
+          { id: 'SL', x: 285, y: 245, label: 'L', colorHint: '#ef4444' },
+          { id: 'SN', x: 285, y: 295, label: 'N', colorHint: '#9ca3af' },
+          { id: 'SE', x: 285, y: 350, label: 'E', colorHint: '#22c55e' }
         ],
         required: [
           { a: 'L', b: 'S1', color: 'red' },
@@ -357,7 +361,167 @@
           { a: 'E', b: 'SE', color: 'green' }
         ],
         forbidden: [['L', 'N'], ['L', 'E'], ['BL', 'BN'], ['SL', 'SN'], ['S1', 'N']],
-        winMsg: "🏆 Mubarak ho! Aapne Level 10 poora kar liya—ab aap asli Bijli Master ho!"
+        winMsg: "🔥 Zabardast! Ab agle 5 tough levels (Inverter + 3-Phase + Room DB) shuru!"
+      },
+      {
+        title: "Level 11: Inverter Backup! Bulb ko Yellow (INV) se aur Socket ko Red (Phase) se chalao.",
+        parts: [
+          { type: 'db', x: 16, y: 85, w: 82, h: 255, label: 'MAIN / INV' },
+          { type: 'bulb', x: 290, y: 40, w: 95, h: 125, label: 'BULB (INV)' },
+          { type: 'socket', x: 285, y: 215, w: 110, h: 170, label: 'SOCKET' }
+        ],
+        terminals: [
+          { id: 'L', x: 98, y: 125, label: 'L (Red)', colorHint: '#ef4444' },
+          { id: 'INV', x: 98, y: 185, label: 'INV (Y)', colorHint: '#facc15' },
+          { id: 'N', x: 98, y: 245, label: 'N', colorHint: '#9ca3af' },
+          { id: 'E', x: 98, y: 305, label: 'E', colorHint: '#22c55e' },
+          { id: 'BL', x: 290, y: 80, label: 'INV', colorHint: '#facc15' },
+          { id: 'BN', x: 290, y: 135, label: 'N', colorHint: '#9ca3af' },
+          { id: 'SL', x: 285, y: 250, label: 'L', colorHint: '#ef4444' },
+          { id: 'SN', x: 285, y: 300, label: 'N', colorHint: '#9ca3af' },
+          { id: 'SE', x: 285, y: 350, label: 'E', colorHint: '#22c55e' }
+        ],
+        required: [
+          { a: 'INV', b: 'BL', color: 'yellow' },
+          { a: 'L', b: 'SL', color: 'red' },
+          { a: 'N', b: 'SN', color: 'black' },
+          { a: 'SN', b: 'BN', color: 'black' },
+          { a: 'E', b: 'SE', color: 'green' }
+        ],
+        forbidden: [['L', 'INV'], ['L', 'N'], ['INV', 'N'], ['L', 'BL'], ['INV', 'SL']],
+        winMsg: "✅ Shabaash! Light jaane par bhi Bulb Inverter (Yellow) se jalta rahega!"
+      },
+      {
+        title: "Level 12: 2-Gang Switch Board (SW-1 se Bulb 1 aur SW-2 se Bulb 2 control karo).",
+        parts: [
+          { type: 'db', x: 16, y: 115, w: 72, h: 190, label: 'DB' },
+          { type: 'switch', x: 135, y: 40, w: 80, h: 90, label: 'SW-1' },
+          { type: 'switch', x: 135, y: 270, w: 80, h: 90, label: 'SW-2' },
+          { type: 'bulb', x: 300, y: 35, w: 90, h: 120, label: 'BULB 1' },
+          { type: 'bulb', x: 300, y: 250, w: 90, h: 120, label: 'BULB 2' }
+        ],
+        terminals: [
+          { id: 'L', x: 88, y: 165, label: 'L', colorHint: '#ef4444' },
+          { id: 'N', x: 88, y: 255, label: 'N', colorHint: '#9ca3af' },
+          { id: 'S1A', x: 135, y: 85, label: 'IN', colorHint: '#ef4444' },
+          { id: 'S1B', x: 215, y: 85, label: 'OUT', colorHint: '#ef4444' },
+          { id: 'S2A', x: 135, y: 315, label: 'IN', colorHint: '#ef4444' },
+          { id: 'S2B', x: 215, y: 315, label: 'OUT', colorHint: '#ef4444' },
+          { id: 'B1L', x: 300, y: 75, label: 'L', colorHint: '#ef4444' },
+          { id: 'B1N', x: 300, y: 125, label: 'N', colorHint: '#9ca3af' },
+          { id: 'B2L', x: 300, y: 290, label: 'L', colorHint: '#ef4444' },
+          { id: 'B2N', x: 300, y: 340, label: 'N', colorHint: '#9ca3af' }
+        ],
+        required: [
+          { a: 'L', b: 'S1A', color: 'red' },
+          { a: 'S1A', b: 'S2A', color: 'red' },
+          { a: 'S1B', b: 'B1L', color: 'red' },
+          { a: 'S2B', b: 'B2L', color: 'red' },
+          { a: 'N', b: 'B1N', color: 'black' },
+          { a: 'B1N', b: 'B2N', color: 'black' }
+        ],
+        forbidden: [['L', 'N'], ['B1L', 'B1N'], ['B2L', 'B2N'], ['S1A', 'N'], ['S2A', 'N']],
+        winMsg: "✅ Perfect! Ek hi board mein dono switches ki common loop wiring sahi bani!"
+      },
+      {
+        title: "Level 13: Bathroom Geyser (DP Switch) + Mirror Light (Normal Switch).",
+        parts: [
+          { type: 'db', x: 16, y: 90, w: 72, h: 240, label: 'DB' },
+          { type: 'switch', x: 135, y: 35, w: 80, h: 85, label: 'LIGHT SW' },
+          { type: 'bulb', x: 300, y: 28, w: 90, h: 110, label: 'MIRROR' },
+          { type: 'switch', x: 135, y: 215, w: 85, h: 130, label: 'DP SW' },
+          { type: 'socket', x: 285, y: 205, w: 110, h: 175, label: 'GEYSER' }
+        ],
+        terminals: [
+          { id: 'L', x: 88, y: 135, label: 'L', colorHint: '#ef4444' },
+          { id: 'N', x: 88, y: 215, label: 'N', colorHint: '#9ca3af' },
+          { id: 'E', x: 88, y: 295, label: 'E', colorHint: '#22c55e' },
+          { id: 'S1', x: 135, y: 78, label: 'IN', colorHint: '#ef4444' },
+          { id: 'S2', x: 215, y: 78, label: 'OUT', colorHint: '#ef4444' },
+          { id: 'ML', x: 300, y: 65, label: 'L', colorHint: '#ef4444' },
+          { id: 'MN', x: 300, y: 110, label: 'N', colorHint: '#9ca3af' },
+          { id: 'DL1', x: 135, y: 250, label: 'L-IN', colorHint: '#ef4444' },
+          { id: 'DL2', x: 220, y: 250, label: 'L-OUT', colorHint: '#ef4444' },
+          { id: 'DN1', x: 135, y: 310, label: 'N-IN', colorHint: '#9ca3af' },
+          { id: 'DN2', x: 220, y: 310, label: 'N-OUT', colorHint: '#9ca3af' },
+          { id: 'GL', x: 285, y: 245, label: 'L', colorHint: '#ef4444' },
+          { id: 'GN', x: 285, y: 295, label: 'N', colorHint: '#9ca3af' },
+          { id: 'GE', x: 285, y: 345, label: 'E', colorHint: '#22c55e' }
+        ],
+        required: [
+          { a: 'L', b: 'S1', color: 'red' },
+          { a: 'S2', b: 'ML', color: 'red' },
+          { a: 'L', b: 'DL1', color: 'red' },
+          { a: 'DL2', b: 'GL', color: 'red' },
+          { a: 'N', b: 'MN', color: 'black' },
+          { a: 'N', b: 'DN1', color: 'black' },
+          { a: 'DN2', b: 'GN', color: 'black' },
+          { a: 'E', b: 'GE', color: 'green' }
+        ],
+        forbidden: [['L', 'N'], ['DL1', 'DN1'], ['DL2', 'DN2'], ['L', 'E'], ['ML', 'MN']],
+        winMsg: "✅ Real Site Master! Bathroom Geyser aur Mirror Light dono ekdum safe!"
+      },
+      {
+        title: "Level 14: 2-Phase R-Y Supply (Motor / Heavy Load: Red + Yellow + Neutral + Earth).",
+        parts: [
+          { type: 'db', x: 16, y: 80, w: 88, h: 270, label: '3-PH DB' },
+          { type: 'socket', x: 275, y: 95, w: 120, h: 240, label: 'MOTOR PANEL' }
+        ],
+        terminals: [
+          { id: 'R', x: 104, y: 120, label: 'R (Red)', colorHint: '#ef4444' },
+          { id: 'Y', x: 104, y: 185, label: 'Y (Yel)', colorHint: '#facc15' },
+          { id: 'N', x: 104, y: 250, label: 'N', colorHint: '#9ca3af' },
+          { id: 'E', x: 104, y: 315, label: 'E', colorHint: '#22c55e' },
+          { id: 'MR', x: 275, y: 120, label: 'R', colorHint: '#ef4444' },
+          { id: 'MY', x: 275, y: 185, label: 'Y', colorHint: '#facc15' },
+          { id: 'MN', x: 275, y: 250, label: 'N', colorHint: '#9ca3af' },
+          { id: 'ME', x: 275, y: 315, label: 'E', colorHint: '#22c55e' }
+        ],
+        required: [
+          { a: 'R', b: 'MR', color: 'red' },
+          { a: 'Y', b: 'MY', color: 'yellow' },
+          { a: 'N', b: 'MN', color: 'black' },
+          { a: 'E', b: 'ME', color: 'green' }
+        ],
+        forbidden: [['R', 'Y'], ['R', 'N'], ['Y', 'N'], ['R', 'E'], ['Y', 'E']],
+        winMsg: "✅ Shandaar! Heavy load panel ke liye R-Y-N-E color coding bilkul sahi!"
+      },
+      {
+        title: "Level 15: Grand Bedroom DB (Light Switch + Inverter Fan + Safe Socket).",
+        parts: [
+          { type: 'db', x: 14, y: 80, w: 76, h: 265, label: 'MAIN DB' },
+          { type: 'switch', x: 135, y: 30, w: 78, h: 80, label: 'SW-L' },
+          { type: 'bulb', x: 305, y: 25, w: 88, h: 100, label: 'LIGHT' },
+          { type: 'bulb', x: 295, y: 150, w: 98, h: 105, label: 'FAN (INV)' },
+          { type: 'socket', x: 285, y: 275, w: 110, h: 125, label: 'SOCKET' }
+        ],
+        terminals: [
+          { id: 'L', x: 90, y: 120, label: 'L (R)', colorHint: '#ef4444' },
+          { id: 'INV', x: 90, y: 185, label: 'INV (Y)', colorHint: '#facc15' },
+          { id: 'N', x: 90, y: 250, label: 'N', colorHint: '#9ca3af' },
+          { id: 'E', x: 90, y: 315, label: 'E', colorHint: '#22c55e' },
+          { id: 'S1', x: 135, y: 70, label: 'IN', colorHint: '#ef4444' },
+          { id: 'S2', x: 213, y: 70, label: 'OUT', colorHint: '#ef4444' },
+          { id: 'LL', x: 305, y: 60, label: 'L', colorHint: '#ef4444' },
+          { id: 'LN', x: 305, y: 100, label: 'N', colorHint: '#9ca3af' },
+          { id: 'FL', x: 295, y: 180, label: 'INV', colorHint: '#facc15' },
+          { id: 'FN', x: 295, y: 225, label: 'N', colorHint: '#9ca3af' },
+          { id: 'SL', x: 285, y: 305, label: 'L', colorHint: '#ef4444' },
+          { id: 'SN', x: 285, y: 340, label: 'N', colorHint: '#9ca3af' },
+          { id: 'SE', x: 285, y: 375, label: 'E', colorHint: '#22c55e' }
+        ],
+        required: [
+          { a: 'L', b: 'S1', color: 'red' },
+          { a: 'S2', b: 'LL', color: 'red' },
+          { a: 'L', b: 'SL', color: 'red' },
+          { a: 'INV', b: 'FL', color: 'yellow' },
+          { a: 'N', b: 'SN', color: 'black' },
+          { a: 'SN', b: 'FN', color: 'black' },
+          { a: 'FN', b: 'LN', color: 'black' },
+          { a: 'E', b: 'SE', color: 'green' }
+        ],
+        forbidden: [['L', 'INV'], ['L', 'N'], ['INV', 'N'], ['L', 'FL'], ['INV', 'SL']],
+        winMsg: "🏆 Mubarak ho! Aapne poore 15 Levels jeet liye—ab aap Dubai level ke Ustad Bijli Master ho!"
       }
     ];
 
@@ -378,14 +542,16 @@
       btn.addEventListener('click', () => {
         selectedColor = btn.dataset.color;
         document.querySelectorAll('.color-btn').forEach(b => {
-          b.className = "color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border border-zinc-700 bg-zinc-800/80 text-xs font-medium text-zinc-300";
+          b.className = "color-btn flex items-center justify-center gap-1 py-2 rounded-xl border border-zinc-700 bg-zinc-800/80 text-[11px] font-medium text-zinc-300";
         });
         if (selectedColor === 'red') {
-          btn.className = "color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border-2 border-red-500 bg-red-500/20 text-xs font-bold text-red-300";
+          btn.className = "color-btn flex items-center justify-center gap-1 py-2 rounded-xl border-2 border-red-500 bg-red-500/20 text-[11px] font-bold text-red-300";
+        } else if (selectedColor === 'yellow') {
+          btn.className = "color-btn flex items-center justify-center gap-1 py-2 rounded-xl border-2 border-yellow-400 bg-yellow-400/20 text-[11px] font-bold text-yellow-300";
         } else if (selectedColor === 'black') {
-          btn.className = "color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border-2 border-zinc-300 bg-zinc-700/60 text-xs font-bold text-white";
+          btn.className = "color-btn flex items-center justify-center gap-1 py-2 rounded-xl border-2 border-zinc-300 bg-zinc-700/60 text-[11px] font-bold text-white";
         } else {
-          btn.className = "color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border-2 border-emerald-400 bg-emerald-500/20 text-xs font-bold text-emerald-300";
+          btn.className = "color-btn flex items-center justify-center gap-1 py-2 rounded-xl border-2 border-emerald-400 bg-emerald-500/20 text-[11px] font-bold text-emerald-300";
         }
       });
     });
@@ -423,7 +589,7 @@
         }));
         const lbl = svgEl('text', {
           x: p.x + p.w / 2, y: p.y + 18,
-          fill: '#fbbf24', 'font-size': 9, 'font-weight': 'bold', 'text-anchor': 'middle'
+          fill: '#fbbf24', 'font-size': 9.5, 'font-weight': 'bold', 'text-anchor': 'middle'
         });
         lbl.textContent = p.label;
         partsLayer.appendChild(lbl);
@@ -435,9 +601,9 @@
           }));
         } else if (p.type === 'bulb') {
           const cx = p.x + p.w / 2;
-          const cy = p.y + p.h / 2 + 4;
+          const cy = p.y + p.h / 2 + 5;
           partsLayer.appendChild(svgEl('circle', {
-            cx, cy, r: 20,
+            cx, cy, r: Math.min(p.w, p.h) * 0.22,
             fill: powerIsOn ? '#fde047' : '#27272a',
             stroke: powerIsOn ? '#facc15' : '#52525b',
             'stroke-width': 2.5,
@@ -445,16 +611,16 @@
           }));
         } else if (p.type === 'switch') {
           partsLayer.appendChild(svgEl('rect', {
-            x: p.x + 14, y: p.y + 30, width: p.w - 28, height: p.h - 42, rx: 6,
+            x: p.x + 14, y: p.y + 28, width: p.w - 28, height: p.h - 40, rx: 6,
             fill: '#27272a', stroke: '#71717a', 'stroke-width': 1.5
           }));
         } else if (p.type === 'socket') {
           const cx = p.x + p.w / 2;
-          partsLayer.appendChild(svgEl('circle', { cx, cy: p.y + 50, r: 6, fill: powerIsOn ? '#22c55e' : '#3f3f46' }));
-          partsLayer.appendChild(svgEl('circle', { cx: cx - 14, cy: p.y + 82, r: 5, fill: powerIsOn ? '#9ca3af' : '#3f3f46' }));
-          partsLayer.appendChild(svgEl('circle', { cx: cx + 14, cy: p.y + 82, r: 5, fill: powerIsOn ? '#ef4444' : '#3f3f46' }));
+          partsLayer.appendChild(svgEl('circle', { cx, cy: p.y + p.h * 0.36, r: 6, fill: powerIsOn ? '#22c55e' : '#3f3f46' }));
+          partsLayer.appendChild(svgEl('circle', { cx: cx - 15, cy: p.y + p.h * 0.56, r: 5, fill: powerIsOn ? '#9ca3af' : '#3f3f46' }));
+          partsLayer.appendChild(svgEl('circle', { cx: cx + 15, cy: p.y + p.h * 0.56, r: 5, fill: powerIsOn ? '#ef4444' : '#3f3f46' }));
           const st = svgEl('text', {
-            x: cx, y: p.y + p.h - 14, fill: powerIsOn ? '#22c55e' : '#71717a',
+            x: cx, y: p.y + p.h - 12, fill: powerIsOn ? '#22c55e' : '#71717a',
             'font-size': 9, 'font-weight': 'bold', 'text-anchor': 'middle'
           });
           st.textContent = powerIsOn ? 'POWER ON ✓' : 'OFF';
@@ -471,7 +637,7 @@
         const t1 = byId[w.a], t2 = byId[w.b];
         if (!t1 || !t2) return;
         const midX = (t1.x + t2.x) / 2;
-        const midY = (t1.y + t2.y) / 2 - 12;
+        const midY = (t1.y + t2.y) / 2 - 14;
         wiresLayer.appendChild(svgEl('path', {
           d: `M ${t1.x} ${t1.y} Q ${midX} ${midY} ${t2.x} ${t2.y}`,
           fill: 'none', stroke: WIRE_HEX[w.color], 'stroke-width': 4, class: 'wire-line'
@@ -485,12 +651,12 @@
       lv.terminals.forEach(t => {
         const g = svgEl('g', { class: 'terminal' + (selectedTerminal === t.id ? ' selected' : '') });
         const circle = svgEl('circle', {
-          cx: t.x, cy: t.y, r: 9,
+          cx: t.x, cy: t.y, r: 9.5,
           fill: selectedTerminal === t.id ? '#fbbf24' : '#09090b',
           stroke: t.colorHint, 'stroke-width': 2.5
         });
         const txt = svgEl('text', {
-          x: t.x, y: t.y - 12, fill: '#e4e4e7',
+          x: t.x, y: t.y - 13, fill: '#e4e4e7',
           'font-size': 8.5, 'font-weight': 'bold', 'text-anchor': 'middle'
         });
         txt.textContent = t.label;
@@ -569,7 +735,7 @@
       }
 
       if (wrongColor) {
-        showMsg("⚠️ Connection toh laga hai, par Wire Color galat hai! (Phase=Red, Neutral=Black, Earth=Green)", "warn");
+        showMsg("⚠️ Connection toh laga hai, par Wire Color galat hai! (Phase=Red, Inv/Y=Yellow, Neutral=Black, Earth=Green)", "warn");
         return;
       }
       if (missing) {
@@ -611,7 +777,6 @@
       msgBox.classList.add('hidden');
     }
 
-    // Start Level 1
     loadLevel(0);
   </script>
 
