@@ -59,23 +59,28 @@
     <!-- Feedback Box -->
     <div id="msgBox" class="hidden mx-4 mt-2 p-2.5 rounded-xl text-xs font-medium border text-center"></div>
 
-    <!-- Wire Color Selector (4 Colors) -->
+    <!-- Wire Color Selector (5 Colors) -->
     <div class="px-4 pt-3 pb-2">
       <div class="text-[11px] text-zinc-400 mb-1.5 font-medium">1. Wire Color Chuno (Phir dot par tap karo):</div>
-      <div class="grid grid-cols-4 gap-1.5">
-        <button data-color="red" class="color-btn flex items-center justify-center gap-1 py-2 rounded-xl border-2 border-red-500 bg-red-500/20 text-[11px] font-bold text-red-300">
-          <span class="w-2.5 h-2.5 rounded-full bg-red-500 inline-block"></span> Phase (R)
+      
+              <div class="grid grid-cols-5 gap-1">
+        <button data-color="red" class="color-btn flex items-center justify-center gap-1 py-2 rounded-xl border-2 border-red-500 bg-red-500/20 text-[10px] font-bold text-red-300">
+          <span class="w-2 h-2 rounded-full bg-red-500 inline-block"></span> (R)
         </button>
-        <button data-color="yellow" class="color-btn flex items-center justify-center gap-1 py-2 rounded-xl border border-zinc-700 bg-zinc-800/80 text-[11px] font-medium text-zinc-300">
-          <span class="w-2.5 h-2.5 rounded-full bg-yellow-400 inline-block"></span> Inv / (Y)
+        <button data-color="yellow" class="color-btn flex items-center justify-center gap-1 py-2 rounded-xl border border-zinc-700 bg-zinc-800/80 text-[10px] font-medium text-zinc-300">
+          <span class="w-2 h-2 rounded-full bg-yellow-400 inline-block"></span> (Y)
         </button>
-        <button data-color="black" class="color-btn flex items-center justify-center gap-1 py-2 rounded-xl border border-zinc-700 bg-zinc-800/80 text-[11px] font-medium text-zinc-300">
-          <span class="w-2.5 h-2.5 rounded-full bg-zinc-950 border border-zinc-400 inline-block"></span> Neutral
+        <button data-color="blue" class="color-btn flex items-center justify-center gap-1 py-2 rounded-xl border border-zinc-700 bg-zinc-800/80 text-[10px] font-medium text-zinc-300">
+          <span class="w-2 h-2 rounded-full bg-blue-500 inline-block"></span> (B)
         </button>
-        <button data-color="green" class="color-btn flex items-center justify-center gap-1 py-2 rounded-xl border border-zinc-700 bg-zinc-800/80 text-[11px] font-medium text-zinc-300">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> Earth
+        <button data-color="black" class="color-btn flex items-center justify-center gap-1 py-2 rounded-xl border border-zinc-700 bg-zinc-800/80 text-[10px] font-medium text-zinc-300">
+          <span class="w-2 h-2 rounded-full bg-zinc-950 border border-zinc-400 inline-block"></span> N
+        </button>
+        <button data-color="green" class="color-btn flex items-center justify-center gap-1 py-2 rounded-xl border border-zinc-700 bg-zinc-800/80 text-[10px] font-medium text-zinc-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> E
         </button>
       </div>
+
     </div>
 
     <!-- Action Buttons -->
@@ -103,6 +108,7 @@
 
   <script>
     const WIRE_HEX = {
+      blue: '#3b82f6',
       red: '#ef4444',
       yellow: '#facc15',
       black: '#9ca3af',
@@ -829,6 +835,142 @@
             onTxt.setAttribute('font-weight', '700'); onTxt.setAttribute('fill', '#22c55e');
             onTxt.textContent = 'POWER ON ✓';
             g.appendChild(onTxt);
+          }
+        }
+        
+        // 5. INDUSTRIAL (51-80): 3-PHASE MOTOR
+        else if (p.type === 'motor') {
+          const body = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          body.setAttribute('cx', cx); body.setAttribute('cy', cy - 2);
+          body.setAttribute('r', Math.min(p.w, p.h) * 0.3);
+          body.setAttribute('fill', '#27272a');
+          body.setAttribute('stroke', powerIsOn ? '#38bdf8' : '#71717a');
+          body.setAttribute('stroke-width', 3);
+          g.appendChild(body);
+
+          const mTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          mTxt.setAttribute('x', cx); mTxt.setAttribute('y', cy + 5);
+          mTxt.setAttribute('text-anchor', 'middle');
+          mTxt.setAttribute('font-size', '18'); mTxt.setAttribute('font-weight', '800');
+          mTxt.setAttribute('fill', powerIsOn ? '#38bdf8' : '#e4e4e7');
+          mTxt.textContent = 'M';
+          g.appendChild(mTxt);
+
+          const phTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          phTxt.setAttribute('x', cx); phTxt.setAttribute('y', p.y + p.h - 14);
+          phTxt.setAttribute('text-anchor', 'middle');
+          phTxt.setAttribute('font-size', '8'); phTxt.setAttribute('font-weight', '700');
+          phTxt.setAttribute('fill', powerIsOn ? '#22c55e' : '#a1a1aa');
+          phTxt.textContent = powerIsOn ? 'RUNNING ✓' : '3~ AC MOTOR';
+          g.appendChild(phTxt);
+        }
+
+        // 6. INDUSTRIAL (51-80): CONTACTOR / RELAY / TIMER / OLR
+        else if (p.type === 'contactor' || p.type === 'timer' || p.type === 'olr') {
+          const box = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          box.setAttribute('x', p.x + 12); box.setAttribute('y', p.y + 28);
+          box.setAttribute('width', p.w - 24); box.setAttribute('height', p.h - 46);
+          box.setAttribute('rx', 6); box.setAttribute('fill', '#27272a');
+          box.setAttribute('stroke', p.type === 'olr' ? '#f97316' : (p.type === 'timer' ? '#a855f7' : '#3b82f6'));
+          box.setAttribute('stroke-width', 1.5);
+          g.appendChild(box);
+
+          const ind = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          ind.setAttribute('x', cx - 12); ind.setAttribute('y', cy - 8);
+          ind.setAttribute('width', 24); ind.setAttribute('height', 12);
+          ind.setAttribute('rx', 2);
+          ind.setAttribute('fill', powerIsOn ? '#22c55e' : '#09090b');
+          ind.setAttribute('stroke', '#52525b');
+          g.appendChild(ind);
+
+          const cTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          cTxt.setAttribute('x', cx); cTxt.setAttribute('y', p.y + p.h - 10);
+          cTxt.setAttribute('text-anchor', 'middle');
+          cTxt.setAttribute('font-size', '7.5'); cTxt.setAttribute('font-weight', '700');
+          cTxt.setAttribute('fill', '#d4d4d8');
+          cTxt.textContent = p.type === 'olr' ? 'OVERLOAD' : (p.type === 'timer' ? 'TIMER' : 'A1 / A2 COIL');
+          g.appendChild(cTxt);
+        }
+
+        // 7. INDUSTRIAL (51-80): PUSH BUTTON (START / STOP / E-STOP)
+        else if (p.type === 'button') {
+          const isStop = label.includes('STOP') || label.includes('E-STOP');
+          const btnOuter = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          btnOuter.setAttribute('cx', cx); btnOuter.setAttribute('cy', cy);
+          btnOuter.setAttribute('r', 18); btnOuter.setAttribute('fill', '#09090b');
+          btnOuter.setAttribute('stroke', '#71717a'); btnOuter.setAttribute('stroke-width', 2);
+          g.appendChild(btnOuter);
+
+          const btnInner = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          btnInner.setAttribute('cx', cx); btnInner.setAttribute('cy', cy);
+          btnInner.setAttribute('r', 12);
+          btnInner.setAttribute('fill', isStop ? '#ef4444' : '#22c55e');
+          g.appendChild(btnInner);
+        }
+
+        // 8. ADVANCED (81-100): TRANSFORMER / ATS / AMF
+        else if (p.type === 'transformer' || p.type === 'ats') {
+          const c1 = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          c1.setAttribute('cx', cx - 10); c1.setAttribute('cy', cy);
+          c1.setAttribute('r', 14); c1.setAttribute('fill', 'none');
+          c1.setAttribute('stroke', p.type === 'ats' ? '#f59e0b' : '#38bdf8');
+          c1.setAttribute('stroke-width', 2.5);
+          g.appendChild(c1);
+
+          const c2 = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          c2.setAttribute('cx', cx + 10); c2.setAttribute('cy', cy);
+          c2.setAttribute('r', 14); c2.setAttribute('fill', 'none');
+          c2.setAttribute('stroke', p.type === 'ats' ? '#22c55e' : '#ef4444');
+          c2.setAttribute('stroke-width', 2.5);
+          g.appendChild(c2);
+
+          const tTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          tTxt.setAttribute('x', cx); tTxt.setAttribute('y', p.y + p.h - 10);
+          tTxt.setAttribute('text-anchor', 'middle');
+          tTxt.setAttribute('font-size', '7.5'); tTxt.setAttribute('font-weight', '700');
+          tTxt.setAttribute('fill', '#e4e4e7');
+          tTxt.textContent = p.type === 'ats' ? 'AUTO TRANSFER' : 'STEP-DOWN';
+          g.appendChild(tTxt);
+        }
+
+        // 9. ADVANCED (81-100): VFD DRIVE / PLC / SOLAR INVERTER
+        else if (p.type === 'vfd' || p.type === 'plc' || p.type === 'solar') {
+          const screen = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          screen.setAttribute('x', cx - 22); screen.setAttribute('y', p.y + 28);
+          screen.setAttribute('width', 44); screen.setAttribute('height', 22);
+          screen.setAttribute('rx', 4);
+          screen.setAttribute('fill', powerIsOn ? '#064e3b' : '#09090b');
+          screen.setAttribute('stroke', p.type === 'solar' ? '#facc15' : (p.type === 'plc' ? '#38bdf8' : '#22c55e'));
+          screen.setAttribute('stroke-width', 1.5);
+          g.appendChild(screen);
+
+          const sTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          sTxt.setAttribute('x', cx); sTxt.setAttribute('y', p.y + 42);
+          sTxt.setAttribute('text-anchor', 'middle');
+          sTxt.setAttribute('font-size', '8'); sTxt.setAttribute('font-weight', '700');
+          sTxt.setAttribute('fill', powerIsOn ? '#4ade80' : '#71717a');
+          sTxt.textContent = p.type === 'solar' ? 'PV ON' : (p.type === 'plc' ? 'RUN 24V' : '50.0 Hz');
+          g.appendChild(sTxt);
+        }
+
+        // 10. ADVANCED (81-100): METER & PILOT LAMP
+        else if (p.type === 'meter' || p.type === 'lamp') {
+          const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          ring.setAttribute('cx', cx); ring.setAttribute('cy', cy);
+          ring.setAttribute('r', 16);
+          ring.setAttribute('fill', powerIsOn ? (label.includes('R') ? '#ef4444' : label.includes('Y') ? '#facc15' : label.includes('B') ? '#3b82f6' : '#22c55e') : '#18181b');
+          ring.setAttribute('stroke', '#71717a'); ring.setAttribute('stroke-width', 2);
+          if (powerIsOn && p.type === 'lamp') ring.setAttribute('class', 'bulb-glow');
+          g.appendChild(ring);
+
+          if (p.type === 'meter') {
+            const mt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            mt.setAttribute('x', cx); mt.setAttribute('y', cy + 4);
+            mt.setAttribute('text-anchor', 'middle');
+            mt.setAttribute('font-size', '9'); mt.setAttribute('font-weight', '800');
+            mt.setAttribute('fill', '#fbbf24');
+            mt.textContent = label.includes('A') ? 'AMP' : (label.includes('V') ? 'VOLT' : 'kWh');
+            g.appendChild(mt);
           }
         }
 
