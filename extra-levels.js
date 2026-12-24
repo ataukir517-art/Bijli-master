@@ -1179,7 +1179,289 @@ LEVELS.push(
     ],
     forbidden: [['L', 'INV'], ['L', 'N'], ['L', 'E'], ['SL', 'SN'], ['AL', 'AN']],
     winMsg: "🏆 MUBARAK HO! Aapne Level 50 (Residential Master) poora kar liya! Ab Industrial 3-Phase / Motor / Star-Delta shuru hoga!"
+  },
+  
+  // Level 51: 3-Phase DB Balancing (R-Y-B + Neutral + Earth)
+  {
+    title: "Level 51: 3-Phase Main DB — 3 alag floor loads ko R (Red), Y (Yellow), aur B (Blue) phase par balance karo!",
+    parts: [
+      { type: 'db', x: 14, y: 65, w: 76, h: 290, label: '3-PH DB' },
+      { type: 'bulb', x: 275, y: 20, w: 115, h: 110, label: 'FLOOR 1 (R)' },
+      { type: 'bulb', x: 275, y: 155, w: 115, h: 110, label: 'FLOOR 2 (Y)' },
+      { type: 'bulb', x: 275, y: 290, w: 115, h: 110, label: 'FLOOR 3 (B)' }
+    ],
+    terminals: [
+      { id: 'R', x: 90, y: 110, label: 'R', colorHint: '#ef4444' },
+      { id: 'Y', x: 90, y: 165, label: 'Y', colorHint: '#facc15' },
+      { id: 'B', x: 90, y: 220, label: 'B', colorHint: '#3b82f6' },
+      { id: 'N', x: 90, y: 280, label: 'N', colorHint: '#9ca3af' },
+      { id: 'E', x: 90, y: 330, label: 'E', colorHint: '#22c55e' },
+      { id: 'R1', x: 275, y: 55, label: 'R', colorHint: '#ef4444' },
+      { id: 'N1', x: 275, y: 95, label: 'N', colorHint: '#9ca3af' },
+      { id: 'Y2', x: 275, y: 190, label: 'Y', colorHint: '#facc15' },
+      { id: 'N2', x: 275, y: 230, label: 'N', colorHint: '#9ca3af' },
+      { id: 'B3', x: 275, y: 325, label: 'B', colorHint: '#3b82f6' },
+      { id: 'N3', x: 275, y: 365, label: 'N', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'R', b: 'R1', color: 'red' },
+      { a: 'Y', b: 'Y2', color: 'yellow' },
+      { a: 'B', b: 'B3', color: 'blue' },
+      { a: 'N', b: 'N1', color: 'black' },
+      { a: 'N', b: 'N2', color: 'black' },
+      { a: 'N', b: 'N3', color: 'black' }
+    ],
+    forbidden: [['R', 'Y'], ['Y', 'B'], ['R', 'B'], ['R', 'N'], ['B', 'N']],
+    winMsg: "✅ Shabaash! Teeno floors R-Y-B phase par bilkul barabar balance ho gaye!"
+  },
+
+  // Level 52: 3-Phase R-Y-B Pilot Indicator Lamps
+  {
+    title: "Level 52: Panel Indication — R, Y, B teenon Pilot Lamps ko unke phase aur common Neutral se jodo.",
+    parts: [
+      { type: 'db', x: 14, y: 80, w: 74, h: 260, label: 'MCCB IN' },
+      { type: 'lamp', x: 280, y: 35, w: 105, h: 100, label: 'LAMP (R)' },
+      { type: 'lamp', x: 280, y: 160, w: 105, h: 100, label: 'LAMP (Y)' },
+      { type: 'lamp', x: 280, y: 285, w: 105, h: 100, label: 'LAMP (B)' }
+    ],
+    terminals: [
+      { id: 'R', x: 88, y: 120, label: 'R', colorHint: '#ef4444' },
+      { id: 'Y', x: 88, y: 175, label: 'Y', colorHint: '#facc15' },
+      { id: 'B', x: 88, y: 230, label: 'B', colorHint: '#3b82f6' },
+      { id: 'N', x: 88, y: 295, label: 'N', colorHint: '#9ca3af' },
+      { id: 'LR', x: 280, y: 70, label: 'R', colorHint: '#ef4444' }, { id: 'NR', x: 280, y: 105, label: 'N', colorHint: '#9ca3af' },
+      { id: 'LY', x: 280, y: 195, label: 'Y', colorHint: '#facc15' }, { id: 'NY', x: 280, y: 230, label: 'N', colorHint: '#9ca3af' },
+      { id: 'LB', x: 280, y: 320, label: 'B', colorHint: '#3b82f6' }, { id: 'NB', x: 280, y: 355, label: 'N', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'R', b: 'LR', color: 'red' },
+      { a: 'Y', b: 'LY', color: 'yellow' },
+      { a: 'B', b: 'LB', color: 'blue' },
+      { a: 'N', b: 'NR', color: 'black' },
+      { a: 'N', b: 'NY', color: 'black' },
+      { a: 'N', b: 'NB', color: 'black' }
+    ],
+    forbidden: [['R', 'Y'], ['Y', 'B'], ['R', 'N'], ['Y', 'N'], ['B', 'N']],
+    winMsg: "✅ Zabardast! Panel ke R-Y-B teenon indication lamps ON ho gaye!"
+  },
+
+  // Level 53: Contactor Coil Wiring (A1 / A2)
+  {
+    title: "Level 53: Contactor Control — Switch se Contactor Coil (A1) ko Phase aur (A2) ko Neutral do.",
+    parts: [
+      { type: 'db', x: 16, y: 110, w: 72, h: 205, label: 'CTRL MCB' },
+      { type: 'switch', x: 130, y: 65, w: 76, h: 85, label: 'CTRL SW' },
+      { type: 'contactor', x: 265, y: 120, w: 120, h: 165, label: 'CONTACTOR' }
+    ],
+    terminals: [
+      { id: 'L', x: 88, y: 155, label: 'L', colorHint: '#ef4444' },
+      { id: 'N', x: 88, y: 255, label: 'N', colorHint: '#9ca3af' },
+      { id: 'S1', x: 130, y: 108, label: 'IN', colorHint: '#ef4444' },
+      { id: 'S2', x: 206, y: 108, label: 'OUT', colorHint: '#ef4444' },
+      { id: 'A1', x: 265, y: 165, label: 'A1', colorHint: '#ef4444' },
+      { id: 'A2', x: 265, y: 245, label: 'A2', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'L', b: 'S1', color: 'red' },
+      { a: 'S2', b: 'A1', color: 'red' },
+      { a: 'N', b: 'A2', color: 'black' }
+    ],
+    forbidden: [['L', 'N'], ['A1', 'A2'], ['S1', 'N']],
+    winMsg: "✅ Perfect! Contactor Coil energize ho gayi (Click! ON)!"
+  },
+
+  // Level 54: 3-Phase Direct Motor Power Wiring
+  {
+    title: "Level 54: 3-Phase Motor Power — MCCB se seedha Motor ke U, V, W terminals par R-Y-B + Earth jodo.",
+    parts: [
+      { type: 'db', x: 16, y: 80, w: 76, h: 260, label: 'MCCB 3P' },
+      { type: 'motor', x: 265, y: 100, w: 125, h: 215, label: '3~ MOTOR' }
+    ],
+    terminals: [
+      { id: 'R', x: 92, y: 120, label: 'R', colorHint: '#ef4444' },
+      { id: 'Y', x: 92, y: 180, label: 'Y', colorHint: '#facc15' },
+      { id: 'B', x: 92, y: 240, label: 'B', colorHint: '#3b82f6' },
+      { id: 'E', x: 92, y: 300, label: 'E', colorHint: '#22c55e' },
+      { id: 'U', x: 265, y: 135, label: 'U', colorHint: '#ef4444' },
+      { id: 'V', x: 265, y: 185, label: 'V', colorHint: '#facc15' },
+      { id: 'W', x: 265, y: 235, label: 'W', colorHint: '#3b82f6' },
+      { id: 'ME', x: 265, y: 285, label: 'E', colorHint: '#22c55e' }
+    ],
+    required: [
+      { a: 'R', b: 'U', color: 'red' },
+      { a: 'Y', b: 'V', color: 'yellow' },
+      { a: 'B', b: 'W', color: 'blue' },
+      { a: 'E', b: 'ME', color: 'green' }
+    ],
+    forbidden: [['R', 'Y'], ['Y', 'B'], ['R', 'B'], ['R', 'E']],
+    winMsg: "✅ Shandaar! 3-Phase Motor bina kisi phase fault ke ghoomne lagi!"
+  },
+
+  // Level 55: Contactor Power Path (MCCB → Contactor → 3-Phase Motor)
+  {
+    title: "Level 55: Motor Power Path — R-Y-B ko Contactor ke through Motor tak pahunchao.",
+    parts: [
+      { type: 'db', x: 12, y: 90, w: 68, h: 240, label: 'MCCB' },
+      { type: 'contactor', x: 135, y: 95, w: 100, h: 225, label: 'KM1' },
+      { type: 'motor', x: 285, y: 110, w: 115, h: 195, label: 'MOTOR' }
+    ],
+    terminals: [
+      { id: 'R', x: 80, y: 135, label: 'R', colorHint: '#ef4444' },
+      { id: 'Y', x: 80, y: 205, label: 'Y', colorHint: '#facc15' },
+      { id: 'B', x: 80, y: 275, label: 'B', colorHint: '#3b82f6' },
+      { id: 'L1', x: 135, y: 135, label: 'L1', colorHint: '#ef4444' }, { id: 'T1', x: 235, y: 135, label: 'T1', colorHint: '#ef4444' },
+      { id: 'L2', x: 135, y: 205, label: 'L2', colorHint: '#facc15' }, { id: 'T2', x: 235, y: 205, label: 'T2', colorHint: '#facc15' },
+      { id: 'L3', x: 135, y: 275, label: 'L3', colorHint: '#3b82f6' }, { id: 'T3', x: 235, y: 275, label: 'T3', colorHint: '#3b82f6' },
+      { id: 'U', x: 285, y: 145, label: 'U', colorHint: '#ef4444' },
+      { id: 'V', x: 285, y: 205, label: 'V', colorHint: '#facc15' },
+      { id: 'W', x: 285, y: 265, label: 'W', colorHint: '#3b82f6' }
+    ],
+    required: [
+      { a: 'R', b: 'L1', color: 'red' }, { a: 'T1', b: 'U', color: 'red' },
+      { a: 'Y', b: 'L2', color: 'yellow' }, { a: 'T2', b: 'V', color: 'yellow' },
+      { a: 'B', b: 'L3', color: 'blue' }, { a: 'T3', b: 'W', color: 'blue' }
+    ],
+    forbidden: [['L1', 'L2'], ['L2', 'L3'], ['T1', 'T2'], ['T2', 'T3']],
+    winMsg: "✅ Ustad! Contactor se 3-Phase Motor power wiring ekdum tight hai!"
+  },
+
+  // Level 56: Start/Stop Push Button Control (Series)
+  {
+    title: "Level 56: Start/Stop Control — MCB → STOP (NC) → START (NO) → Contactor Coil (A1) + A2 Neutral.",
+    parts: [
+      { type: 'db', x: 12, y: 110, w: 66, h: 200, label: 'MCB' },
+      { type: 'button', x: 112, y: 45, w: 72, h: 88, label: 'STOP' },
+      { type: 'button', x: 210, y: 45, w: 72, h: 88, label: 'START' },
+      { type: 'contactor', x: 275, y: 195, w: 120, h: 165, label: 'COIL' }
+    ],
+    terminals: [
+      { id: 'L', x: 78, y: 155, label: 'L', colorHint: '#ef4444' },
+      { id: 'N', x: 78, y: 255, label: 'N', colorHint: '#9ca3af' },
+      { id: 'NC1', x: 112, y: 90, label: '1', colorHint: '#ef4444' }, { id: 'NC2', x: 184, y: 90, label: '2', colorHint: '#ef4444' },
+      { id: 'NO1', x: 210, y: 90, label: '3', colorHint: '#ef4444' }, { id: 'NO2', x: 282, y: 90, label: '4', colorHint: '#ef4444' },
+      { id: 'A1', x: 275, y: 240, label: 'A1', colorHint: '#ef4444' },
+      { id: 'A2', x: 275, y: 315, label: 'A2', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'L', b: 'NC1', color: 'red' },
+      { a: 'NC2', b: 'NO1', color: 'red' },
+      { a: 'NO2', b: 'A1', color: 'red' },
+      { a: 'N', b: 'A2', color: 'black' }
+    ],
+    forbidden: [['L', 'N'], ['A1', 'A2'], ['NC1', 'N']],
+    winMsg: "✅ Shabaash! Start/Stop Push Button ki series control wiring perfect hai!"
+  },
+
+  // Level 57: Contactor Holding Circuit (Latching with NO Aux)
+  {
+    title: "Level 57: Holding Circuit — START button ke parallel mein Contactor ka NO (13-14) contact jodo!",
+    parts: [
+      { type: 'button', x: 20, y: 50, w: 74, h: 88, label: 'STOP' },
+      { type: 'button', x: 145, y: 50, w: 74, h: 88, label: 'START' },
+      { type: 'contactor', x: 265, y: 120, w: 130, h: 210, label: 'KM1 + NO' }
+    ],
+    terminals: [
+      { id: 'L', x: 20, y: 95, label: 'L', colorHint: '#ef4444' },
+      { id: 'NC2', x: 94, y: 95, label: '2', colorHint: '#ef4444' },
+      { id: 'NO1', x: 145, y: 95, label: '3', colorHint: '#ef4444' },
+      { id: 'NO2', x: 219, y: 95, label: '4', colorHint: '#ef4444' },
+      { id: 'K13', x: 265, y: 155, label: '13', colorHint: '#facc15' },
+      { id: 'K14', x: 265, y: 205, label: '14', colorHint: '#facc15' },
+      { id: 'A1', x: 265, y: 260, label: 'A1', colorHint: '#ef4444' },
+      { id: 'A2', x: 265, y: 310, label: 'A2', colorHint: '#9ca3af' },
+      { id: 'N', x: 60, y: 310, label: 'N', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'NC2', b: 'NO1', color: 'red' },
+      { a: 'NO2', b: 'A1', color: 'red' },
+      { a: 'NO1', b: 'K13', color: 'yellow' },
+      { a: 'NO2', b: 'K14', color: 'yellow' },
+      { a: 'N', b: 'A2', color: 'black' }
+    ],
+    forbidden: [['A1', 'A2'], ['L', 'N'], ['K13', 'N']],
+    winMsg: "🔥 ASLI ELECTRICIAN! Holding (Latching) ban gayi — button chhodne par bhi motor chalti rahegi!"
+  },
+
+  // Level 58: Overload Relay (OLR) Trip Safety
+  {
+    title: "Level 58: OLR Protection — Phase ko OLR (95-96 NC) se guzaro taaki overload par Coil cut ho!",
+    parts: [
+      { type: 'db', x: 14, y: 110, w: 68, h: 200, label: 'MCB' },
+      { type: 'olr', x: 130, y: 95, w: 92, h: 175, label: 'OLR RELAY' },
+      { type: 'contactor', x: 275, y: 120, w: 115, h: 175, label: 'KM1 COIL' }
+    ],
+    terminals: [
+      { id: 'L', x: 82, y: 150, label: 'L', colorHint: '#ef4444' },
+      { id: 'N', x: 82, y: 260, label: 'N', colorHint: '#9ca3af' },
+      { id: 'C95', x: 130, y: 150, label: '95', colorHint: '#ef4444' },
+      { id: 'C96', x: 222, y: 150, label: '96', colorHint: '#ef4444' },
+      { id: 'A1', x: 275, y: 165, label: 'A1', colorHint: '#ef4444' },
+      { id: 'A2', x: 275, y: 255, label: 'A2', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'L', b: 'C95', color: 'red' },
+      { a: 'C96', b: 'A1', color: 'red' },
+      { a: 'N', b: 'A2', color: 'black' }
+    ],
+    forbidden: [['L', 'N'], ['A1', 'A2'], ['C95', 'N']],
+    winMsg: "✅ Safe Design! Ab motor overload hone par OLR turant supply cut kar dega!"
+  },
+
+  // Level 59: Overload Trip Lamp (OLR 97-98 NO)
+  {
+    title: "Level 59: Trip Indication — OLR ke NO (97-98) se Fault Lamp jodo taaki trip par light jale!",
+    parts: [
+      { type: 'db', x: 14, y: 110, w: 68, h: 200, label: 'MCB' },
+      { type: 'olr', x: 130, y: 95, w: 92, h: 175, label: 'OLR NO' },
+      { type: 'lamp', x: 280, y: 130, w: 105, h: 150, label: 'TRIP (R)' }
+    ],
+    terminals: [
+      { id: 'L', x: 82, y: 150, label: 'L', colorHint: '#ef4444' },
+      { id: 'N', x: 82, y: 260, label: 'N', colorHint: '#9ca3af' },
+      { id: 'C97', x: 130, y: 215, label: '97', colorHint: '#ef4444' },
+      { id: 'C98', x: 222, y: 215, label: '98', colorHint: '#facc15' },
+      { id: 'LL', x: 280, y: 175, label: 'L', colorHint: '#facc15' },
+      { id: 'LN', x: 280, y: 245, label: 'N', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'L', b: 'C97', color: 'red' },
+      { a: 'C98', b: 'LL', color: 'yellow' },
+      { a: 'N', b: 'LN', color: 'black' }
+    ],
+    forbidden: [['L', 'N'], ['LL', 'LN'], ['C97', 'N']],
+    winMsg: "✅ Smart Panel! Trip aate hi Red Fault Lamp turant warn karega!"
+  },
+
+  // Level 60: 5-Pin Industrial 3-Phase Socket (R-Y-B-N-E)
+  {
+    title: "Level 60: Industrial 5-Pin Socket — R, Y, B, Neutral aur Earth sabhi 5 wires sahi lagao!",
+    parts: [
+      { type: 'db', x: 14, y: 65, w: 76, h: 290, label: 'TPN MCCB' },
+      { type: 'socket', x: 265, y: 65, w: 130, h: 290, label: '5-PIN 63A' }
+    ],
+    terminals: [
+      { id: 'R', x: 90, y: 105, label: 'R', colorHint: '#ef4444' },
+      { id: 'Y', x: 90, y: 158, label: 'Y', colorHint: '#facc15' },
+      { id: 'B', x: 90, y: 210, label: 'B', colorHint: '#3b82f6' },
+      { id: 'N', x: 90, y: 262, label: 'N', colorHint: '#9ca3af' },
+      { id: 'E', x: 90, y: 315, label: 'E', colorHint: '#22c55e' },
+      { id: 'SR', x: 265, y: 105, label: 'L1', colorHint: '#ef4444' },
+      { id: 'SY', x: 265, y: 158, label: 'L2', colorHint: '#facc15' },
+      { id: 'SB', x: 265, y: 210, label: 'L3', colorHint: '#3b82f6' },
+      { id: 'SN', x: 265, y: 262, label: 'N', colorHint: '#9ca3af' },
+      { id: 'SE', x: 265, y: 315, label: 'PE', colorHint: '#22c55e' }
+    ],
+    required: [
+      { a: 'R', b: 'SR', color: 'red' },
+      { a: 'Y', b: 'SY', color: 'yellow' },
+      { a: 'B', b: 'SB', color: 'blue' },
+      { a: 'N', b: 'SN', color: 'black' },
+      { a: 'E', b: 'SE', color: 'green' }
+    ],
+    forbidden: [['R', 'Y'], ['Y', 'B'], ['R', 'N'], ['R', 'E'], ['B', 'N']],
+    winMsg: "🏆 MUBARAK HO! Phase 1 (Level 60) poora hua! Ab DOL, Forward-Reverse aur Timer shuru hoga!"
   }
-  );
+   );
+  
 
 
