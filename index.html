@@ -176,8 +176,65 @@
         forbidden: [
           ['L', 'N'], ['L', 'E'], ['L', 'SN'], ['L', 'SE'], ['N', 'SL'], ['E', 'SL']
         ],
-        winMsg: "✅ Perfect! Earthing ke saath Socket bilkul safe aur ON hai."
-      }
+        winMsg: "✅ Perfect! Earthing ke saath Socket bilkul safe aur ON hai."];
+      },
+            ,
+      {
+        title: "Level 4: 2-Way Switch (Seedhiyon wali wiring)! Dono switch ko aapas mein jodo.",
+        parts: [
+          { type: 'db', x: 10, y: 80, w: 68, h: 150, label: 'DB' },
+          { type: 'switch', x: 96, y: 40, w: 68, h: 90, label: 'SW-1' },
+          { type: 'switch', x: 185, y: 40, w: 68, h: 90, label: 'SW-2' },
+          { type: 'bulb', x: 274, y: 100, w: 72, h: 120, label: 'BULB' }
+        ],
+        terminals: [
+          { id: 'L', x: 78, y: 115, label: 'L', colorHint: '#ef4444' },
+          { id: 'N', x: 78, y: 195, label: 'N', colorHint: '#9ca3af' },
+          { id: 'A1', x: 130, y: 130, label: 'C1', colorHint: '#ef4444' },
+          { id: 'A2', x: 164, y: 65, label: 'L1', colorHint: '#facc15' },
+          { id: 'A3', x: 164, y: 105, label: 'L2', colorHint: '#facc15' },
+          { id: 'B1', x: 185, y: 65, label: 'L1', colorHint: '#facc15' },
+          { id: 'B2', x: 185, y: 105, label: 'L2', colorHint: '#facc15' },
+          { id: 'B3', x: 253, y: 130, label: 'C2', colorHint: '#ef4444' },
+          { id: 'BL', x: 274, y: 130, label: 'L', colorHint: '#ef4444' },
+          { id: 'BN', x: 274, y: 195, label: 'N', colorHint: '#9ca3af' }
+        ],
+        required: [
+          { a: 'L', b: 'A1', color: 'red' },
+          { a: 'A2', b: 'B1', color: 'red' },
+          { a: 'A3', b: 'B2', color: 'red' },
+          { a: 'B3', b: 'BL', color: 'red' },
+          { a: 'N', b: 'BN', color: 'black' }
+        ],
+        forbidden: [
+          ['L', 'N'], ['BL', 'BN'], ['L', 'BN'], ['N', 'BL'], ['A2', 'N'], ['B1', 'N']
+        ],
+        winMsg: "✅ kamaal! 2-Way Switch wiring bilkul perfect hai—ab dono taraf se Bulb ON/OFF hoga!"
+      },
+      {
+        title: "Level 5: Ceiling Fan + Regulator wiring (MCB → Regulator → Fan + Neutral).",
+        parts: [
+          { type: 'db', x: 15, y: 80, w: 80, h: 160, label: 'DB' },
+          { type: 'switch', x: 135, y: 55, w: 78, h: 90, label: 'REGULATOR' },
+          { type: 'bulb', x: 258, y: 95, w: 82, h: 120, label: 'FAN' }
+        ],
+        terminals: [
+          { id: 'L', x: 95, y: 120, label: 'L', colorHint: '#ef4444' },
+          { id: 'N', x: 95, y: 200, label: 'N', colorHint: '#9ca3af' },
+          { id: 'R1', x: 135, y: 100, label: 'IN', colorHint: '#ef4444' },
+          { id: 'R2', x: 213, y: 100, label: 'OUT', colorHint: '#ef4444' },
+          { id: 'FL', x: 258, y: 125, label: 'L', colorHint: '#ef4444' },
+          { id: 'FN', x: 258, y: 200, label: 'N', colorHint: '#9ca3af' }
+        ],
+        required: [
+          { a: 'L', b: 'R1', color: 'red' },
+          { a: 'R2', b: 'FL', color: 'red' },
+          { a: 'N', b: 'FN', color: 'black' }
+        ],
+        forbidden: [
+          ['L', 'N'], ['FL', 'FN'], ['L', 'FN'], ['N', 'FL'], ['R1', 'N'], ['R2', 'N']
+        ],
+        winMsg: "✅ Shabaash! Regulator ke saath Fan ki speed control wiring complete!
     ];
 
     let curLevel = 0;
