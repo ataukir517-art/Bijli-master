@@ -2010,7 +2010,604 @@ LEVELS.push(
     forbidden: [['SA1', 'DA1'], ['T16', 'DA1'], ['T18', 'SA1']],
     winMsg: "🏆👑 CONGRATULATIONS! Phase 2 (Level 80) poora hua! Ab VFD, PLC, Transformer, Solar aur ATS (Levels 81–100) ki baari!"
   }
+  // Level 81: Step-Down Transformer (11kV Delta → 415V Star + Neutral Earthing)
+  {
+    title: "Level 81: Substation Trafo — HV Primary (R-Y-B) aur LV Secondary (R-Y-B-N) jodo + Neutral ko Earth (PE) karo!",
+    parts: [
+      { type: 'db', x: 10, y: 75, w: 62, h: 265, label: '11kV VCB' },
+      { type: 'transformer', x: 118, y: 55, w: 122, h: 305, label: '1000 kVA' },
+      { type: 'db', x: 288, y: 65, w: 106, h: 285, label: 'LV MSB' }
+    ],
+    terminals: [
+      { id: 'HR', x: 72, y: 120, label: 'R', colorHint: '#ef4444' },
+      { id: 'HY', x: 72, y: 195, label: 'Y', colorHint: '#facc15' },
+      { id: 'HB', x: 72, y: 270, label: 'B', colorHint: '#3b82f6' },
+      { id: 'P1', x: 118, y: 120, label: 'U1', colorHint: '#ef4444' }, { id: 'S1', x: 240, y: 100, label: 'u', colorHint: '#ef4444' },
+      { id: 'P2', x: 118, y: 195, label: 'V1', colorHint: '#facc15' }, { id: 'S2', x: 240, y: 158, label: 'v', colorHint: '#facc15' },
+      { id: 'P3', x: 118, y: 270, label: 'W1', colorHint: '#3b82f6' }, { id: 'S3', x: 240, y: 216, label: 'w', colorHint: '#3b82f6' },
+      { id: 'SN', x: 240, y: 274, label: 'n', colorHint: '#9ca3af' },
+      { id: 'LR', x: 288, y: 100, label: 'R', colorHint: '#ef4444' },
+      { id: 'LY', x: 288, y: 158, label: 'Y', colorHint: '#facc15' },
+      { id: 'LB', x: 288, y: 216, label: 'B', colorHint: '#3b82f6' },
+      { id: 'LN', x: 288, y: 274, label: 'N', colorHint: '#9ca3af' },
+      { id: 'PE', x: 288, y: 325, label: 'PE', colorHint: '#22c55e' }
+    ],
+    required: [
+      { a: 'HR', b: 'P1', color: 'red' }, { a: 'HY', b: 'P2', color: 'yellow' }, { a: 'HB', b: 'P3', color: 'blue' },
+      { a: 'S1', b: 'LR', color: 'red' }, { a: 'S2', b: 'LY', color: 'yellow' }, { a: 'S3', b: 'LB', color: 'blue' },
+      { a: 'SN', b: 'LN', color: 'black' }, { a: 'SN', b: 'PE', color: 'green' }
+    ],
+    forbidden: [['HR', 'HY'], ['HY', 'HB'], ['S1', 'S2'], ['LR', 'LN'], ['LR', 'PE']],
+    winMsg: "⚡ Zabardast! Solid Neutral Earthing ke saath 1000 kVA Transformer ON ho gaya!"
+  },
+
+  // Level 82: VFD Power + Grounding Shield (EMC Safe)
+  {
+    title: "Level 82: VFD Drive — R-Y-B-E Input do, phir U-V-W Output aur Motor Body Earth sahi lagao!",
+    parts: [
+      { type: 'db', x: 10, y: 75, w: 62, h: 265, label: 'MCCB' },
+      { type: 'vfd', x: 120, y: 65, w: 118, h: 285, label: 'VFD 75kW' },
+      { type: 'motor', x: 288, y: 80, w: 108, h: 255, label: '3~ MOTOR' }
+    ],
+    terminals: [
+      { id: 'R', x: 72, y: 115, label: 'R', colorHint: '#ef4444' },
+      { id: 'Y', x: 72, y: 175, label: 'Y', colorHint: '#facc15' },
+      { id: 'B', x: 72, y: 235, label: 'B', colorHint: '#3b82f6' },
+      { id: 'E', x: 72, y: 300, label: 'PE', colorHint: '#22c55e' },
+      { id: 'L1', x: 120, y: 115, label: 'L1', colorHint: '#ef4444' }, { id: 'U1', x: 238, y: 115, label: 'U', colorHint: '#ef4444' },
+      { id: 'L2', x: 120, y: 175, label: 'L2', colorHint: '#facc15' }, { id: 'V1', x: 238, y: 175, label: 'V', colorHint: '#facc15' },
+      { id: 'L3', x: 120, y: 235, label: 'L3', colorHint: '#3b82f6' }, { id: 'W1', x: 238, y: 235, label: 'W', colorHint: '#3b82f6' },
+      { id: 'VE', x: 120, y: 300, label: 'PE', colorHint: '#22c55e' }, { id: 'VOE', x: 238, y: 300, label: 'PE', colorHint: '#22c55e' },
+      { id: 'MU', x: 288, y: 115, label: 'U', colorHint: '#ef4444' },
+      { id: 'MV', x: 288, y: 175, label: 'V', colorHint: '#facc15' },
+      { id: 'MW', x: 288, y: 235, label: 'W', colorHint: '#3b82f6' },
+      { id: 'ME', x: 288, y: 300, label: 'PE', colorHint: '#22c55e' }
+    ],
+    required: [
+      { a: 'R', b: 'L1', color: 'red' }, { a: 'U1', b: 'MU', color: 'red' },
+      { a: 'Y', b: 'L2', color: 'yellow' }, { a: 'V1', b: 'MV', color: 'yellow' },
+      { a: 'B', b: 'L3', color: 'blue' }, { a: 'W1', b: 'MW', color: 'blue' },
+      { a: 'E', b: 'VE', color: 'green' }, { a: 'VOE', b: 'ME', color: 'green' }
+    ],
+    forbidden: [['L1', 'U1'], ['L2', 'V1'], ['L3', 'W1'], ['L1', 'L2'], ['U1', 'ME']],
+    winMsg: "✅ Shandaar! Proper earthing ke saath 75kW VFD Drive bina noise ke smooth chalegi!"
+  },
+
+  // Level 83: VFD Analog Speed Potentiometer (+10V / AI1 / GND) + FWD Command
+  {
+    title: "Level 83: VFD Speed Pot — +10V, AI1 (Wiper) aur GND ko Potentiometer se jodo + DI1 par FWD signal do!",
+    parts: [
+      { type: 'switch', x: 14, y: 50, w: 88, h: 175, label: 'SPEED POT' },
+      { type: 'button', x: 14, y: 255, w: 88, h: 95, label: 'FWD CMD' },
+      { type: 'vfd', x: 242, y: 55, w: 148, h: 295, label: 'VFD CTRL' }
+    ],
+    terminals: [
+      { id: 'P10', x: 102, y: 88, label: '+10V', colorHint: '#ef4444' },
+      { id: 'PW', x: 102, y: 138, label: 'WIP', colorHint: '#facc15' },
+      { id: 'PG', x: 102, y: 188, label: 'GND', colorHint: '#9ca3af' },
+      { id: 'FC', x: 102, y: 280, label: 'COM', colorHint: '#9ca3af' },
+      { id: 'FO', x: 102, y: 325, label: 'NO', colorHint: '#3b82f6' },
+      { id: 'V10', x: 242, y: 88, label: '+10V', colorHint: '#ef4444' },
+      { id: 'AI1', x: 242, y: 138, label: 'AI1', colorHint: '#facc15' },
+      { id: 'GND', x: 242, y: 188, label: 'GND', colorHint: '#9ca3af' },
+      { id: 'DCM', x: 242, y: 280, label: 'DCM', colorHint: '#9ca3af' },
+      { id: 'DI1', x: 242, y: 325, label: 'DI1', colorHint: '#3b82f6' }
+    ],
+    required: [
+      { a: 'P10', b: 'V10', color: 'red' },
+      { a: 'PW', b: 'AI1', color: 'yellow' },
+      { a: 'PG', b: 'GND', color: 'black' },
+      { a: 'FC', b: 'DCM', color: 'black' },
+      { a: 'FO', b: 'DI1', color: 'blue' }
+    ],
+    forbidden: [['P10', 'PG'], ['V10', 'GND'], ['V10', 'AI1'], ['DI1', 'V10']],
+    winMsg: "🔥 EXPERT LEVEL! Ab knob ghumate hi 0 se 50Hz tak speed exact control hogi!"
+  },
+
+  // Level 84: PLC Sinking/Sourcing + 24V SMPS Protection
+  {
+    title: "Level 84: PLC Rack Power — 230V AC ko SMPS mein do, aur +24V/0V DC ko PLC CPU + DI Common par lagao!",
+    parts: [
+      { type: 'db', x: 10, y: 80, w: 62, h: 250, label: '230V MCB' },
+      { type: 'transformer', x: 112, y: 70, w: 96, h: 270, label: 'SMPS 24V' },
+      { type: 'plc', x: 262, y: 70, w: 130, h: 270, label: 'PLC CPU' }
+    ],
+    terminals: [
+      { id: 'AL', x: 72, y: 130, label: 'L', colorHint: '#ef4444' },
+      { id: 'AN', x: 72, y: 255, label: 'N', colorHint: '#9ca3af' },
+      { id: 'SL', x: 112, y: 130, label: 'L', colorHint: '#ef4444' }, { id: 'DP', x: 208, y: 115, label: '+24V', colorHint: '#ef4444' },
+      { id: 'SN', x: 112, y: 255, label: 'N', colorHint: '#9ca3af' }, { id: 'DM', x: 208, y: 210, label: '0V', colorHint: '#9ca3af' },
+      { id: 'PE', x: 208, y: 295, label: 'PE', colorHint: '#22c55e' },
+      { id: 'PL', x: 262, y: 115, label: 'L+', colorHint: '#ef4444' },
+      { id: 'PM', x: 262, y: 210, label: 'M', colorHint: '#9ca3af' },
+      { id: '1M', x: 262, y: 162, label: '1M', colorHint: '#9ca3af' },
+      { id: 'PPE', x: 262, y: 295, label: 'PE', colorHint: '#22c55e' }
+    ],
+    required: [
+      { a: 'AL', b: 'SL', color: 'red' }, { a: 'AN', b: 'SN', color: 'black' },
+      { a: 'DP', b: 'PL', color: 'red' }, { a: 'DM', b: 'PM', color: 'black' },
+      { a: 'DM', b: '1M', color: 'black' }, { a: 'PE', b: 'PPE', color: 'green' }
+    ],
+    forbidden: [['AL', 'AN'], ['DP', 'DM'], ['AL', 'PL'], ['DP', '1M']],
+    winMsg: "✅ PLC Ready! AC/DC isolation ke saath CPU aur 1M Common bilkul safe hain!"
+  },
+
+  // Level 85: PLC Interlock Sensor (START + STOP + Proximity Sensor)
+  {
+    title: "Level 85: Automation Inputs — +24V se START (I0.0), STOP (I0.1), aur Proximity Sensor (I0.2) wire karo!",
+    parts: [
+      { type: 'button', x: 14, y: 30, w: 74, h: 85, label: 'START' },
+      { type: 'button', x: 14, y: 150, w: 74, h: 85, label: 'STOP' },
+      { type: 'timer', x: 14, y: 270, w: 74, h: 95, label: 'PROX PNP' },
+      { type: 'plc', x: 245, y: 55, w: 145, h: 295, label: 'PLC DI' }
+    ],
+    terminals: [
+      { id: 'S1', x: 88, y: 72, label: 'NO', colorHint: '#22c55e' },
+      { id: 'T1', x: 88, y: 192, label: 'NC', colorHint: '#ef4444' },
+      { id: 'PX', x: 88, y: 300, label: 'SIG', colorHint: '#facc15' },
+      { id: 'PN', x: 88, y: 340, label: '0V', colorHint: '#9ca3af' },
+      { id: 'I0', x: 245, y: 95, label: 'I0.0', colorHint: '#22c55e' },
+      { id: 'I1', x: 245, y: 192, label: 'I0.1', colorHint: '#ef4444' },
+      { id: 'I2', x: 245, y: 295, label: 'I0.2', colorHint: '#facc15' },
+      { id: 'M0', x: 245, y: 340, label: '0V', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'S1', b: 'I0', color: 'green' },
+      { a: 'T1', b: 'I1', color: 'red' },
+      { a: 'PX', b: 'I2', color: 'yellow' },
+      { a: 'PN', b: 'M0', color: 'black' }
+    ],
+    forbidden: [['I0', 'I1'], ['I1', 'I2'], ['PX', 'PN']],
+    winMsg: "✅ Conveyor Sensor Live! Object aate hi PLC turant detect kar lega!"
+  },
+
+  // Level 86: PLC Dual Output → Interposing Relay → Solenoid & Alarm
+  {
+    title: "Level 86: PLC Output Card — Q0.0 se Valve Relay (R1) aur Q0.1 se Fault Hooter Relay (R2) trigger karo!",
+    parts: [
+      { type: 'plc', x: 12, y: 75, w: 80, h: 260, label: 'PLC DQ' },
+      { type: 'contactor', x: 140, y: 40, w: 86, h: 135, label: 'RLY 1' },
+      { type: 'contactor', x: 140, y: 225, w: 86, h: 135, label: 'RLY 2' },
+      { type: 'lamp', x: 286, y: 40, w: 104, h: 135, label: 'VALVE (G)' },
+      { type: 'lamp', x: 286, y: 225, w: 104, h: 135, label: 'ALARM (R)' }
+    ],
+    terminals: [
+      { id: 'Q0', x: 92, y: 115, label: 'Q0.0', colorHint: '#3b82f6' },
+      { id: 'Q1', x: 92, y: 295, label: 'Q0.1', colorHint: '#facc15' },
+      { id: 'R1A', x: 140, y: 115, label: 'A1', colorHint: '#3b82f6' }, { id: 'R1N', x: 226, y: 115, label: 'NO', colorHint: '#22c55e' },
+      { id: 'R2A', x: 140, y: 295, label: 'A1', colorHint: '#facc15' }, { id: 'R2N', x: 226, y: 295, label: 'NO', colorHint: '#ef4444' },
+      { id: 'VL', x: 286, y: 115, label: 'L', colorHint: '#22c55e' },
+      { id: 'AL', x: 286, y: 295, label: 'L', colorHint: '#ef4444' }
+    ],
+    required: [
+      { a: 'Q0', b: 'R1A', color: 'blue' }, { a: 'R1N', b: 'VL', color: 'green' },
+      { a: 'Q1', b: 'R2A', color: 'yellow' }, { a: 'R2N', b: 'AL', color: 'red' }
+    ],
+    forbidden: [['Q0', 'VL'], ['Q1', 'AL'], ['R1A', 'R2A']],
+    winMsg: "✅ Shabaash! Dono field loads PLC card se 100% isolated aur safe hain!"
+  },
+
+  // Level 87: Hybrid Solar String + Battery Bank + DC Breaker
+  {
+    title: "Level 87: Hybrid Solar DC — PV String (+ / -) aur Battery Bank (+ / -) ko DC SPD ke through Inverter se jodo!",
+    parts: [
+      { type: 'db', x: 12, y: 35, w: 72, h: 145, label: 'PV STRING' },
+      { type: 'db', x: 12, y: 225, w: 72, h: 145, label: 'BATTERY' },
+      { type: 'solar', x: 252, y: 55, w: 138, h: 300, label: 'HYBRID INV' }
+    ],
+    terminals: [
+      { id: 'PP', x: 84, y: 78, label: 'PV+', colorHint: '#ef4444' },
+      { id: 'PN', x: 84, y: 138, label: 'PV-', colorHint: '#9ca3af' },
+      { id: 'BP', x: 84, y: 265, label: 'B+', colorHint: '#facc15' },
+      { id: 'BN', x: 84, y: 325, label: 'B-', colorHint: '#9ca3af' },
+      { id: 'IP', x: 252, y: 78, label: 'PV+', colorHint: '#ef4444' },
+      { id: 'IN', x: 252, y: 138, label: 'PV-', colorHint: '#9ca3af' },
+      { id: 'IBP', x: 252, y: 265, label: 'BAT+', colorHint: '#facc15' },
+      { id: 'IBN', x: 252, y: 325, label: 'BAT-', colorHint: '#9ca3af' },
+      { id: 'PE', x: 252, y: 200, label: 'PE', colorHint: '#22c55e' },
+      { id: 'GE', x: 84, y: 200, label: 'PE', colorHint: '#22c55e' }
+    ],
+    required: [
+      { a: 'PP', b: 'IP', color: 'red' }, { a: 'PN', b: 'IN', color: 'black' },
+      { a: 'BP', b: 'IBP', color: 'yellow' }, { a: 'BN', b: 'IBN', color: 'black' },
+      { a: 'GE', b: 'PE', color: 'green' }
+    ],
+    forbidden: [['PP', 'PN'], ['BP', 'BN'], ['PP', 'BP'], ['IP', 'IBP']],
+    winMsg: "☀️🔋 Hybrid Ready! Din mein Solar se chalega aur raat ko Battery backup dega!"
+  },
+
+  // Level 88: Solar Anti-Islanding + Bidirectional Net Meter
+  {
+    title: "Level 88: Grid-Tie Net Meter — Solar AC (R-Y-B-N) ko kWh Meter se hote hue Main Busbar tak jodo!",
+    parts: [
+      { type: 'solar', x: 10, y: 70, w: 80, h: 270, label: 'INV AC' },
+      { type: 'meter', x: 140, y: 70, w: 96, h: 270, label: 'kWh NET' },
+      { type: 'db', x: 288, y: 70, w: 102, h: 270, label: 'GRID BUS' }
+    ],
+    terminals: [
+      { id: 'SR', x: 90, y: 115, label: 'R', colorHint: '#ef4444' },
+      { id: 'SY', x: 90, y: 175, label: 'Y', colorHint: '#facc15' },
+      { id: 'SB', x: 90, y: 235, label: 'B', colorHint: '#3b82f6' },
+      { id: 'SN', x: 90, y: 295, label: 'N', colorHint: '#9ca3af' },
+      { id: 'MR1', x: 140, y: 115, label: 'IN', colorHint: '#ef4444' }, { id: 'MR2', x: 236, y: 115, label: 'OUT', colorHint: '#ef4444' },
+      { id: 'MY1', x: 140, y: 175, label: 'IN', colorHint: '#facc15' }, { id: 'MY2', x: 236, y: 175, label: 'OUT', colorHint: '#facc15' },
+      { id: 'MB1', x: 140, y: 235, label: 'IN', colorHint: '#3b82f6' }, { id: 'MB2', x: 236, y: 235, label: 'OUT', colorHint: '#3b82f6' },
+      { id: 'MN1', x: 140, y: 295, label: 'IN', colorHint: '#9ca3af' }, { id: 'MN2', x: 236, y: 295, label: 'OUT', colorHint: '#9ca3af' },
+      { id: 'GR', x: 288, y: 115, label: 'R', colorHint: '#ef4444' },
+      { id: 'GY', x: 288, y: 175, label: 'Y', colorHint: '#facc15' },
+      { id: 'GB', x: 288, y: 235, label: 'B', colorHint: '#3b82f6' },
+      { id: 'GN', x: 288, y: 295, label: 'N', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'SR', b: 'MR1', color: 'red' }, { a: 'MR2', b: 'GR', color: 'red' },
+      { a: 'SY', b: 'MY1', color: 'yellow' }, { a: 'MY2', b: 'GY', color: 'yellow' },
+      { a: 'SB', b: 'MB1', color: 'blue' }, { a: 'MB2', b: 'GB', color: 'blue' },
+      { a: 'SN', b: 'MN1', color: 'black' }, { a: 'MN2', b: 'GN', color: 'black' }
+    ],
+    forbidden: [['MR1', 'MR2'], ['MY1', 'MY2'], ['MB1', 'MB2'], ['SR', 'SY']],
+    winMsg: "✅ Net Metering Active! Export aur Import dono units meter par accurately count hongi!"
+  },
+
+  // Level 89: Full ATS (4-Pole Grid ↔ DG) with Neutral Switching
+  {
+    title: "Level 89: ATS 4-Pole — Grid (R-Y-B-N) ko Source A aur DG (R-Y-B-N) ko Source B par bina cross kiye jodo!",
+    parts: [
+      { type: 'db', x: 10, y: 30, w: 72, h: 160, label: 'GRID 4P' },
+      { type: 'db', x: 10, y: 220, w: 72, h: 160, label: 'DG 4P' },
+      { type: 'ats', x: 245, y: 35, w: 145, h: 340, label: 'ATS PANEL' }
+    ],
+    terminals: [
+      { id: 'GR', x: 82, y: 58, label: 'R', colorHint: '#ef4444' },
+      { id: 'GY', x: 82, y: 95, label: 'Y', colorHint: '#facc15' },
+      { id: 'GB', x: 82, y: 132, label: 'B', colorHint: '#3b82f6' },
+      { id: 'GN', x: 82, y: 168, label: 'N', colorHint: '#9ca3af' },
+      { id: 'DR', x: 82, y: 248, label: 'R', colorHint: '#ef4444' },
+      { id: 'DY', x: 82, y: 285, label: 'Y', colorHint: '#facc15' },
+      { id: 'DB', x: 82, y: 322, label: 'B', colorHint: '#3b82f6' },
+      { id: 'DN', x: 82, y: 358, label: 'N', colorHint: '#9ca3af' },
+      { id: 'A1', x: 245, y: 58, label: 'A-R', colorHint: '#ef4444' },
+      { id: 'A2', x: 245, y: 95, label: 'A-Y', colorHint: '#facc15' },
+      { id: 'A3', x: 245, y: 132, label: 'A-B', colorHint: '#3b82f6' },
+      { id: 'A4', x: 245, y: 168, label: 'A-N', colorHint: '#9ca3af' },
+      { id: 'B1', x: 245, y: 248, label: 'B-R', colorHint: '#ef4444' },
+      { id: 'B2', x: 245, y: 285, label: 'B-Y', colorHint: '#facc15' },
+      { id: 'B3', x: 245, y: 322, label: 'B-B', colorHint: '#3b82f6' },
+      { id: 'B4', x: 245, y: 358, label: 'B-N', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'GR', b: 'A1', color: 'red' }, { a: 'GY', b: 'A2', color: 'yellow' }, { a: 'GB', b: 'A3', color: 'blue' }, { a: 'GN', b: 'A4', color: 'black' },
+      { a: 'DR', b: 'B1', color: 'red' }, { a: 'DY', b: 'B2', color: 'yellow' }, { a: 'DB', b: 'B3', color: 'blue' }, { a: 'DN', b: 'B4', color: 'black' }
+    ],
+    forbidden: [['A1', 'B1'], ['A2', 'B2'], ['A3', 'B3'], ['A4', 'B4']],
+    winMsg: "🔥 Zero Out-of-Phase! 4-Pole ATS ab bilkul safely Grid aur DG switch karega!"
+  },
+
+  // Level 90: APFC Capacitor Bank + CT Relay Feedback
+  {
+    title: "Level 90: APFC 100kVAR — Busbar se R-Y-B Capacitor Duty Contactor ke through Bank tak + CT S1/S2 wire karo!",
+    parts: [
+      { type: 'db', x: 10, y: 65, w: 66, h: 275, label: 'BUSBAR' },
+      { type: 'contactor', x: 130, y: 65, w: 96, h: 275, label: 'CAP KM' },
+      { type: 'meter', x: 285, y: 55, w: 105, h: 120, label: 'APFC REL' },
+      { type: 'db', x: 285, y: 205, w: 105, h: 145, label: '100 kVAR' }
+    ],
+    terminals: [
+      { id: 'R', x: 76, y: 110, label: 'R', colorHint: '#ef4444' },
+      { id: 'Y', x: 76, y: 185, label: 'Y', colorHint: '#facc15' },
+      { id: 'B', x: 76, y: 260, label: 'B', colorHint: '#3b82f6' },
+      { id: 'C1', x: 130, y: 110, label: 'L1', colorHint: '#ef4444' }, { id: 'T1', x: 226, y: 225, label: 'T1', colorHint: '#ef4444' },
+      { id: 'C2', x: 130, y: 185, label: 'L2', colorHint: '#facc15' }, { id: 'T2', x: 226, y: 275, label: '#facc15', label: 'T2', colorHint: '#facc15' },
+      { id: 'C3', x: 130, y: 260, label: 'L3', colorHint: '#3b82f6' }, { id: 'T3', x: 226, y: 325, label: 'T3', colorHint: '#3b82f6' },
+      { id: 'PR', x: 285, y: 95, label: 'V1', colorHint: '#ef4444' },
+      { id: 'PY', x: 285, y: 140, label: 'V2', colorHint: '#facc15' },
+      { id: 'K1', x: 285, y: 225, label: 'R', colorHint: '#ef4444' },
+      { id: 'K2', x: 285, y: 275, label: 'Y', colorHint: '#facc15' },
+      { id: 'K3', x: 285, y: 325, label: 'B', colorHint: '#3b82f6' }
+    ],
+    required: [
+      { a: 'R', b: 'C1', color: 'red' }, { a: 'T1', b: 'K1', color: 'red' },
+      { a: 'Y', b: 'C2', color: 'yellow' }, { a: 'T2', b: 'K2', color: 'yellow' },
+      { a: 'B', b: 'C3', color: 'blue' }, { a: 'T3', b: 'K3', color: 'blue' },
+      { a: 'R', b: 'PR', color: 'red' }, { a: 'Y', b: 'PY', color: 'yellow' }
+    ],
+    forbidden: [['C1', 'C2'], ['C2', 'C3'], ['PR', 'PY']],
+    winMsg: "✅ 0.99 Power Factor! Auto Capacitor bank ne industrial efficiency peak par pahuncha di!"
+  },
+
+  // Level 91: Chiller + Cooling Tower + Flow Switch Triple Interlock
+  {
+    title: "Level 91: HVAC Triple Interlock — CT Fan (NO) → Water Flow Switch (NO) → Chiller Compressor Coil (A1)!",
+    parts: [
+      { type: 'contactor', x: 12, y: 90, w: 86, h: 225, label: 'CT FAN' },
+      { type: 'switch', x: 140, y: 90, w: 88, h: 225, label: 'FLOW SW' },
+      { type: 'contactor', x: 275, y: 90, w: 112, h: 225, label: 'CHILLER' }
+    ],
+    terminals: [
+      { id: 'C14', x: 98, y: 150, label: '14', colorHint: '#facc15' },
+      { id: 'F1', x: 140, y: 150, label: 'COM', colorHint: '#facc15' },
+      { id: 'F2', x: 228, y: 150, label: 'NO', colorHint: '#3b82f6' },
+      { id: 'A1', x: 275, y: 150, label: 'A1', colorHint: '#3b82f6' },
+      { id: 'A2', x: 275, y: 255, label: 'A2', colorHint: '#9ca3af' },
+      { id: 'N', x: 98, y: 255, label: 'N', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'C14', b: 'F1', color: 'yellow' },
+      { a: 'F2', b: 'A1', color: 'blue' },
+      { a: 'N', b: 'A2', color: 'black' }
+    ],
+    forbidden: [['C14', 'A1'], ['A1', 'A2']],
+    winMsg: "✅ Compressor Protected! Bina paani ke flow aur CT fan ke Chiller kabhi start nahi hoga!"
+  },
+
+  // Level 92: Fire Alarm (FACP) AHU Trip + Exhaust Fan Force Start
+  {
+    title: "Level 92: Fire Safety Matrix — FACP NC se Supply AHU band karo aur FACP NO se Smoke Exhaust Fan chalao!",
+    parts: [
+      { type: 'olr', x: 14, y: 65, w: 96, h: 280, label: 'FACP RLY' },
+      { type: 'contactor', x: 262, y: 40, w: 126, h: 135, label: 'AHU (STOP)' },
+      { type: 'contactor', x: 262, y: 225, w: 126, h: 135, label: 'SMOKE FAN' }
+    ],
+    terminals: [
+      { id: 'L', x: 14, y: 205, label: 'L', colorHint: '#ef4444' },
+      { id: 'NC', x: 110, y: 108, label: 'NC', colorHint: '#ef4444' },
+      { id: 'NO', x: 110, y: 292, label: 'NO', colorHint: '#facc15' },
+      { id: 'AA1', x: 262, y: 108, label: 'A1', colorHint: '#ef4444' },
+      { id: 'EA1', x: 262, y: 292, label: 'A1', colorHint: '#facc15' },
+      { id: 'AA2', x: 262, y: 150, label: 'A2', colorHint: '#9ca3af' },
+      { id: 'EA2', x: 262, y: 335, label: 'A2', colorHint: '#9ca3af' },
+      { id: 'N', x: 60, y: 365, label: 'N', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'NC', b: 'AA1', color: 'red' },
+      { a: 'NO', b: 'EA1', color: 'yellow' },
+      { a: 'N', b: 'AA2', color: 'black' },
+      { a: 'N', b: 'EA2', color: 'black' }
+    ],
+    forbidden: [['NC', 'EA1'], ['NO', 'AA1'], ['AA1', 'EA1']],
+    winMsg: "🔥 Life Safety Champion! Fire aate hi AHU band hoga aur Smoke Fan dhuan bahar nikalega!"
+  },
+
+  // Level 93: Lift Safety Chain (Door + Limit + E-Stop in Series)
+  {
+    title: "Level 93: Lift Safety Chain — E-Stop → Landing Door → Car Door → Brake Contactor A1 (strict series)!",
+    parts: [
+      { type: 'button', x: 10, y: 80, w: 72, h: 95, label: 'E-STOP' },
+      { type: 'switch', x: 108, y: 80, w: 72, h: 95, label: 'DOOR 1' },
+      { type: 'switch', x: 205, y: 80, w: 72, h: 95, label: 'DOOR 2' },
+      { type: 'contactor', x: 280, y: 220, w: 112, h: 145, label: 'BRAKE KM' }
+    ],
+    terminals: [
+      { id: 'E1', x: 10, y: 128, label: 'L', colorHint: '#ef4444' }, { id: 'E2', x: 82, y: 128, label: '2', colorHint: '#ef4444' },
+      { id: 'D1A', x: 108, y: 128, label: '1', colorHint: '#facc15' }, { id: 'D1B', x: 180, y: 128, label: '2', colorHint: '#facc15' },
+      { id: 'D2A', x: 205, y: 128, label: '1', colorHint: '#3b82f6' }, { id: 'D2B', x: 277, y: 128, label: '2', colorHint: '#3b82f6' },
+      { id: 'A1', x: 280, y: 265, label: 'A1', colorHint: '#3b82f6' },
+      { id: 'A2', x: 280, y: 330, label: 'A2', colorHint: '#9ca3af' },
+      { id: 'N', x: 50, y: 330, label: 'N', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'E2', b: 'D1A', color: 'yellow' },
+      { a: 'D1B', b: 'D2A', color: 'blue' },
+      { a: 'D2B', b: 'A1', color: 'blue' },
+      { a: 'N', b: 'A2', color: 'black' }
+    ],
+    forbidden: [['E2', 'A1'], ['D1B', 'A1'], ['A1', 'A2']],
+    winMsg: "✅ Zero Accident! Safety chain ka ek bhi contact khula toh Lift brake lock rahega!"
+  },
+
+  // Level 94: Smart Street Light (Photocell + Timer Override + Contactor)
+  {
+    title: "Level 94: Street Light Panel — Photocell aur Astronomical Timer ko parallel mein rakh kar Contactor chalao!",
+    parts: [
+      { type: 'timer', x: 16, y: 40, w: 92, h: 125, label: 'PHOTOCELL' },
+      { type: 'timer', x: 16, y: 225, w: 92, h: 125, label: 'ASTRO TMR' },
+      { type: 'contactor', x: 262, y: 110, w: 125, h: 185, label: 'LIGHT KM' }
+    ],
+    terminals: [
+      { id: 'PO', x: 108, y: 102, label: 'OUT', colorHint: '#facc15' },
+      { id: 'TO', x: 108, y: 288, label: 'OUT', colorHint: '#3b82f6' },
+      { id: 'A1', x: 262, y: 155, label: 'A1', colorHint: '#ef4444' },
+      { id: 'A2', x: 262, y: 250, label: 'A2', colorHint: '#9ca3af' },
+      { id: 'N', x: 60, y: 368, label: 'N', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'PO', b: 'A1', color: 'yellow' },
+      { a: 'TO', b: 'A1', color: 'blue' },
+      { a: 'N', b: 'A2', color: 'black' }
+    ],
+    forbidden: [['A1', 'A2']],
+    winMsg: "✅ Dual Redundancy! Chahe badal ho ya shaam, street lights time par ON ho jayengi!"
+  },
+
+  // Level 95: Dual 22kW EV Charger Load-Sharing Panel
+  {
+    title: "Level 95: EV Hub — 3-Phase RCBO se Charger 1 (R-Y-B-E) aur Charger 2 (N) ko sahi balance karke jodo!",
+    parts: [
+      { type: 'db', x: 12, y: 65, w: 72, h: 285, label: 'RCBO 4P' },
+      { type: 'vfd', x: 255, y: 35, w: 132, h: 150, label: 'EV-1 22kW' },
+      { type: 'vfd', x: 255, y: 225, w: 132, h: 150, label: 'EV-2 22kW' }
+    ],
+    terminals: [
+      { id: 'R', x: 84, y: 105, label: 'R', colorHint: '#ef4444' },
+      { id: 'Y', x: 84, y: 162, label: 'Y', colorHint: '#facc15' },
+      { id: 'B', x: 84, y: 218, label: 'B', colorHint: '#3b82f6' },
+      { id: 'N', x: 84, y: 274, label: 'N', colorHint: '#9ca3af' },
+      { id: 'E', x: 84, y: 330, label: 'PE', colorHint: '#22c55e' },
+      { id: 'E1R', x: 255, y: 70, label: 'L1', colorHint: '#ef4444' },
+      { id: 'E1Y', x: 255, y: 112, label: 'L2', colorHint: '#facc15' },
+      { id: 'E1B', x: 255, y: 155, label: 'L3', colorHint: '#3b82f6' },
+      { id: 'E2N', x: 255, y: 274, label: 'N', colorHint: '#9ca3af' },
+      { id: 'E2E', x: 255, y: 330, label: 'PE', colorHint: '#22c55e' }
+    ],
+    required: [
+      { a: 'R', b: 'E1R', color: 'red' },
+      { a: 'Y', b: 'E1Y', color: 'yellow' },
+      { a: 'B', b: 'E1B', color: 'blue' },
+      { a: 'N', b: 'E2N', color: 'black' },
+      { a: 'E', b: 'E2E', color: 'green' }
+    ],
+    forbidden: [['R', 'Y'], ['Y', 'B'], ['R', 'N'], ['R', 'E']],
+    winMsg: "⚡ Fast Charging Hub Live! 44kW total EV load bilkul balanced hai!"
+  },
+
+  // Level 96: Data Center Online UPS + Maintenance Bypass (STS)
+  {
+    title: "Level 96: Tier-4 Data Center — Server Bus ko UPS Output aur Static Bypass dono se zero-downtime wiring do!",
+    parts: [
+      { type: 'db', x: 10, y: 35, w: 72, h: 145, label: 'UPS INV' },
+      { type: 'db', x: 10, y: 225, w: 72, h: 145, label: 'MAINT BYP' },
+      { type: 'ats', x: 245, y: 65, w: 142, h: 275, label: 'STS/MBP' }
+    ],
+    terminals: [
+      { id: 'UL', x: 82, y: 80, label: 'L', colorHint: '#facc15' },
+      { id: 'UN', x: 82, y: 135, label: 'N', colorHint: '#9ca3af' },
+      { id: 'BL', x: 82, y: 270, label: 'L', colorHint: '#ef4444' },
+      { id: 'BN', x: 82, y: 325, label: 'N', colorHint: '#9ca3af' },
+      { id: 'SL1', x: 245, y: 110, label: 'UPS-L', colorHint: '#facc15' },
+      { id: 'SL2', x: 245, y: 200, label: 'BYP-L', colorHint: '#ef4444' },
+      { id: 'SN', x: 245, y: 295, label: 'N', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'UL', b: 'SL1', color: 'yellow' },
+      { a: 'BL', b: 'SL2', color: 'red' },
+      { a: 'UN', b: 'SN', color: 'black' },
+      { a: 'BN', b: 'SN', color: 'black' }
+    ],
+    forbidden: [['UL', 'BL'], ['SL1', 'SL2']],
+    winMsg: "✅ 99.99% Uptime! Server bina 1 second band hue maintenance mode par ja sakta hai!"
+  },
+
+  // Level 97: VFD + DOL Bypass Interlock (3-Phase + Phase Match)
+  {
+    title: "Level 97: VFD/Bypass Panel — VFD (U-V-W) aur Bypass KM (T1-T2-T3) dono ko bina phase swap kiye Motor se jodo!",
+    parts: [
+      { type: 'vfd', x: 14, y: 35, w: 94, h: 155, label: 'VFD OUT' },
+      { type: 'contactor', x: 14, y: 220, w: 94, h: 155, label: 'BYP KM' },
+      { type: 'motor', x: 266, y: 95, w: 122, h: 225, label: 'AHU MTR' }
+    ],
+    terminals: [
+      { id: 'VU', x: 108, y: 72, label: 'U', colorHint: '#ef4444' },
+      { id: 'VV', x: 108, y: 112, label: 'V', colorHint: '#facc15' },
+      { id: 'VW', x: 108, y: 152, label: 'W', colorHint: '#3b82f6' },
+      { id: 'BU', x: 108, y: 258, label: 'T1', colorHint: '#ef4444' },
+      { id: 'BV', x: 108, y: 298, label: 'T2', colorHint: '#facc15' },
+      { id: 'BW', x: 108, y: 338, label: 'T3', colorHint: '#3b82f6' },
+      { id: 'MU', x: 266, y: 140, label: 'U', colorHint: '#ef4444' },
+      { id: 'MV', x: 266, y: 205, label: 'V', colorHint: '#facc15' },
+      { id: 'MW', x: 266, y: 270, label: 'W', colorHint: '#3b82f6' }
+    ],
+    required: [
+      { a: 'VU', b: 'MU', color: 'red' }, { a: 'VV', b: 'MV', color: 'yellow' }, { a: 'VW', b: 'MW', color: 'blue' },
+      { a: 'BU', b: 'MU', color: 'red' }, { a: 'BV', b: 'MV', color: 'yellow' }, { a: 'BW', b: 'MW', color: 'blue' }
+    ],
+    forbidden: [['VU', 'VV'], ['BU', 'BV'], ['VU', 'MV'], ['BU', 'MW']],
+    winMsg: "✅ Exact Phase Match! VFD fail hone par bhi fan seedhi direction mein bypass par chalega!"
+  },
+
+  // Level 98: Type-1+2 Lightning SPD + Earth Pit Grid
+  {
+    title: "Level 98: Lightning SPD — Main 415V DB ke paanchon poles (R-Y-B-N-PE) ko 40kA Surge Arrestor par sahi jodo!",
+    parts: [
+      { type: 'db', x: 12, y: 60, w: 74, h: 295, label: 'MAIN ACB' },
+      { type: 'olr', x: 256, y: 60, w: 132, h: 295, label: 'SPD 40kA' }
+    ],
+    terminals: [
+      { id: 'R', x: 86, y: 100, label: 'R', colorHint: '#ef4444' },
+      { id: 'Y', x: 86, y: 155, label: 'Y', colorHint: '#facc15' },
+      { id: 'B', x: 86, y: 210, label: 'B', colorHint: '#3b82f6' },
+      { id: 'N', x: 86, y: 265, label: 'N', colorHint: '#9ca3af' },
+      { id: 'E', x: 86, y: 320, label: 'PE', colorHint: '#22c55e' },
+      { id: 'SR', x: 256, y: 100, label: 'L1', colorHint: '#ef4444' },
+      { id: 'SY', x: 256, y: 155, label: 'L2', colorHint: '#facc15' },
+      { id: 'SB', x: 256, y: 210, label: 'L3', colorHint: '#3b82f6' },
+      { id: 'SN', x: 256, y: 265, label: 'N', colorHint: '#9ca3af' },
+      { id: 'SE', x: 256, y: 320, label: 'PE', colorHint: '#22c55e' }
+    ],
+    required: [
+      { a: 'R', b: 'SR', color: 'red' },
+      { a: 'Y', b: 'SY', color: 'yellow' },
+      { a: 'B', b: 'SB', color: 'blue' },
+      { a: 'N', b: 'SN', color: 'black' },
+      { a: 'E', b: 'SE', color: 'green' }
+    ],
+    forbidden: [['R', 'Y'], ['Y', 'B'], ['R', 'N'], ['R', 'E']],
+    winMsg: "⚡ Surge Protected! Aasmani bijli ab seedha earth pit mein chali jayegi!"
+  },
+
+  // Level 99: Grand Plant Main LV Panel (Trafo → ACB → R-Y-B Lamps + Voltmeter)
+  {
+    title: "Level 99: Grand LV Panel — Trafo se ACB tak R-Y-B do, phir teeno Phase Lamps aur Voltmeter (R-Y) lagao!",
+    parts: [
+      { type: 'transformer', x: 10, y: 70, w: 74, h: 270, label: 'TRAFO LV' },
+      { type: 'db', x: 128, y: 70, w: 80, h: 270, label: 'ACB MAIN' },
+      { type: 'lamp', x: 280, y: 25, w: 105, h: 80, label: 'LAMP (R)' },
+      { type: 'lamp', x: 280, y: 120, w: 105, h: 80, label: 'LAMP (Y)' },
+      { type: 'lamp', x: 280, y: 215, w: 105, h: 80, label: 'LAMP (B)' },
+      { type: 'meter', x: 280, y: 310, w: 105, h: 80, label: 'VOLT (V)' }
+    ],
+    terminals: [
+      { id: 'TR', x: 84, y: 120, label: 'R', colorHint: '#ef4444' },
+      { id: 'TY', x: 84, y: 205, label: 'Y', colorHint: '#facc15' },
+      { id: 'TB', x: 84, y: 290, label: 'B', colorHint: '#3b82f6' },
+      { id: 'AR', x: 128, y: 120, label: 'R', colorHint: '#ef4444' }, { id: 'OR', x: 208, y: 120, label: 'R', colorHint: '#ef4444' },
+      { id: 'AY', x: 128, y: 205, label: 'Y', colorHint: '#facc15' }, { id: 'OY', x: 208, y: 205, label: 'Y', colorHint: '#facc15' },
+      { id: 'AB', x: 128, y: 290, label: 'B', colorHint: '#3b82f6' }, { id: 'OB', x: 208, y: 290, label: 'B', colorHint: '#3b82f6' },
+      { id: 'LR', x: 280, y: 65, label: 'R', colorHint: '#ef4444' },
+      { id: 'LY', x: 280, y: 160, label: 'Y', colorHint: '#facc15' },
+      { id: 'LB', x: 280, y: 255, label: 'B', colorHint: '#3b82f6' },
+      { id: 'V1', x: 280, y: 335, label: 'R', colorHint: '#ef4444' },
+      { id: 'V2', x: 280, y: 370, label: 'Y', colorHint: '#facc15' }
+    ],
+    required: [
+      { a: 'TR', b: 'AR', color: 'red' }, { a: 'OR', b: 'LR', color: 'red' },
+      { a: 'TY', b: 'AY', color: 'yellow' }, { a: 'OY', b: 'LY', color: 'yellow' },
+      { a: 'TB', b: 'AB', color: 'blue' }, { a: 'OB', b: 'LB', color: 'blue' },
+      { a: 'OR', b: 'V1', color: 'red' }, { a: 'OY', b: 'V2', color: 'yellow' }
+    ],
+    forbidden: [['AR', 'AY'], ['AY', 'AB'], ['V1', 'V2']],
+    winMsg: "🔥 Bas 1 Level door ho! Ab aakhiri Grand Boss Level 100 ki baari!"
+  },
+
+  // Level 100: GRAND FINALE — Ultimate Automated Smart Substation
+  {
+    title: "Level 100 (GRAND FINALE): Smart Substation — Trafo + Solar → ATS → PLC → VFD → Plant Motor + Earth!",
+    parts: [
+      { type: 'transformer', x: 8, y: 40, w: 66, h: 120, label: 'TRAFO' },
+      { type: 'solar', x: 8, y: 225, w: 66, h: 120, label: 'SOLAR' },
+      { type: 'ats', x: 112, y: 100, w: 72, h: 195, label: 'ATS' },
+      { type: 'plc', x: 222, y: 35, w: 72, h: 130, label: 'PLC' },
+      { type: 'vfd', x: 222, y: 225, w: 72, h: 130, label: 'VFD' },
+      { type: 'motor', x: 328, y: 115, w: 78, h: 175, label: 'PLANT' }
+    ],
+    terminals: [
+      { id: 'T1', x: 74, y: 100, label: 'R', colorHint: '#ef4444' },
+      { id: 'S1', x: 74, y: 285, label: 'Y', colorHint: '#facc15' },
+      { id: 'A1', x: 112, y: 145, label: 'A', colorHint: '#ef4444' },
+      { id: 'A2', x: 112, y: 245, label: 'B', colorHint: '#facc15' },
+      { id: 'AO', x: 184, y: 145, label: 'CTRL', colorHint: '#3b82f6' },
+      { id: 'AP', x: 184, y: 245, label: 'PWR', colorHint: '#ef4444' },
+      { id: 'PI', x: 222, y: 98, label: 'IN', colorHint: '#3b82f6' },
+      { id: 'PO', x: 294, y: 98, label: 'RUN', colorHint: '#22c55e' },
+      { id: 'VI', x: 222, y: 285, label: 'IN', colorHint: '#ef4444' },
+      { id: 'VO', x: 294, y: 285, label: 'OUT', colorHint: '#3b82f6' },
+      { id: 'M1', x: 328, y: 155, label: 'CMD', colorHint: '#22c55e' },
+      { id: 'M2', x: 328, y: 245, label: 'PWR', colorHint: '#3b82f6' },
+      { id: 'PE', x: 184, y: 290, label: 'PE', colorHint: '#22c55e' },
+      { id: 'ME', x: 328, y: 285, label: 'PE', colorHint: '#22c55e' }
+    ],
+    required: [
+      { a: 'T1', b: 'A1', color: 'red' },
+      { a: 'S1', b: 'A2', color: 'yellow' },
+      { a: 'AO', b: 'PI', color: 'blue' },
+      { a: 'AP', b: 'VI', color: 'red' },
+      { a: 'PO', b: 'M1', color: 'green' },
+      { a: 'VO', b: 'M2', color: 'blue' },
+      { a: 'PE', b: 'ME', color: 'green' }
+    ],
+    forbidden: [['A1', 'A2'], ['PI', 'VI'], ['AO', 'AP'], ['M1', 'M2']],
+    winMsg: "👑🏆🎉 MUBARAK HO USTAD TAUKIR! Aapne Bijli Master ke poore 100 LEVELS jeet liye! Ab aap asli Chief Electrical Engineer ho!"
+  }
 );
+
    
   
 
