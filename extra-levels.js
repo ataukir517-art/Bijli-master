@@ -1460,8 +1460,558 @@ LEVELS.push(
     ],
     forbidden: [['R', 'Y'], ['Y', 'B'], ['R', 'N'], ['R', 'E'], ['B', 'N']],
     winMsg: "🏆 MUBARAK HO! Phase 1 (Level 60) poora hua! Ab DOL, Forward-Reverse aur Timer shuru hoga!"
+  },
+    // Level 61: DOL Starter (Power Wiring with OLR)
+  {
+    title: "Level 61: DOL Power — R-Y-B ko MCCB → Contactor (KM1) → OLR → 3~ Motor tak jodo.",
+    parts: [
+      { type: 'db', x: 10, y: 90, w: 62, h: 240, label: 'MCCB' },
+      { type: 'contactor', x: 108, y: 90, w: 80, h: 240, label: 'KM1' },
+      { type: 'olr', x: 215, y: 90, w: 72, h: 240, label: 'OLR' },
+      { type: 'motor', x: 315, y: 110, w: 92, h: 200, label: 'MOTOR' }
+    ],
+    terminals: [
+      { id: 'R', x: 72, y: 135, label: 'R', colorHint: '#ef4444' },
+      { id: 'Y', x: 72, y: 205, label: 'Y', colorHint: '#facc15' },
+      { id: 'B', x: 72, y: 275, label: 'B', colorHint: '#3b82f6' },
+      { id: 'L1', x: 108, y: 135, label: 'L1', colorHint: '#ef4444' }, { id: 'T1', x: 188, y: 135, label: 'T1', colorHint: '#ef4444' },
+      { id: 'L2', x: 108, y: 205, label: 'L2', colorHint: '#facc15' }, { id: 'T2', x: 188, y: 205, label: 'T2', colorHint: '#facc15' },
+      { id: 'L3', x: 108, y: 275, label: 'L3', colorHint: '#3b82f6' }, { id: 'T3', x: 188, y: 275, label: 'T3', colorHint: '#3b82f6' },
+      { id: 'O1', x: 215, y: 135, label: '1', colorHint: '#ef4444' }, { id: 'O2', x: 287, y: 135, label: '2', colorHint: '#ef4444' },
+      { id: 'O3', x: 215, y: 205, label: '3', colorHint: '#facc15' }, { id: 'O4', x: 287, y: 205, label: '4', colorHint: '#facc15' },
+      { id: 'O5', x: 215, y: 275, label: '5', colorHint: '#3b82f6' }, { id: 'O6', x: 287, y: 275, label: '6', colorHint: '#3b82f6' },
+      { id: 'U', x: 315, y: 145, label: 'U', colorHint: '#ef4444' },
+      { id: 'V', x: 315, y: 205, label: 'V', colorHint: '#facc15' },
+      { id: 'W', x: 315, y: 265, label: 'W', colorHint: '#3b82f6' }
+    ],
+    required: [
+      { a: 'R', b: 'L1', color: 'red' }, { a: 'T1', b: 'O1', color: 'red' }, { a: 'O2', b: 'U', color: 'red' },
+      { a: 'Y', b: 'L2', color: 'yellow' }, { a: 'T2', b: 'O3', color: 'yellow' }, { a: 'O4', b: 'V', color: 'yellow' },
+      { a: 'B', b: 'L3', color: 'blue' }, { a: 'T3', b: 'O5', color: 'blue' }, { a: 'O6', b: 'W', color: 'blue' }
+    ],
+    forbidden: [['L1', 'L2'], ['L2', 'L3'], ['O1', 'O3'], ['O3', 'O5']],
+    winMsg: "✅ Shabaash! DOL Starter ki full 3-Phase Power path ekdum perfect hai!"
+  },
+
+  // Level 62: Full DOL Control Circuit (OLR + STOP + START + Coil)
+  {
+    title: "Level 62: DOL Control — MCB → OLR (95-96) → STOP → START → Coil A1 + Neutral A2.",
+    parts: [
+      { type: 'db', x: 10, y: 100, w: 60, h: 210, label: 'MCB' },
+      { type: 'olr', x: 92, y: 45, w: 68, h: 110, label: 'OLR NC' },
+      { type: 'button', x: 185, y: 45, w: 66, h: 90, label: 'STOP' },
+      { type: 'button', x: 275, y: 45, w: 66, h: 90, label: 'START' },
+      { type: 'contactor', x: 260, y: 200, w: 120, h: 155, label: 'KM1 COIL' }
+    ],
+    terminals: [
+      { id: 'L', x: 70, y: 145, label: 'L', colorHint: '#ef4444' },
+      { id: 'N', x: 70, y: 260, label: 'N', colorHint: '#9ca3af' },
+      { id: 'C95', x: 92, y: 95, label: '95', colorHint: '#ef4444' }, { id: 'C96', x: 160, y: 95, label: '96', colorHint: '#ef4444' },
+      { id: 'NC1', x: 185, y: 90, label: '1', colorHint: '#ef4444' }, { id: 'NC2', x: 251, y: 90, label: '2', colorHint: '#ef4444' },
+      { id: 'NO1', x: 275, y: 90, label: '3', colorHint: '#ef4444' }, { id: 'NO2', x: 341, y: 90, label: '4', colorHint: '#ef4444' },
+      { id: 'A1', x: 260, y: 245, label: 'A1', colorHint: '#ef4444' },
+      { id: 'A2', x: 260, y: 315, label: 'A2', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'L', b: 'C95', color: 'red' },
+      { a: 'C96', b: 'NC1', color: 'red' },
+      { a: 'NC2', b: 'NO1', color: 'red' },
+      { a: 'NO2', b: 'A1', color: 'red' },
+      { a: 'N', b: 'A2', color: 'black' }
+    ],
+    forbidden: [['L', 'N'], ['A1', 'A2'], ['C95', 'N']],
+    winMsg: "✅ Zabardast! Complete DOL Control safety series ready hai!"
+  },
+
+  // Level 63: Remote Start/Stop Panel (2 Places Control)
+  {
+    title: "Level 63: 2-Place Control — Local & Remote STOP series mein aur dono START parallel mein jodo!",
+    parts: [
+      { type: 'button', x: 16, y: 40, w: 72, h: 85, label: 'STOP 1' },
+      { type: 'button', x: 112, y: 40, w: 72, h: 85, label: 'STOP 2' },
+      { type: 'button', x: 215, y: 30, w: 76, h: 85, label: 'START 1' },
+      { type: 'button', x: 215, y: 145, w: 76, h: 85, label: 'START 2' },
+      { type: 'contactor', x: 310, y: 225, w: 92, h: 135, label: 'KM1' }
+    ],
+    terminals: [
+      { id: 'S1A', x: 16, y: 82, label: '1', colorHint: '#ef4444' }, { id: 'S1B', x: 88, y: 82, label: '2', colorHint: '#ef4444' },
+      { id: 'S2A', x: 112, y: 82, label: '1', colorHint: '#ef4444' }, { id: 'S2B', x: 184, y: 82, label: '2', colorHint: '#ef4444' },
+      { id: 'G1A', x: 215, y: 72, label: '3', colorHint: '#facc15' }, { id: 'G1B', x: 291, y: 72, label: '4', colorHint: '#ef4444' },
+      { id: 'G2A', x: 215, y: 187, label: '3', colorHint: '#facc15' }, { id: 'G2B', x: 291, y: 187, label: '4', colorHint: '#ef4444' },
+      { id: 'A1', x: 310, y: 265, label: 'A1', colorHint: '#ef4444' },
+      { id: 'A2', x: 310, y: 325, label: 'A2', colorHint: '#9ca3af' },
+      { id: 'N', x: 60, y: 325, label: 'N', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'S1B', b: 'S2A', color: 'red' },
+      { a: 'S2B', b: 'G1A', color: 'yellow' },
+      { a: 'G1A', b: 'G2A', color: 'yellow' },
+      { a: 'G1B', b: 'A1', color: 'red' },
+      { a: 'G2B', b: 'A1', color: 'red' },
+      { a: 'N', b: 'A2', color: 'black' }
+    ],
+    forbidden: [['A1', 'A2'], ['S1A', 'N'], ['G1A', 'N']],
+    winMsg: "✅ Smart Industrial Wiring! Ab motor machine ke paas se aur control room dono jagah se chalegi!"
+  },
+
+  // Level 64: Emergency Stop (E-Stop) Safety Loop
+  {
+    title: "Level 64: E-Stop Safety — Red Mushroom E-Stop button ko main control supply ke series mein lagao.",
+    parts: [
+      { type: 'db', x: 14, y: 110, w: 68, h: 200, label: 'CTRL' },
+      { type: 'button', x: 125, y: 80, w: 84, h: 100, label: 'E-STOP' },
+      { type: 'contactor', x: 265, y: 120, w: 120, h: 175, label: 'MAIN KM' }
+    ],
+    terminals: [
+      { id: 'L', x: 82, y: 150, label: 'L', colorHint: '#ef4444' },
+      { id: 'N', x: 82, y: 260, label: 'N', colorHint: '#9ca3af' },
+      { id: 'E1', x: 125, y: 130, label: 'NC1', colorHint: '#ef4444' },
+      { id: 'E2', x: 209, y: 130, label: 'NC2', colorHint: '#ef4444' },
+      { id: 'A1', x: 265, y: 165, label: 'A1', colorHint: '#ef4444' },
+      { id: 'A2', x: 265, y: 255, label: 'A2', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'L', b: 'E1', color: 'red' },
+      { a: 'E2', b: 'A1', color: 'red' },
+      { a: 'N', b: 'A2', color: 'black' }
+    ],
+    forbidden: [['L', 'N'], ['A1', 'A2'], ['E1', 'N']],
+    winMsg: "✅ Safety First! E-Stop dabate hi poora panel turant band ho jayega!"
+  },
+
+  // Level 65: Auto/Manual Selector Switch Control
+  {
+    title: "Level 65: Auto/Manual Panel — Selector Switch se Coil ko AUTO (Timer) ya MANUAL (Button) par chalao.",
+    parts: [
+      { type: 'switch', x: 18, y: 85, w: 80, h: 175, label: 'A/M SW' },
+      { type: 'timer', x: 145, y: 40, w: 90, h: 115, label: 'AUTO TMR' },
+      { type: 'button', x: 145, y: 195, w: 90, h: 95, label: 'MAN BTN' },
+      { type: 'contactor', x: 280, y: 120, w: 112, h: 170, label: 'KM1' }
+    ],
+    terminals: [
+      { id: 'AU', x: 98, y: 125, label: 'AUTO', colorHint: '#facc15' },
+      { id: 'MN', x: 98, y: 220, label: 'MAN', colorHint: '#3b82f6' },
+      { id: 'T1', x: 145, y: 95, label: 'IN', colorHint: '#facc15' }, { id: 'T2', x: 235, y: 95, label: 'OUT', colorHint: '#ef4444' },
+      { id: 'B1', x: 145, y: 242, label: 'IN', colorHint: '#3b82f6' }, { id: 'B2', x: 235, y: 242, label: 'OUT', colorHint: '#ef4444' },
+      { id: 'A1', x: 280, y: 165, label: 'A1', colorHint: '#ef4444' },
+      { id: 'A2', x: 280, y: 255, label: 'A2', colorHint: '#9ca3af' },
+      { id: 'N', x: 58, y: 315, label: 'N', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'AU', b: 'T1', color: 'yellow' }, { a: 'T2', b: 'A1', color: 'red' },
+      { a: 'MN', b: 'B1', color: 'blue' }, { a: 'B2', b: 'A1', color: 'red' },
+      { a: 'N', b: 'A2', color: 'black' }
+    ],
+    forbidden: [['AU', 'MN'], ['A1', 'A2'], ['AU', 'N']],
+    winMsg: "✅ Shandaar! Ab Panel Auto aur Manual dono mode mein smoothly kaam karega!"
+  },
+
+  // Level 66: Forward/Reverse Phase Swap (Power Wiring)
+  {
+    title: "Level 66: Forward/Reverse — Motor ulta ghumane ke liye Reverse side mein R aur Y phase swap karo!",
+    parts: [
+      { type: 'contactor', x: 18, y: 40, w: 96, h: 155, label: 'FWD KM1' },
+      { type: 'contactor', x: 18, y: 225, w: 96, h: 155, label: 'REV KM2' },
+      { type: 'motor', x: 270, y: 105, w: 120, h: 205, label: '3~ MOTOR' }
+    ],
+    terminals: [
+      { id: 'FR', x: 114, y: 75, label: 'R', colorHint: '#ef4444' },
+      { id: 'FY', x: 114, y: 118, label: 'Y', colorHint: '#facc15' },
+      { id: 'FB', x: 114, y: 160, label: 'B', colorHint: '#3b82f6' },
+      { id: 'RR', x: 114, y: 260, label: 'R', colorHint: '#ef4444' },
+      { id: 'RY', x: 114, y: 302, label: 'Y', colorHint: '#facc15' },
+      { id: 'RB', x: 114, y: 345, label: 'B', colorHint: '#3b82f6' },
+      { id: 'U', x: 270, y: 145, label: 'U', colorHint: '#ef4444' },
+      { id: 'V', x: 270, y: 205, label: 'V', colorHint: '#facc15' },
+      { id: 'W', x: 270, y: 265, label: 'W', colorHint: '#3b82f6' }
+    ],
+    required: [
+      { a: 'FR', b: 'U', color: 'red' }, { a: 'FY', b: 'V', color: 'yellow' }, { a: 'FB', b: 'W', color: 'blue' },
+      { a: 'RR', b: 'V', color: 'red' }, { a: 'RY', b: 'U', color: 'yellow' }, { a: 'RB', b: 'W', color: 'blue' }
+    ],
+    forbidden: [['FR', 'FY'], ['FY', 'FB'], ['RR', 'RY']],
+    winMsg: "🔥 EXPERT MOVE! Do phase (R↔Y) swap karte hi Motor Reverse direction mein ghoomne lagi!"
+  },
+
+  // Level 67: Electrical Interlocking (FWD ↔ REV NC)
+  {
+    title: "Level 67: Interlocking — KM1 ka supply KM2 (NC) se aur KM2 ka supply KM1 (NC) se guzaro!",
+    parts: [
+      { type: 'button', x: 14, y: 60, w: 68, h: 85, label: 'FWD BTN' },
+      { type: 'button', x: 14, y: 255, w: 68, h: 85, label: 'REV BTN' },
+      { type: 'contactor', x: 140, y: 50, w: 96, h: 120, label: 'KM1 NC' },
+      { type: 'contactor', x: 140, y: 235, w: 96, h: 120, label: 'KM2 NC' },
+      { type: 'contactor', x: 295, y: 50, w: 95, h: 120, label: 'KM1 COIL' },
+      { type: 'contactor', x: 295, y: 235, w: 95, h: 120, label: 'KM2 COIL' }
+    ],
+    terminals: [
+      { id: 'FB', x: 82, y: 102, label: 'OUT', colorHint: '#ef4444' },
+      { id: 'RB', x: 82, y: 297, label: 'OUT', colorHint: '#facc15' },
+      { id: 'K1I', x: 140, y: 110, label: 'NC1', colorHint: '#facc15' }, { id: 'K1O', x: 236, y: 110, label: 'NC2', colorHint: '#facc15' },
+      { id: 'K2I', x: 140, y: 295, label: 'NC1', colorHint: '#ef4444' }, { id: 'K2O', x: 236, y: 295, label: 'NC2', colorHint: '#ef4444' },
+      { id: 'A1F', x: 295, y: 110, label: 'A1', colorHint: '#ef4444' },
+      { id: 'A1R', x: 295, y: 295, label: 'A1', colorHint: '#facc15' }
+    ],
+    required: [
+      { a: 'FB', b: 'K2I', color: 'red' }, { a: 'K2O', b: 'A1F', color: 'red' },
+      { a: 'RB', b: 'K1I', color: 'yellow' }, { a: 'K1O', b: 'A1R', color: 'yellow' }
+    ],
+    forbidden: [['A1F', 'A1R'], ['FB', 'A1R'], ['RB', 'A1F']],
+    winMsg: "✅ Zero Short-Circuit! Electrical Interlocking se dono contactor ek saath kabhi ON nahi honge!"
+  },
+
+  // Level 68: ON-Delay Timer Coil & Motor Start
+  {
+    title: "Level 68: ON-Delay Timer — Timer Coil (A1/A2) jodo aur uske NO (15-18) se Contactor chalu karo.",
+    parts: [
+      { type: 'db', x: 12, y: 110, w: 62, h: 200, label: 'MCB' },
+      { type: 'timer', x: 125, y: 75, w: 96, h: 250, label: 'ON-DELAY' },
+      { type: 'contactor', x: 278, y: 120, w: 115, h: 170, label: 'KM1 COIL' }
+    ],
+    terminals: [
+      { id: 'L', x: 74, y: 150, label: 'L', colorHint: '#ef4444' },
+      { id: 'N', x: 74, y: 260, label: 'N', colorHint: '#9ca3af' },
+      { id: 'TA1', x: 125, y: 120, label: 'A1', colorHint: '#ef4444' },
+      { id: 'TA2', x: 125, y: 270, label: 'A2', colorHint: '#9ca3af' },
+      { id: 'T15', x: 221, y: 140, label: '15', colorHint: '#ef4444' },
+      { id: 'T18', x: 221, y: 220, label: '18', colorHint: '#facc15' },
+      { id: 'A1', x: 278, y: 165, label: 'A1', colorHint: '#facc15' },
+      { id: 'A2', x: 278, y: 255, label: 'A2', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'L', b: 'TA1', color: 'red' }, { a: 'N', b: 'TA2', color: 'black' },
+      { a: 'L', b: 'T15', color: 'red' }, { a: 'T18', b: 'A1', color: 'yellow' },
+      { a: 'N', b: 'A2', color: 'black' }
+    ],
+    forbidden: [['L', 'N'], ['TA1', 'TA2'], ['A1', 'A2']],
+    winMsg: "✅ Shabaash! Timer set time ke baad Contactor ko automatically ON kar dega!"
+  },
+
+  // Level 69: OFF-Delay Timer Exhaust Fan
+  {
+    title: "Level 69: Cooling Fan Delay — Timer NC/NO se Exhaust Fan ko machine band hone ke baad bhi chalao.",
+    parts: [
+      { type: 'db', x: 14, y: 105, w: 66, h: 210, label: 'MCB' },
+      { type: 'timer', x: 130, y: 80, w: 94, h: 240, label: 'OFF-DELAY' },
+      { type: 'motor', x: 280, y: 115, w: 112, h: 185, label: 'EXH FAN' }
+    ],
+    terminals: [
+      { id: 'L', x: 80, y: 150, label: 'L', colorHint: '#ef4444' },
+      { id: 'N', x: 80, y: 260, label: 'N', colorHint: '#9ca3af' },
+      { id: 'TA1', x: 130, y: 130, label: 'A1', colorHint: '#ef4444' },
+      { id: 'TA2', x: 130, y: 265, label: 'A2', colorHint: '#9ca3af' },
+      { id: 'T15', x: 224, y: 150, label: '15', colorHint: '#ef4444' },
+      { id: 'T18', x: 224, y: 225, label: '18', colorHint: '#3b82f6' },
+      { id: 'FL', x: 280, y: 170, label: 'L', colorHint: '#3b82f6' },
+      { id: 'FN', x: 280, y: 245, label: 'N', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'L', b: 'TA1', color: 'red' }, { a: 'N', b: 'TA2', color: 'black' },
+      { a: 'L', b: 'T15', color: 'red' }, { a: 'T18', b: 'FL', color: 'blue' },
+      { a: 'N', b: 'FN', color: 'black' }
+    ],
+    forbidden: [['L', 'N'], ['FL', 'FN'], ['TA1', 'TA2']],
+    winMsg: "✅ Smart Cooling! Machine band hone ke baad bhi fan panel ko thanda rakhega!"
+  },
+
+  // Level 70: Sequential Motor Start (Motor 1 → Motor 2)
+  {
+    title: "Level 70: Conveyor Sequence — Motor 1 (KM1) ke NO auxiliary (13-14) se Motor 2 (KM2) ko supply do.",
+    parts: [
+      { type: 'db', x: 12, y: 100, w: 62, h: 215, label: 'MCB' },
+      { type: 'contactor', x: 118, y: 65, w: 96, h: 270, label: 'KM1 + NO' },
+      { type: 'contactor', x: 275, y: 120, w: 112, h: 175, label: 'KM2' }
+    ],
+    terminals: [
+      { id: 'L', x: 74, y: 140, label: 'L', colorHint: '#ef4444' },
+      { id: 'N', x: 74, y: 270, label: 'N', colorHint: '#9ca3af' },
+      { id: 'A1', x: 118, y: 105, label: 'A1', colorHint: '#ef4444' },
+      { id: 'A2', x: 118, y: 290, label: 'A2', colorHint: '#9ca3af' },
+      { id: 'K13', x: 214, y: 145, label: '13', colorHint: '#ef4444' },
+      { id: 'K14', x: 214, y: 225, label: '14', colorHint: '#facc15' },
+      { id: 'B1', x: 275, y: 165, label: 'A1', colorHint: '#facc15' },
+      { id: 'B2', x: 275, y: 255, label: 'A2', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'L', b: 'A1', color: 'red' }, { a: 'N', b: 'A2', color: 'black' },
+      { a: 'L', b: 'K13', color: 'red' }, { a: 'K14', b: 'B1', color: 'yellow' },
+      { a: 'N', b: 'B2', color: 'black' }
+    ],
+    forbidden: [['L', 'N'], ['A1', 'A2'], ['B1', 'B2']],
+    winMsg: "✅ Shandaar! Ab Motor 2 tabhi chalegi jab Motor 1 already ON hogi!"
+  },
+
+  // Level 71: Star Connection Shorting Link (U2-V2-W2)
+  {
+    title: "Level 71: Star Winding — Motor ke U2, V2, W2 terminals ko short (link) karke Star point banao!",
+    parts: [
+      { type: 'contactor', x: 18, y: 70, w: 96, h: 270, label: 'STAR KM' },
+      { type: 'motor', x: 255, y: 70, w: 135, h: 270, label: '3~ WINDING' }
+    ],
+    terminals: [
+      { id: 'S1', x: 114, y: 120, label: 'T1', colorHint: '#ef4444' },
+      { id: 'S2', x: 114, y: 205, label: 'T2', colorHint: '#facc15' },
+      { id: 'S3', x: 114, y: 290, label: 'T3', colorHint: '#3b82f6' },
+      { id: 'U2', x: 255, y: 120, label: 'U2', colorHint: '#ef4444' },
+      { id: 'V2', x: 255, y: 205, label: 'V2', colorHint: '#facc15' },
+      { id: 'W2', x: 255, y: 290, label: 'W2', colorHint: '#3b82f6' }
+    ],
+    required: [
+      { a: 'S1', b: 'S2', color: 'yellow' },
+      { a: 'S2', b: 'S3', color: 'yellow' },
+      { a: 'S1', b: 'U2', color: 'red' },
+      { a: 'S2', b: 'V2', color: 'yellow' },
+      { a: 'S3', b: 'W2', color: 'blue' }
+    ],
+    forbidden: [],
+    winMsg: "✅ Perfect Star Point! U2-V2-W2 short hote hi low starting current Star mode ready!"
+  },
+
+  // Level 72: Star-Delta Timer Switching (Star NC → Delta NO)
+  {
+    title: "Level 72: Star-Delta Timer — Timer ke NC (16) se Star Coil aur NO (18) se Delta Coil jodo!",
+    parts: [
+      { type: 'timer', x: 18, y: 90, w: 105, h: 230, label: 'S-D TIMER' },
+      { type: 'contactor', x: 265, y: 45, w: 120, h: 135, label: 'STAR KM' },
+      { type: 'contactor', x: 265, y: 225, w: 120, h: 135, label: 'DELTA KM' }
+    ],
+    terminals: [
+      { id: 'C15', x: 123, y: 135, label: '15 (COM)', colorHint: '#ef4444' },
+      { id: 'NC16', x: 123, y: 200, label: '16 (NC)', colorHint: '#facc15' },
+      { id: 'NO18', x: 123, y: 270, label: '18 (NO)', colorHint: '#3b82f6' },
+      { id: 'L', x: 18, y: 135, label: 'L', colorHint: '#ef4444' },
+      { id: 'SA1', x: 265, y: 95, label: 'A1', colorHint: '#facc15' },
+      { id: 'SA2', x: 265, y: 145, label: 'A2', colorHint: '#9ca3af' },
+      { id: 'DA1', x: 265, y: 275, label: 'A1', colorHint: '#3b82f6' },
+      { id: 'DA2', x: 265, y: 325, label: 'A2', colorHint: '#9ca3af' },
+      { id: 'N', x: 60, y: 355, label: 'N', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'L', b: 'C15', color: 'red' },
+      { a: 'NC16', b: 'SA1', color: 'yellow' },
+      { a: 'NO18', b: 'DA1', color: 'blue' },
+      { a: 'N', b: 'SA2', color: 'black' },
+      { a: 'N', b: 'DA2', color: 'black' }
+    ],
+    forbidden: [['SA1', 'DA1'], ['SA1', 'SA2'], ['DA1', 'DA2']],
+    winMsg: "🏆 ASLI PANEL MASTER! Pehle Star chalega, phir Timer automatically Delta par shift kar dega!"
+  },
+
+  // Level 73: Star-Delta Electrical Interlock
+  {
+    title: "Level 73: S-D Interlock — Star (NC) se Delta ko aur Delta (NC) se Star ko safety lock lagao!",
+    parts: [
+      { type: 'timer', x: 14, y: 100, w: 72, h: 210, label: 'TMR' },
+      { type: 'contactor', x: 140, y: 45, w: 94, h: 125, label: 'DELTA NC' },
+      { type: 'contactor', x: 140, y: 235, w: 94, h: 125, label: 'STAR NC' },
+      { type: 'contactor', x: 292, y: 45, w: 96, h: 125, label: 'STAR' },
+      { type: 'contactor', x: 292, y: 235, w: 96, h: 125, label: 'DELTA' }
+    ],
+    terminals: [
+      { id: 'T16', x: 86, y: 145, label: '16', colorHint: '#facc15' },
+      { id: 'T18', x: 86, y: 265, label: '18', colorHint: '#3b82f6' },
+      { id: 'DNC1', x: 140, y: 105, label: 'NC1', colorHint: '#facc15' }, { id: 'DNC2', x: 234, y: 105, label: 'NC2', colorHint: '#facc15' },
+      { id: 'SNC1', x: 140, y: 295, label: 'NC1', colorHint: '#3b82f6' }, { id: 'SNC2', x: 234, y: 295, label: 'NC2', colorHint: '#3b82f6' },
+      { id: 'SA1', x: 292, y: 105, label: 'A1', colorHint: '#facc15' },
+      { id: 'DA1', x: 292, y: 295, label: 'A1', colorHint: '#3b82f6' }
+    ],
+    required: [
+      { a: 'T16', b: 'DNC1', color: 'yellow' }, { a: 'DNC2', b: 'SA1', color: 'yellow' },
+      { a: 'T18', b: 'SNC1', color: 'blue' }, { a: 'SNC2', b: 'DA1', color: 'blue' }
+    ],
+    forbidden: [['SA1', 'DA1'], ['T16', 'DA1'], ['T18', 'SA1']],
+    winMsg: "✅ Zero Blast Guarantee! Star aur Delta dono kabhi ek saath short nahi honge!"
+  },
+
+  // Level 74: Run & Stop Pilot Lamp Indication
+  {
+    title: "Level 74: Status Lamps — Contactor NO (13-14) se GREEN RUN Lamp aur NC (21-22) se RED STOP Lamp jodo.",
+    parts: [
+      { type: 'contactor', x: 20, y: 80, w: 110, h: 245, label: 'KM1 AUX' },
+      { type: 'lamp', x: 270, y: 45, w: 115, h: 125, label: 'RUN (G)' },
+      { type: 'lamp', x: 270, y: 225, w: 115, h: 125, label: 'STOP (R)' }
+    ],
+    terminals: [
+      { id: 'K13', x: 130, y: 115, label: '13', colorHint: '#ef4444' },
+      { id: 'K14', x: 130, y: 165, label: '14', colorHint: '#22c55e' },
+      { id: 'K21', x: 130, y: 240, label: '21', colorHint: '#ef4444' },
+      { id: 'K22', x: 130, y: 290, label: '22', colorHint: '#facc15' },
+      { id: 'GL', x: 270, y: 90, label: 'L', colorHint: '#22c55e' }, { id: 'GN', x: 270, y: 140, label: 'N', colorHint: '#9ca3af' },
+      { id: 'RL', x: 270, y: 270, label: 'L', colorHint: '#facc15' }, { id: 'RN', x: 270, y: 320, label: 'N', colorHint: '#9ca3af' },
+      { id: 'N', x: 60, y: 355, label: 'N', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'K14', b: 'GL', color: 'green' },
+      { a: 'K22', b: 'RL', color: 'yellow' },
+      { a: 'N', b: 'GN', color: 'black' },
+      { a: 'N', b: 'RN', color: 'black' }
+    ],
+    forbidden: [['GL', 'GN'], ['RL', 'RN'], ['K14', 'RL']],
+    winMsg: "✅ Shandaar! Door se hi dikh jayega ki motor chal rahi hai ya ruki hui hai!"
+  },
+
+  // Level 75: Automatic Water Tank Float Switch
+  {
+    title: "Level 75: Auto Pump Panel — Tank Float Switch ko Pump Contactor ke Coil (A1) ke series mein jodo.",
+    parts: [
+      { type: 'db', x: 14, y: 110, w: 66, h: 200, label: 'MCB' },
+      { type: 'switch', x: 125, y: 90, w: 92, h: 175, label: 'FLOAT SW' },
+      { type: 'contactor', x: 275, y: 120, w: 115, h: 175, label: 'PUMP KM' }
+    ],
+    terminals: [
+      { id: 'L', x: 80, y: 150, label: 'L', colorHint: '#ef4444' },
+      { id: 'N', x: 80, y: 260, label: 'N', colorHint: '#9ca3af' },
+      { id: 'F1', x: 125, y: 140, label: 'COM', colorHint: '#ef4444' },
+      { id: 'F2', x: 217, y: 140, label: 'NO', colorHint: '#facc15' },
+      { id: 'A1', x: 275, y: 165, label: 'A1', colorHint: '#facc15' },
+      { id: 'A2', x: 275, y: 255, label: 'A2', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'L', b: 'F1', color: 'red' },
+      { a: 'F2', b: 'A1', color: 'yellow' },
+      { a: 'N', b: 'A2', color: 'black' }
+    ],
+    forbidden: [['L', 'N'], ['A1', 'A2'], ['F1', 'N']],
+    winMsg: "✅ Smart Automation! Tank khali hote hi motor chalu aur bharte hi band ho jayegi!"
+  },
+
+  // Level 76: Pressure Switch Air Compressor Control
+  {
+    title: "Level 76: Compressor Panel — Pressure Switch se Contactor Coil control karo taaki air pressure maintain rahe.",
+    parts: [
+      { type: 'db', x: 14, y: 110, w: 66, h: 200, label: 'MCB' },
+      { type: 'switch', x: 125, y: 90, w: 92, h: 175, label: 'PRESS SW' },
+      { type: 'contactor', x: 275, y: 120, w: 115, h: 175, label: 'COMP KM' }
+    ],
+    terminals: [
+      { id: 'L', x: 80, y: 150, label: 'L', colorHint: '#ef4444' },
+      { id: 'N', x: 80, y: 260, label: 'N', colorHint: '#9ca3af' },
+      { id: 'P1', x: 125, y: 140, label: '1', colorHint: '#ef4444' },
+      { id: 'P2', x: 217, y: 140, label: '2', colorHint: '#3b82f6' },
+      { id: 'A1', x: 275, y: 165, label: 'A1', colorHint: '#3b82f6' },
+      { id: 'A2', x: 275, y: 255, label: 'A2', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'L', b: 'P1', color: 'red' },
+      { a: 'P2', b: 'A1', color: 'blue' },
+      { a: 'N', b: 'A2', color: 'black' }
+    ],
+    forbidden: [['L', 'N'], ['A1', 'A2'], ['P1', 'N']],
+    winMsg: "✅ Shabaash! Compressor pressure full hote hi cut-off aur kam hote hi ON ho jayega!"
+  },
+
+  // Level 77: 2-Pump Duty / Standby Panel
+  {
+    title: "Level 77: Duty/Standby — Selector Switch se Pump 1 (Y) ya Pump 2 (B) ko chalane ki wiring karo.",
+    parts: [
+      { type: 'switch', x: 20, y: 110, w: 85, h: 185, label: 'P1 / P2' },
+      { type: 'contactor', x: 265, y: 45, w: 120, h: 135, label: 'PUMP 1' },
+      { type: 'contactor', x: 265, y: 225, w: 120, h: 135, label: 'PUMP 2' }
+    ],
+    terminals: [
+      { id: 'L', x: 20, y: 200, label: 'L', colorHint: '#ef4444' },
+      { id: 'O1', x: 105, y: 155, label: 'P1', colorHint: '#facc15' },
+      { id: 'O2', x: 105, y: 245, label: 'P2', colorHint: '#3b82f6' },
+      { id: 'A1', x: 265, y: 95, label: 'A1', colorHint: '#facc15' },
+      { id: 'A2', x: 265, y: 145, label: 'A2', colorHint: '#9ca3af' },
+      { id: 'B1', x: 265, y: 275, label: 'A1', colorHint: '#3b82f6' },
+      { id: 'B2', x: 265, y: 325, label: 'A2', colorHint: '#9ca3af' },
+      { id: 'N', x: 60, y: 350, label: 'N', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'O1', b: 'A1', color: 'yellow' },
+      { a: 'O2', b: 'B1', color: 'blue' },
+      { a: 'N', b: 'A2', color: 'black' },
+      { a: 'N', b: 'B2', color: 'black' }
+    ],
+    forbidden: [['O1', 'O2'], ['A1', 'A2'], ['B1', 'B2']],
+    winMsg: "✅ Zabardast! Duty/Standby switching se dono pumps ko barabar aaram milta hai!"
+  },
+
+  // Level 78: Phase Failure Relay (PFR / SPP) Safety
+  {
+    title: "Level 78: SPP Protection — R-Y-B ko Phase Failure Relay mein do aur uske NO se Coil A1 chalao.",
+    parts: [
+      { type: 'db', x: 12, y: 75, w: 66, h: 260, label: 'MCCB' },
+      { type: 'olr', x: 132, y: 65, w: 92, h: 280, label: 'SPP RELAY' },
+      { type: 'contactor', x: 282, y: 120, w: 110, h: 175, label: 'MAIN KM' }
+    ],
+    terminals: [
+      { id: 'R', x: 78, y: 115, label: 'R', colorHint: '#ef4444' },
+      { id: 'Y', x: 78, y: 185, label: 'Y', colorHint: '#facc15' },
+      { id: 'B', x: 78, y: 255, label: 'B', colorHint: '#3b82f6' },
+      { id: 'PR', x: 132, y: 115, label: 'R', colorHint: '#ef4444' },
+      { id: 'PY', x: 132, y: 185, label: 'Y', colorHint: '#facc15' },
+      { id: 'PB', x: 132, y: 255, label: 'B', colorHint: '#3b82f6' },
+      { id: 'NO', x: 224, y: 170, label: 'NO', colorHint: '#facc15' },
+      { id: 'A1', x: 282, y: 170, label: 'A1', colorHint: '#facc15' }
+    ],
+    required: [
+      { a: 'R', b: 'PR', color: 'red' },
+      { a: 'Y', b: 'PY', color: 'yellow' },
+      { a: 'B', b: 'PB', color: 'blue' },
+      { a: 'NO', b: 'A1', color: 'yellow' }
+    ],
+    forbidden: [['R', 'Y'], ['Y', 'B'], ['PR', 'PY']],
+    winMsg: "✅ Motor Safe! Ek bhi phase gayab hua toh SPP Relay turant motor bacha lega!"
+  },
+
+  // Level 79: Voltmeter & Ammeter Panel Indication
+  {
+    title: "Level 79: Metering Panel — R-Y-B se Voltmeter ko 415V (R-Y) aur Ammeter ko series CT se jodo.",
+    parts: [
+      { type: 'db', x: 14, y: 80, w: 68, h: 255, label: '3-PH IN' },
+      { type: 'meter', x: 268, y: 50, w: 118, h: 125, label: 'VOLT (V)' },
+      { type: 'meter', x: 268, y: 225, w: 118, h: 125, label: 'AMP (A)' }
+    ],
+    terminals: [
+      { id: 'R', x: 82, y: 120, label: 'R', colorHint: '#ef4444' },
+      { id: 'Y', x: 82, y: 185, label: 'Y', colorHint: '#facc15' },
+      { id: 'B', x: 82, y: 265, label: 'B', colorHint: '#3b82f6' },
+      { id: 'V1', x: 268, y: 90, label: 'R', colorHint: '#ef4444' },
+      { id: 'V2', x: 268, y: 140, label: 'Y', colorHint: '#facc15' },
+      { id: 'I1', x: 268, y: 265, label: 'S1', colorHint: '#3b82f6' },
+      { id: 'I2', x: 268, y: 315, label: 'S2', colorHint: '#9ca3af' }
+    ],
+    required: [
+      { a: 'R', b: 'V1', color: 'red' },
+      { a: 'Y', b: 'V2', color: 'yellow' },
+      { a: 'B', b: 'I1', color: 'blue' }
+    ],
+    forbidden: [['R', 'Y'], ['V1', 'V2'], ['I1', 'I2']],
+    winMsg: "✅ Exact Reading! Panel par 415V Line Voltage aur Load Current dono dikh rahe hain!"
+  },
+
+  // Level 80: Industrial Star-Delta Panel Finale
+  {
+    title: "Level 80 (FINALE): Master Control Panel — Main KM, Star KM, Delta KM aur OLR Trip sab ek saath!",
+    parts: [
+      { type: 'olr', x: 14, y: 95, w: 72, h: 220, label: 'OLR 95-96' },
+      { type: 'timer', x: 132, y: 40, w: 88, h: 120, label: 'S-D TMR' },
+      { type: 'contactor', x: 132, y: 220, w: 88, h: 120, label: 'MAIN KM' },
+      { type: 'contactor', x: 280, y: 40, w: 108, h: 120, label: 'STAR KM' },
+      { type: 'contactor', x: 280, y: 220, w: 108, h: 120, label: 'DELTA KM' }
+    ],
+    terminals: [
+      { id: 'O96', x: 86, y: 150, label: '96', colorHint: '#ef4444' },
+      { id: 'TA1', x: 132, y: 100, label: 'A1', colorHint: '#ef4444' },
+      { id: 'MA1', x: 132, y: 280, label: 'A1', colorHint: '#ef4444' },
+      { id: 'T16', x: 220, y: 75, label: '16', colorHint: '#facc15' },
+      { id: 'T18', x: 220, y: 130, label: '18', colorHint: '#3b82f6' },
+      { id: 'SA1', x: 280, y: 100, label: 'A1', colorHint: '#facc15' },
+      { id: 'DA1', x: 280, y: 280, label: 'A1', colorHint: '#3b82f6' }
+    ],
+    required: [
+      { a: 'O96', b: 'TA1', color: 'red' },
+      { a: 'O96', b: 'MA1', color: 'red' },
+      { a: 'T16', b: 'SA1', color: 'yellow' },
+      { a: 'T18', b: 'DA1', color: 'blue' }
+    ],
+    forbidden: [['SA1', 'DA1'], ['T16', 'DA1'], ['T18', 'SA1']],
+    winMsg: "🏆👑 CONGRATULATIONS! Phase 2 (Level 80) poora hua! Ab VFD, PLC, Transformer, Solar aur ATS (Levels 81–100) ki baari!"
   }
-   );
+);
+   
   
 
 
