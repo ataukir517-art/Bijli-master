@@ -579,55 +579,263 @@
       renderTerminals();
     }
 
-    function renderParts() {
+        function renderParts() {
       partsLayer.innerHTML = '';
       const lv = LEVELS[curLevel];
-      lv.parts.forEach(p => {
-        partsLayer.appendChild(svgEl('rect', {
-          x: p.x, y: p.y, width: p.w, height: p.h, rx: 12,
-          fill: '#18181b', stroke: '#3f3f46', 'stroke-width': 2
-        }));
-        const lbl = svgEl('text', {
-          x: p.x + p.w / 2, y: p.y + 18,
-          fill: '#fbbf24', 'font-size': 9.5, 'font-weight': 'bold', 'text-anchor': 'middle'
-        });
-        lbl.textContent = p.label;
-        partsLayer.appendChild(lbl);
 
+      lv.parts.forEach(p => {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        const label = (p.label || '').toUpperCase();
+
+        // Outer metallic/plastic housing
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('x', p.x);
+        rect.setAttribute('y', p.y);
+        rect.setAttribute('width', p.w);
+        rect.setAttribute('height', p.h);
+        rect.setAttribute('rx', 10);
+        rect.setAttribute('fill', '#18181b');
+        rect.setAttribute('stroke', '#3f3f46');
+        rect.setAttribute('stroke-width', 2);
+        g.appendChild(rect);
+
+        // Corner mounting screws for realism
+        [[p.x + 7, p.y + 7], [p.x + p.w - 7, p.y + 7], [p.x + 7, p.y + p.h - 7], [p.x + p.w - 7, p.y + p.h - 7]].forEach(([sx, sy]) => {
+          const sc = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          sc.setAttribute('cx', sx); sc.setAttribute('cy', sy); sc.setAttribute('r', 2);
+          sc.setAttribute('fill', '#52525b');
+          g.appendChild(sc);
+        });
+
+        // Component Title
+        const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        text.setAttribute('x', p.x + p.w / 2);
+        text.setAttribute('y', p.y + 17);
+        text.setAttribute('text-anchor', 'middle');
+        text.setAttribute('fill', '#fbbf24');
+        text.setAttribute('font-size', '9');
+        text.setAttribute('font-weight', '700');
+        text.textContent = p.label;
+        g.appendChild(text);
+
+        const cx = p.x + p.w / 2;
+        const cy = p.y + p.h / 2 + 6;
+
+        // 1. REAL DB / MCB BOX
         if (p.type === 'db') {
-          partsLayer.appendChild(svgEl('rect', {
-            x: p.x + 12, y: p.y + 34, width: p.w - 24, height: 22, rx: 4,
-            fill: powerIsOn ? '#22c55e' : '#ef4444', stroke: '#71717a', 'stroke-width': 1
-          }));
-        } else if (p.type === 'bulb') {
-          const cx = p.x + p.w / 2;
-          const cy = p.y + p.h / 2 + 5;
-          partsLayer.appendChild(svgEl('circle', {
-            cx, cy, r: Math.min(p.w, p.h) * 0.22,
-            fill: powerIsOn ? '#fde047' : '#27272a',
-            stroke: powerIsOn ? '#facc15' : '#52525b',
-            'stroke-width': 2.5,
-            class: powerIsOn ? 'bulb-glow' : ''
-          }));
-        } else if (p.type === 'switch') {
-          partsLayer.appendChild(svgEl('rect', {
-            x: p.x + 14, y: p.y + 28, width: p.w - 28, height: p.h - 40, rx: 6,
-            fill: '#27272a', stroke: '#71717a', 'stroke-width': 1.5
-          }));
-        } else if (p.type === 'socket') {
-          const cx = p.x + p.w / 2;
-          partsLayer.appendChild(svgEl('circle', { cx, cy: p.y + p.h * 0.36, r: 6, fill: powerIsOn ? '#22c55e' : '#3f3f46' }));
-          partsLayer.appendChild(svgEl('circle', { cx: cx - 15, cy: p.y + p.h * 0.56, r: 5, fill: powerIsOn ? '#9ca3af' : '#3f3f46' }));
-          partsLayer.appendChild(svgEl('circle', { cx: cx + 15, cy: p.y + p.h * 0.56, r: 5, fill: powerIsOn ? '#ef4444' : '#3f3f46' }));
-          const st = svgEl('text', {
-            x: cx, y: p.y + p.h - 12, fill: powerIsOn ? '#22c55e' : '#71717a',
-            'font-size': 9, 'font-weight': 'bold', 'text-anchor': 'middle'
-          });
-          st.textContent = powerIsOn ? 'POWER ON ✓' : 'OFF';
-          partsLayer.appendChild(st);
+          const railY = p.y + 42;
+          // DIN Rail
+          const rail = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          rail.setAttribute('x', p.x + 8); rail.setAttribute('y', railY);
+          rail.setAttribute('width', p.w - 16); rail.setAttribute('height', 46);
+          rail.setAttribute('rx', 4); rail.setAttribute('fill', '#09090b');
+          rail.setAttribute('stroke', '#27272a');
+          g.appendChild(rail);
+
+          // 3 MCB Modules
+          const mcbW = Math.max(12, (p.w - 26) / 3);
+          for (let i = 0; i < 3; i++) {
+            const mx = p.x + 11 + i * (mcbW + 2);
+            const mcb = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            mcb.setAttribute('x', mx); mcb.setAttribute('y', railY + 4);
+            mcb.setAttribute('width', mcbW); mcb.setAttribute('height', 38);
+            mcb.setAttribute('rx', 2); mcb.setAttribute('fill', '#27272a');
+            g.appendChild(mcb);
+
+            // Indicator Strip (Green = ON, Red = OFF)
+            const ind = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            ind.setAttribute('x', mx + 2); ind.setAttribute('y', railY + 9);
+            ind.setAttribute('width', mcbW - 4); ind.setAttribute('height', 5);
+            ind.setAttribute('fill', powerIsOn ? '#22c55e' : '#ef4444');
+            g.appendChild(ind);
+
+            // Toggle Lever
+            const tog = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            tog.setAttribute('x', mx + 3); tog.setAttribute('y', powerIsOn ? railY + 18 : railY + 26);
+            tog.setAttribute('width', mcbW - 6); tog.setAttribute('height', 10);
+            tog.setAttribute('rx', 1.5); tog.setAttribute('fill', i === 0 ? '#ef4444' : '#e4e4e7');
+            g.appendChild(tog);
+          }
+
+          // Neutral & Earth Brass Busbar visuals
+          const barY = p.y + p.h - 32;
+          const nBar = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          nBar.setAttribute('x', p.x + 10); nBar.setAttribute('y', barY);
+          nBar.setAttribute('width', p.w - 20); nBar.setAttribute('height', 7);
+          nBar.setAttribute('rx', 2); nBar.setAttribute('fill', '#3b82f6');
+          g.appendChild(nBar);
+
+          const eBar = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          eBar.setAttribute('x', p.x + 10); eBar.setAttribute('y', barY + 11);
+          eBar.setAttribute('width', p.w - 20); eBar.setAttribute('height', 7);
+          eBar.setAttribute('rx', 2); eBar.setAttribute('fill', '#22c55e');
+          g.appendChild(eBar);
         }
+
+        // 2. SWITCH / DP SWITCH / REGULATOR
+        else if (p.type === 'switch') {
+          if (label.includes('REG')) {
+            // Rotary Fan Regulator
+            const dial = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            dial.setAttribute('cx', cx); dial.setAttribute('cy', cy);
+            dial.setAttribute('r', 22); dial.setAttribute('fill', '#27272a');
+            dial.setAttribute('stroke', '#52525b'); dial.setAttribute('stroke-width', 2);
+            g.appendChild(dial);
+
+            const knob = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            knob.setAttribute('cx', cx); knob.setAttribute('cy', cy);
+            knob.setAttribute('r', 13); knob.setAttribute('fill', '#09090b');
+            knob.setAttribute('stroke', '#fbbf24'); knob.setAttribute('stroke-width', 2);
+            g.appendChild(knob);
+
+            const ptr = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            ptr.setAttribute('x1', cx); ptr.setAttribute('y1', cy);
+            ptr.setAttribute('x2', cx + (powerIsOn ? 9 : -6));
+            ptr.setAttribute('y2', cy - 8);
+            ptr.setAttribute('stroke', '#fbbf24'); ptr.setAttribute('stroke-width', 2.5);
+            ptr.setAttribute('stroke-linecap', 'round');
+            g.appendChild(ptr);
+          } else if (label.includes('DP') || label.includes('CHANGEOVER')) {
+            // Heavy Double-Pole Switch with Neon Indicator
+            const neon = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            neon.setAttribute('x', cx - 10); neon.setAttribute('y', p.y + 26);
+            neon.setAttribute('width', 20); neon.setAttribute('height', 5);
+            neon.setAttribute('rx', 2);
+            neon.setAttribute('fill', powerIsOn ? '#ef4444' : '#450a0a');
+            g.appendChild(neon);
+
+            // Linked double rocker
+            const rocker = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            rocker.setAttribute('x', cx - 18); rocker.setAttribute('y', cy - 18);
+            rocker.setAttribute('width', 36); rocker.setAttribute('height', 42);
+            rocker.setAttribute('rx', 5); rocker.setAttribute('fill', '#27272a');
+            rocker.setAttribute('stroke', '#71717a'); rocker.setAttribute('stroke-width', 1.5);
+            g.appendChild(rocker);
+
+            const mid = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            mid.setAttribute('x1', cx); mid.setAttribute('y1', cy - 18);
+            mid.setAttribute('x2', cx); mid.setAttribute('y2', cy + 24);
+            mid.setAttribute('stroke', '#09090b'); mid.setAttribute('stroke-width', 2);
+            g.appendChild(mid);
+
+            const bridge = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            bridge.setAttribute('x', cx - 16); bridge.setAttribute('y', powerIsOn ? cy - 12 : cy + 6);
+            bridge.setAttribute('width', 32); bridge.setAttribute('height', 8);
+            bridge.setAttribute('rx', 2); bridge.setAttribute('fill', '#ef4444');
+            g.appendChild(bridge);
+          } else {
+            // Standard Modular Rocker Switch
+            const swBox = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            swBox.setAttribute('x', cx - 16); swBox.setAttribute('y', cy - 20);
+            swBox.setAttribute('width', 32); swBox.setAttribute('height', 42);
+            swBox.setAttribute('rx', 5); swBox.setAttribute('fill', '#27272a');
+            swBox.setAttribute('stroke', '#52525b'); swBox.setAttribute('stroke-width', 1.5);
+            g.appendChild(swBox);
+
+            const swBar = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            swBar.setAttribute('x', cx - 11); swBar.setAttribute('y', powerIsOn ? cy - 15 : cy + 3);
+            swBar.setAttribute('width', 22); swBar.setAttribute('height', 15);
+            swBar.setAttribute('rx', 3); swBar.setAttribute('fill', powerIsOn ? '#fbbf24' : '#3f3f46');
+            g.appendChild(swBar);
+
+            const iTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            iTxt.setAttribute('x', cx); iTxt.setAttribute('y', cy - 5);
+            iTxt.setAttribute('text-anchor', 'middle'); iTxt.setAttribute('font-size', '7');
+            iTxt.setAttribute('fill', powerIsOn ? '#09090b' : '#a1a1aa');
+            iTxt.textContent = 'I';
+            g.appendChild(iTxt);
+
+            const oTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            oTxt.setAttribute('x', cx); oTxt.setAttribute('y', cy + 16);
+            oTxt.setAttribute('text-anchor', 'middle'); oTxt.setAttribute('font-size', '7');
+            oTxt.setAttribute('fill', powerIsOn ? '#71717a' : '#e4e4e7');
+            oTxt.textContent = 'O';
+            g.appendChild(oTxt);
+          }
+        }
+
+        // 3. BULB / FAN
+        else if (p.type === 'bulb') {
+          if (label.includes('FAN') && !label.includes('EXHAUST')) {
+            // Ceiling Fan blades symbol
+            const fg = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            [0, 120, 240].forEach(ang => {
+              const blade = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+              blade.setAttribute('cx', cx); blade.setAttribute('cy', cy - 16);
+              blade.setAttribute('rx', 7); blade.setAttribute('ry', 16);
+              blade.setAttribute('fill', powerIsOn ? '#38bdf8' : '#3f3f46');
+              blade.setAttribute('transform', `rotate(${ang} ${cx} ${cy})`);
+              fg.appendChild(blade);
+            });
+            const hub = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            hub.setAttribute('cx', cx); hub.setAttribute('cy', cy); hub.setAttribute('r', 8);
+            hub.setAttribute('fill', '#18181b'); hub.setAttribute('stroke', powerIsOn ? '#38bdf8' : '#71717a');
+            hub.setAttribute('stroke-width', 2);
+            fg.appendChild(hub);
+            g.appendChild(fg);
+          } else {
+            // Realistic Light Bulb
+            const glass = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            glass.setAttribute('cx', cx); glass.setAttribute('cy', cy - 4);
+            glass.setAttribute('r', 22);
+            glass.setAttribute('fill', powerIsOn ? '#fde047' : '#27272a');
+            glass.setAttribute('stroke', powerIsOn ? '#fef08a' : '#52525b');
+            glass.setAttribute('stroke-width', 2);
+            if (powerIsOn) glass.setAttribute('class', 'bulb-glow');
+            g.appendChild(glass);
+
+            // Bulb Screw Base
+            const base = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            base.setAttribute('x', cx - 10); base.setAttribute('y', cy + 16);
+            base.setAttribute('width', 20); base.setAttribute('height', 12);
+            base.setAttribute('rx', 3); base.setAttribute('fill', '#71717a');
+            g.appendChild(base);
+          }
+        }
+
+        // 4. REAL 3-PIN SOCKET / HEAVY LOAD
+        else if (p.type === 'socket') {
+          const plate = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          plate.setAttribute('x', cx - 32); plate.setAttribute('y', cy - 36);
+          plate.setAttribute('width', 64); plate.setAttribute('height', 72);
+          plate.setAttribute('rx', 8); plate.setAttribute('fill', '#27272a');
+          plate.setAttribute('stroke', '#3f3f46'); plate.setAttribute('stroke-width', 1.5);
+          g.appendChild(plate);
+
+          // Earth Top Hole
+          const eHole = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          eHole.setAttribute('cx', cx); eHole.setAttribute('cy', cy - 16);
+          eHole.setAttribute('r', 5.5); eHole.setAttribute('fill', powerIsOn ? '#22c55e' : '#09090b');
+          eHole.setAttribute('stroke', '#52525b'); eHole.setAttribute('stroke-width', 1.2);
+          g.appendChild(eHole);
+
+          // Neutral & Phase Holes
+          const nHole = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          nHole.setAttribute('cx', cx - 16); nHole.setAttribute('cy', cy + 10);
+          nHole.setAttribute('r', 4.5); nHole.setAttribute('fill', '#09090b');
+          nHole.setAttribute('stroke', '#9ca3af'); nHole.setAttribute('stroke-width', 1.2);
+          g.appendChild(nHole);
+
+          const lHole = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          lHole.setAttribute('cx', cx + 16); lHole.setAttribute('cy', cy + 10);
+          lHole.setAttribute('r', 4.5); lHole.setAttribute('fill', powerIsOn ? '#ef4444' : '#09090b');
+          lHole.setAttribute('stroke', '#ef4444'); lHole.setAttribute('stroke-width', 1.2);
+          g.appendChild(lHole);
+
+          if (powerIsOn) {
+            const onTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            onTxt.setAttribute('x', cx); onTxt.setAttribute('y', p.y + p.h - 14);
+            onTxt.setAttribute('text-anchor', 'middle'); onTxt.setAttribute('font-size', '9');
+            onTxt.setAttribute('font-weight', '700'); onTxt.setAttribute('fill', '#22c55e');
+            onTxt.textContent = 'POWER ON ✓';
+            g.appendChild(onTxt);
+          }
+        }
+
+        partsLayer.appendChild(g);
       });
     }
+
 
     function renderWires() {
       wiresLayer.innerHTML = '';
