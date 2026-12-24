@@ -2291,12 +2291,12 @@ LEVELS.push(
       { type: 'meter', x: 285, y: 55, w: 105, h: 120, label: 'APFC REL' },
       { type: 'db', x: 285, y: 205, w: 105, h: 145, label: '100 kVAR' }
     ],
-    terminals: [
+        terminals: [
       { id: 'R', x: 76, y: 110, label: 'R', colorHint: '#ef4444' },
       { id: 'Y', x: 76, y: 185, label: 'Y', colorHint: '#facc15' },
       { id: 'B', x: 76, y: 260, label: 'B', colorHint: '#3b82f6' },
       { id: 'C1', x: 130, y: 110, label: 'L1', colorHint: '#ef4444' }, { id: 'T1', x: 226, y: 225, label: 'T1', colorHint: '#ef4444' },
-      { id: 'C2', x: 130, y: 185, label: 'L2', colorHint: '#facc15' }, { id: 'T2', x: 226, y: 275, label: '#facc15', label: 'T2', colorHint: '#facc15' },
+      { id: 'C2', x: 130, y: 185, label: 'L2', colorHint: '#facc15' }, { id: 'T2', x: 226, y: 275, label: 'T2', colorHint: '#facc15' },
       { id: 'C3', x: 130, y: 260, label: 'L3', colorHint: '#3b82f6' }, { id: 'T3', x: 226, y: 325, label: 'T3', colorHint: '#3b82f6' },
       { id: 'PR', x: 285, y: 95, label: 'V1', colorHint: '#ef4444' },
       { id: 'PY', x: 285, y: 140, label: 'V2', colorHint: '#facc15' },
@@ -2304,6 +2304,7 @@ LEVELS.push(
       { id: 'K2', x: 285, y: 275, label: 'Y', colorHint: '#facc15' },
       { id: 'K3', x: 285, y: 325, label: 'B', colorHint: '#3b82f6' }
     ],
+
     required: [
       { a: 'R', b: 'C1', color: 'red' }, { a: 'T1', b: 'K1', color: 'red' },
       { a: 'Y', b: 'C2', color: 'yellow' }, { a: 'T2', b: 'K2', color: 'yellow' },
