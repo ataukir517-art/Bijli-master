@@ -860,11 +860,11 @@ LEVELS.push(
     { type: 'switch', x: 115, y: 335, w: 65, h: 65,  label: 'GY SW' },
 
     // Loads (Right Side)
-    { type: 'bulb',   x: 235, y: 15,  w: 70, h: 65,  label: 'LIGHT' },
-    { type: 'bulb',   x: 235, y: 95,  w: 70, h: 65,  label: 'FAN' },
-    { type: 'socket', x: 325, y: 165, w: 80, h: 85,  label: 'AC' },
-    { type: 'bulb',   x: 235, y: 255, w: 70, h: 65,  label: 'EXHAUST' },
-    { type: 'socket', x: 325, y: 315, w: 80, h: 85,  label: 'GEYSER' }
+    { type: 'bulb',   x: 235, y: 15,  w: 80, h: 75,  label: 'LIGHT' },
+    { type: 'bulb',   x: 235, y: 95,  w: 80, h: 75,  label: 'FAN' },
+    { type: 'socket', x: 325, y: 165, w: 85, h: 95,  label: 'AC' },
+    { type: 'bulb',   x: 235, y: 255, w: 80, h: 75,  label: 'EXHAUST' },
+    { type: 'socket', x: 325, y: 315, w: 85, h: 95,  label: 'GEYSER' }
   ],
   terminals: [
     // MAIN DB (3 Alag Phase MCB, 1 Common Neutral Link, 1 Earth Link)
