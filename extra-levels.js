@@ -846,103 +846,110 @@ LEVELS.push(
     winMsg: "✅ Shabaash! Laundry Area ke dono heavy points bilkul safe hain!"
   },
 {
-  {
-  title: "Level 41: Master 1BHK — Light+Fan (1 Circuit), AC+Exhaust (Loop), Geyser (Alag SW)!",
+
+{
+  title: "Level 41: Master 1BHK — Light+Fan (MCB 1), AC+Exhaust (MCB 2), Geyser (Alag MCB 3)!",
   parts: [
-    { type: 'db',     x: 15,  y: 80,  w: 60, h: 270, label: 'MAIN DB' },
+    { type: 'db',     x: 15,  y: 55,  w: 65, h: 320, label: 'MAIN DB' },
     
     // Switches & Controls (Middle Column)
     { type: 'switch', x: 115, y: 15,  w: 65, h: 65,  label: 'LT SW' },
-    { type: 'switch', x: 115, y: 100, w: 65, h: 65,  label: 'REG' },
-    { type: 'switch', x: 115, y: 185, w: 65, h: 65,  label: 'AC DP' },
-    { type: 'switch', x: 115, y: 265, w: 65, h: 65,  label: 'EXH SW' },
-    { type: 'switch', x: 115, y: 342, w: 65, h: 65,  label: 'GY SW' },
+    { type: 'switch', x: 115, y: 95,  w: 65, h: 65,  label: 'REG' },
+    { type: 'switch', x: 115, y: 175, w: 65, h: 65,  label: 'AC DP' },
+    { type: 'switch', x: 115, y: 255, w: 65, h: 65,  label: 'EXH SW' },
+    { type: 'switch', x: 115, y: 335, w: 65, h: 65,  label: 'GY SW' },
 
     // Loads (Right Side)
     { type: 'bulb',   x: 235, y: 15,  w: 70, h: 65,  label: 'LIGHT' },
-    { type: 'bulb',   x: 235, y: 100, w: 70, h: 65,  label: 'FAN' },
-    { type: 'socket', x: 325, y: 175, w: 80, h: 85,  label: 'AC' },
-    { type: 'bulb',   x: 235, y: 265, w: 70, h: 65,  label: 'EXHAUST' },
-    { type: 'socket', x: 325, y: 320, w: 80, h: 85,  label: 'GEYSER' }
+    { type: 'bulb',   x: 235, y: 95,  w: 70, h: 65,  label: 'FAN' },
+    { type: 'socket', x: 325, y: 165, w: 80, h: 85,  label: 'AC' },
+    { type: 'bulb',   x: 235, y: 255, w: 70, h: 65,  label: 'EXHAUST' },
+    { type: 'socket', x: 325, y: 315, w: 80, h: 85,  label: 'GEYSER' }
   ],
   terminals: [
-    // MAIN DB (1 Phase, 1 Neutral, 1 Earth)
-    { id: 'DB_L', x: 75, y: 140, label: 'L', colorHint: '#ef4444' },
-    { id: 'DB_N', x: 75, y: 220, label: 'N', colorHint: '#9ca3af' },
-    { id: 'DB_E', x: 75, y: 300, label: 'E', colorHint: '#22c55e' },
+    // MAIN DB (3 Alag Phase MCB, 1 Common Neutral Link, 1 Earth Link)
+    { id: 'DB_L1', x: 80, y: 95,  label: 'L1', colorHint: '#ef4444' },
+    { id: 'DB_L2', x: 80, y: 155, label: 'L2', colorHint: '#ef4444' },
+    { id: 'DB_L3', x: 80, y: 215, label: 'L3', colorHint: '#ef4444' },
+    { id: 'DB_N',  x: 80, y: 280, label: 'N',  colorHint: '#9ca3af' },
+    { id: 'DB_E',  x: 80, y: 340, label: 'E',  colorHint: '#22c55e' },
 
-    // LT SW
+    // LT SW (Light Switch)
     { id: 'LS_IN',  x: 115, y: 48, label: 'IN',  colorHint: '#ef4444' },
     { id: 'LS_OUT', x: 180, y: 48, label: 'OUT', colorHint: '#ef4444' },
 
-    // REG
-    { id: 'R_IN',  x: 115, y: 132, label: 'IN',  colorHint: '#ef4444' },
-    { id: 'R_OUT', x: 180, y: 132, label: 'OUT', colorHint: '#ef4444' },
+    // REG (Fan Regulator)
+    { id: 'R_IN',  x: 115, y: 128, label: 'IN',  colorHint: '#ef4444' },
+    { id: 'R_OUT', x: 180, y: 128, label: 'OUT', colorHint: '#ef4444' },
 
-    // AC DP
-    { id: 'DP_IN',  x: 115, y: 218, label: 'IN',  colorHint: '#ef4444' },
-    { id: 'DP_OUT', x: 180, y: 218, label: 'OUT', colorHint: '#ef4444' },
+    // AC DP Switch
+    { id: 'DP_IN',  x: 115, y: 208, label: 'IN',  colorHint: '#ef4444' },
+    { id: 'DP_OUT', x: 180, y: 208, label: 'OUT', colorHint: '#ef4444' },
 
-    // EXH SW
-    { id: 'ES_IN',  x: 115, y: 298, label: 'IN',  colorHint: '#ef4444' },
-    { id: 'ES_OUT', x: 180, y: 298, label: 'OUT', colorHint: '#ef4444' },
+    // EXH SW (Exhaust Switch)
+    { id: 'ES_IN',  x: 115, y: 288, label: 'IN',  colorHint: '#ef4444' },
+    { id: 'ES_OUT', x: 180, y: 288, label: 'OUT', colorHint: '#ef4444' },
 
-    // GY SW (Naya missing switch)
-    { id: 'GS_IN',  x: 115, y: 375, label: 'IN',  colorHint: '#ef4444' },
-    { id: 'GS_OUT', x: 180, y: 375, label: 'OUT', colorHint: '#ef4444' },
+    // GY SW (Geyser Switch - Alag Circuit)
+    { id: 'GS_IN',  x: 115, y: 368, label: 'IN',  colorHint: '#ef4444' },
+    { id: 'GS_OUT', x: 180, y: 368, label: 'OUT', colorHint: '#ef4444' },
 
     // LIGHT
     { id: 'LT_L', x: 235, y: 34, label: 'L', colorHint: '#ef4444' },
     { id: 'LT_N', x: 235, y: 62, label: 'N', colorHint: '#9ca3af' },
 
     // FAN
-    { id: 'FN_L', x: 235, y: 118, label: 'L', colorHint: '#ef4444' },
-    { id: 'FN_N', x: 235, y: 146, label: 'N', colorHint: '#9ca3af' },
+    { id: 'FN_L', x: 235, y: 114, label: 'L', colorHint: '#ef4444' },
+    { id: 'FN_N', x: 235, y: 142, label: 'N', colorHint: '#9ca3af' },
 
     // AC SOCKET
-    { id: 'AC_L', x: 325, y: 194, label: 'L', colorHint: '#ef4444' },
-    { id: 'AC_N', x: 325, y: 218, label: 'N', colorHint: '#9ca3af' },
-    { id: 'AC_E', x: 325, y: 242, label: 'E', colorHint: '#22c55e' },
+    { id: 'AC_L', x: 325, y: 184, label: 'L', colorHint: '#ef4444' },
+    { id: 'AC_N', x: 325, y: 208, label: 'N', colorHint: '#9ca3af' },
+    { id: 'AC_E', x: 325, y: 232, label: 'E', colorHint: '#22c55e' },
 
     // EXHAUST
-    { id: 'EX_L', x: 235, y: 284, label: 'L', colorHint: '#ef4444' },
-    { id: 'EX_N', x: 235, y: 312, label: 'N', colorHint: '#9ca3af' },
+    { id: 'EX_L', x: 235, y: 274, label: 'L', colorHint: '#ef4444' },
+    { id: 'EX_N', x: 235, y: 302, label: 'N', colorHint: '#9ca3af' },
 
     // GEYSER SOCKET
-    { id: 'GY_L', x: 325, y: 338, label: 'L', colorHint: '#ef4444' },
-    { id: 'GY_N', x: 325, y: 362, label: 'N', colorHint: '#9ca3af' },
-    { id: 'GY_E', x: 325, y: 386, label: 'E', colorHint: '#22c55e' }
+    { id: 'GY_L', x: 325, y: 334, label: 'L', colorHint: '#ef4444' },
+    { id: 'GY_N', x: 325, y: 358, label: 'N', colorHint: '#9ca3af' },
+    { id: 'GY_E', x: 325, y: 382, label: 'E', colorHint: '#22c55e' }
   ],
   required: [
-    // --- CIRCUIT 1: Light + Fan (1 Phase + 1 Neutral loop) ---
-    { a: 'DB_L',   b: 'LS_IN',  color: 'red' },
+    // --- CIRCUIT 1: Light + Fan (MCB L1 se loop) ---
+    { a: 'DB_L1',  b: 'LS_IN',  color: 'red' },
     { a: 'LS_IN',  b: 'R_IN',   color: 'red' },
     { a: 'LS_OUT', b: 'LT_L',   color: 'red' },
     { a: 'R_OUT',  b: 'FN_L',   color: 'red' },
 
-    // --- CIRCUIT 2: AC + Exhaust (Phase loop) ---
-    { a: 'R_IN',   b: 'DP_IN',  color: 'red' },
+    // --- CIRCUIT 2: AC + Exhaust (MCB L2 se loop) ---
+    { a: 'DB_L2',  b: 'DP_IN',  color: 'red' },
     { a: 'DP_IN',  b: 'ES_IN',  color: 'red' },
     { a: 'DP_OUT', b: 'AC_L',   color: 'red' },
     { a: 'ES_OUT', b: 'EX_L',   color: 'red' },
 
-    // --- CIRCUIT 3: Geyser (Alag Phase Switch se) ---
-    { a: 'ES_IN',  b: 'GS_IN',  color: 'red' },
+    // --- CIRCUIT 3: Geyser (Alag MCB L3 se) ---
+    { a: 'DB_L3',  b: 'GS_IN',  color: 'red' },
     { a: 'GS_OUT', b: 'GY_L',   color: 'red' },
 
-    // --- NEUTRAL LOOP (Black) ---
+    // --- NEUTRAL (Black - DB_N se teeno groups mein loop) ---
     { a: 'DB_N', b: 'LT_N', color: 'black' },
     { a: 'LT_N', b: 'FN_N', color: 'black' },
-    { a: 'FN_N', b: 'AC_N', color: 'black' },
+    { a: 'DB_N', b: 'AC_N', color: 'black' },
     { a: 'AC_N', b: 'EX_N', color: 'black' },
-    { a: 'EX_N', b: 'GY_N', color: 'black' },
+    { a: 'DB_N', b: 'GY_N', color: 'black' },
 
-    // --- EARTH LOOP (Green) ---
+    // --- EARTH (Green - Sockets ke liye) ---
     { a: 'DB_E', b: 'AC_E', color: 'green' },
     { a: 'AC_E', b: 'GY_E', color: 'green' }
   ],
-  forbidden: [['DB_L', 'DB_N'], ['DB_L', 'DB_E'], ['DB_N', 'DB_E']],
-  winMsg: "✅ Shabaash! Light+Fan, AC+Exhaust aur Geyser teeno circuits sahi se connect ho gaye!"
+  forbidden: [
+    ['DB_L1', 'DB_N'], ['DB_L2', 'DB_N'], ['DB_L3', 'DB_N'],
+    ['DB_L1', 'DB_E'], ['DB_L2', 'DB_E'], ['DB_L3', 'DB_E'],
+    ['DB_N', 'DB_E']
+  ],
+  winMsg: "✅ Shabaash! Light+Fan (L1), AC+Exhaust (L2) aur Geyser (L3) teeno alag circuits bilkul sahi jude hain!"
 },
 
 
