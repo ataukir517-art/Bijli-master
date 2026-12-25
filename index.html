@@ -1018,27 +1018,35 @@
       });
     }
 
-    function renderTerminals() {
-      terminalsLayer.innerHTML = '';
-      const lv = LEVELS[curLevel];
-      lv.terminals.forEach(t => {
-        const g = svgEl('g', { class: 'terminal' + (selectedTerminal === t.id ? ' selected' : '') });
-        const circle = svgEl('circle', {
-          cx: t.x, cy: t.y, r: 9.5,
-          fill: selectedTerminal === t.id ? '#fbbf24' : '#09090b',
-          stroke: t.colorHint, 'stroke-width': 2.5
-        });
-        const txt = svgEl('text', {
-          x: t.x, y: t.y - 13, fill: '#e4e4e7',
-          'font-size': 8.5, 'font-weight': 'bold', 'text-anchor': 'middle'
-        });
-        txt.textContent = t.label;
-        g.appendChild(circle);
-        g.appendChild(txt);
-        g.addEventListener('click', () => onTerminalClick(t.id));
-        terminalsLayer.appendChild(g);
-      });
-    }
+     function renderTerminals() {
+  terminalsLayer.innerHTML = '';
+  const lv = LEVELS[curLevel];
+  lv.terminals.forEach(t => {
+    const g = svgEl('g', { class: 'terminal' + (selectedTerminal === t.id ? ' selected' : '') });
+    // Invisible bada touch area (r: 20)
+    const hitCircle = svgEl('circle', {
+      cx: t.x, cy: t.y, r: 20,
+      fill: 'transparent'
+    });
+    const circle = svgEl('circle', {
+      cx: t.x, cy: t.y, r: 9.5,
+      fill: selectedTerminal === t.id ? '#fbbf24' : '#09090b',
+      stroke: t.colorHint, 'stroke-width': 2.5
+    });
+    const txt = svgEl('text', {
+      x: t.x, y: t.y - 13, fill: '#e4e4e7',
+      'font-size': 8.5, 'font-weight': 'bold', 'text-anchor': 'middle'
+    });
+    txt.textContent = t.label;
+    g.appendChild(hitCircle);
+    g.appendChild(circle);
+    g.appendChild(txt);
+    g.addEventListener('click', () => onTerminalClick(t.id));
+    terminalsLayer.appendChild(g);
+  });
+}
+
+    
 
     function onTerminalClick(id) {
       if (powerIsOn) return;
