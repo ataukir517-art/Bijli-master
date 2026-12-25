@@ -606,6 +606,8 @@
       renderParts();
       renderWires();
       renderTerminals();
+        updateHintBtn();
+      
     }
 
         function renderParts() {
@@ -1137,10 +1139,87 @@
       winBar.classList.remove('hidden');
     }
 
-    function nextLevel() {
-      if (curLevel + 1 < LEVELS.length) loadLevel(curLevel + 1);
-      else loadLevel(0);
+    // Hint state: Default 1 free hint
+let hintsAvailable = parseInt(localStorage.getItem('bijli_hints') ?? '1', 10);
+// Check karega ki kya is level par share hint pehle hi le chuke hain
+let shareUsedForLevel = parseInt(localStorage.getItem('bijli_share_hint_lv') ?? '-1', 10);
+
+function updateHintBtn() {
+  const btn = document.getElementById('hintBtn');
+  if (!btn) return;
+
+  if (hintsAvailable > 0) {
+    btn.textContent = `💡 Hint (${hintsAvailable})`;
+    btn.disabled = false;
+    btn.className = "px-3 py-2.5 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold";
+  } else if (shareUsedForLevel !== curLevel) {
+    btn.textContent = "📤 Share for 1 Hint";
+    btn.disabled = false;
+    btn.className = "px-3 py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold";
+  } else {
+    btn.textContent = "🔒 Next Level par Hint";
+    btn.disabled = true;
+    btn.className = "px-3 py-2.5 rounded-xl bg-zinc-800 border border-zinc-700 text-zinc-500 text-xs font-bold cursor-not-allowed";
+  }
+}
+
+function useOrShareHint() {
+  const lv = LEVELS[curLevel];
+  if (!lv || !lv.required || lv.required.length === 0) return;
+
+  // 1. Agar Hint available hai to dikhao
+  if (hintsAvailable > 0) {
+    const missing = lv.required.find(req => !hasEdge(req.a, req.b, req.color));
+    if (!missing) {
+      showMsg("Saare sahi wires jude hain! Ab Power ON Test dabayein.", "ok");
+      return;
     }
+
+    hintsAvailable = 0;
+    localStorage.setItem('bijli_hints', '0');
+    updateHintBtn();
+
+    showMsg(`💡 Hint: "${missing.a}" ko "${missing.b}" se (${missing.color.toUpperCase()} wire) jodein!`, "warn");
+  } 
+  // 2. Agar is level par share hint abhi tak nahi liya hai
+  else if (shareUsedForLevel !== curLevel) {
+    const shareText = "Bijli Master - 100 Levels Electrical Wiring Game! Main is level par khel raha hoon, aap bhi try karein:";
+    const shareUrl = "https://ataukir517-art.github.io/Bijli-master/";
+
+    const unlockShareHint = () => {
+      hintsAvailable = 1;
+      shareUsedForLevel = curLevel;
+      localStorage.setItem('bijli_hints', '1');
+      localStorage.setItem('bijli_share_hint_lv', String(curLevel));
+      updateHintBtn();
+      showMsg("✅ Thanks for sharing! Is level ke liye 1 extra Hint unlock ho gaya.", "ok");
+    };
+
+    if (navigator.share) {
+      navigator.share({
+        title: 'Bijli Master Game',
+        text: shareText,
+        url: shareUrl
+      }).then(unlockShareHint).catch(() => {});
+    } else {
+      window.open(`https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`, '_blank');
+      unlockShareHint();
+    }
+  } 
+  // 3. Agar dono khatam ho gaye hain
+  else {
+    showMsg("Is level par Share Hint pehle hi use ho chuka hai. Naya Hint agla Level kholne par milega!", "error");
+  }
+}
+
+function nextLevel() {
+  hintsAvailable = 1;
+  localStorage.setItem('bijli_hints', '1');
+  if (curLevel + 1 < LEVELS.length) loadLevel(curLevel + 1);
+  else loadLevel(0);
+  updateHintBtn();
+}
+
 
     function showMsg(text, type) {
       msgBox.classList.remove('hidden');
