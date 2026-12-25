@@ -845,60 +845,87 @@ LEVELS.push(
     forbidden: [['L', 'N'], ['L', 'E'], ['WL', 'WN'], ['DL', 'DN']],
     winMsg: "✅ Shabaash! Laundry Area ke dono heavy points bilkul safe hain!"
   },
-    // Level 41: Master 1BHK (Room + Attached Bathroom: Light, Fan, AC, Geyser, Exhaust)
-  {
-    title: "Level 41: Master 1BHK — Room (Light + Fan + AC) + Attached Bathroom (Geyser + Exhaust) ek hi DB se!",
-    parts: [
-      { type: 'db', x: 12, y: 65, w: 66, h: 290, label: 'MAIN DB' },
-      { type: 'switch', x: 112, y: 20, w: 64, h: 68, label: 'LT SW' },
-      { type: 'bulb', x: 225, y: 15, w: 80, h: 78, label: 'LIGHT' },
-      { type: 'switch', x: 112, y: 100, w: 64, h: 68, label: 'REG' },
-      { type: 'bulb', x: 225, y: 98, w: 80, h: 76, label: 'FAN' },
-      { type: 'switch', x: 112, y: 185, w: 66, h: 75, label: 'AC DP' },
-      { type: 'socket', x: 322, y: 175, w: 86, h: 95, label: 'AC' },
-      { type: 'switch', x: 112, y: 275, w: 66, h: 75, label: 'EXH SW' },
-      { type: 'socket', x: 225, y: 275, w: 82, h: 95, label: 'EXHAUST' },
-      { type: 'socket', x: 322, y: 280, w: 86, h: 95, label: 'GEYSER' }
-    ],
-    terminals: [
-      { id: 'L', x: 78, y: 115, label: 'L', colorHint: '#ef4444' },
-      { id: 'N', x: 78, y: 215, label: 'N', colorHint: '#9ca3af' },
-      { id: 'E', x: 78, y: 315, label: 'E', colorHint: '#22c55e' },
-      { id: 'LS1', x: 112, y: 54, label: 'I', colorHint: '#ef4444' },
-      { id: 'LS2', x: 176, y: 54, label: 'O', colorHint: '#ef4444' },
-      { id: 'LL', x: 225, y: 40, label: 'L', colorHint: '#ef4444' },
-      { id: 'LN', x: 225, y: 74, label: 'N', colorHint: '#9ca3af' },
-      { id: 'RS1', x: 112, y: 134, label: 'I', colorHint: '#ef4444' },
-      { id: 'RS2', x: 176, y: 134, label: 'O', colorHint: '#ef4444' },
-      { id: 'FL', x: 225, y: 122, label: 'L', colorHint: '#ef4444' },
-      { id: 'FN', x: 225, y: 156, label: 'N', colorHint: '#9ca3af' },
-      { id: 'AD1', x: 112, y: 210, label: 'L-I', colorHint: '#ef4444' },
-      { id: 'AD2', x: 178, y: 210, label: 'L-O', colorHint: '#ef4444' },
-      { id: 'AL', x: 322, y: 200, label: 'L', colorHint: '#ef4444' },
-      { id: 'AN', x: 322, y: 228, label: 'N', colorHint: '#9ca3af' },
-      { id: 'AE', x: 322, y: 256, label: 'E', colorHint: '#22c55e' },
-      { id: 'ES1', x: 112, y: 312, label: 'I', colorHint: '#ef4444' },
-      { id: 'ES2', x: 178, y: 312, label: 'O', colorHint: '#ef4444' },
-      { id: 'EL', x: 225, y: 300, label: 'L', colorHint: '#ef4444' },
-      { id: 'EN', x: 225, y: 335, label: 'N', colorHint: '#9ca3af' },
-      { id: 'GL', x: 322, y: 305, label: 'L', colorHint: '#ef4444' },
-      { id: 'GN', x: 322, y: 332, label: 'N', colorHint: '#9ca3af' },
-      { id: 'GE', x: 322, y: 358, label: 'E', colorHint: '#22c55e' }
-    ],
-    required: [
-      { a: 'L', b: 'LS1', color: 'red' }, { a: 'LS2', b: 'LL', color: 'red' },
-      { a: 'L', b: 'RS1', color: 'red' }, { a: 'RS2', b: 'FL', color: 'red' },
-      { a: 'L', b: 'AD1', color: 'red' }, { a: 'AD2', b: 'AL', color: 'red' },
-      { a: 'L', b: 'ES1', color: 'red' }, { a: 'ES2', b: 'EL', color: 'red' },
-      { a: 'L', b: 'GL', color: 'red' },
-      { a: 'N', b: 'LN', color: 'black' }, { a: 'N', b: 'FN', color: 'black' },
-      { a: 'N', b: 'AN', color: 'black' }, { a: 'N', b: 'EN', color: 'black' },
-      { a: 'N', b: 'GN', color: 'black' },
-      { a: 'E', b: 'AE', color: 'green' }, { a: 'E', b: 'GE', color: 'green' }
-    ],
-    forbidden: [['L', 'N'], ['L', 'E'], ['AL', 'AN'], ['GL', 'GN']],
-    winMsg: "🔥 Wah! Poora 1BHK Room + Bathroom (Light, Fan, AC, Geyser, Exhaust) bilkul safe aur ON!"
-  },
+{
+  title: "Level 41: Master 1BHK — 1 Phase (Red), Neutral (Black) aur Earth (Green) Loop Wiring!",
+  parts: [
+    { type: 'db',     x: 15,  y: 90,  w: 65, h: 260, label: 'MAIN DB' },
+    { type: 'switch', x: 120, y: 20,  w: 65, h: 65,  label: 'LT SW' },
+    { type: 'switch', x: 120, y: 110, w: 65, h: 65,  label: 'REG' },
+    { type: 'switch', x: 120, y: 205, w: 65, h: 75,  label: 'AC DP' },
+    { type: 'switch', x: 120, y: 305, w: 65, h: 65,  label: 'EXH SW' },
+    { type: 'bulb',   x: 240, y: 20,  w: 70, h: 65,  label: 'LIGHT' },
+    { type: 'bulb',   x: 240, y: 110, w: 70, h: 65,  label: 'FAN' },
+    { type: 'socket', x: 325, y: 195, w: 80, h: 90,  label: 'AC' },
+    { type: 'bulb',   x: 240, y: 305, w: 70, h: 65,  label: 'EXHAUST' },
+    { type: 'socket', x: 325, y: 305, w: 80, h: 90,  label: 'GEYSER' }
+  ],
+  terminals: [
+    // MAIN DB
+    { id: 'DB_L', x: 80, y: 150, label: 'L', colorHint: '#ef4444' },
+    { id: 'DB_N', x: 80, y: 230, label: 'N', colorHint: '#9ca3af' },
+    { id: 'DB_E', x: 80, y: 310, label: 'E', colorHint: '#22c55e' },
+
+    // Switches (IN / OUT)
+    { id: 'LS_IN',  x: 120, y: 55,  label: 'IN',  colorHint: '#ef4444' },
+    { id: 'LS_OUT', x: 185, y: 55,  label: 'OUT', colorHint: '#ef4444' },
+    { id: 'R_IN',   x: 120, y: 145, label: 'IN',  colorHint: '#ef4444' },
+    { id: 'R_OUT',  x: 185, y: 145, label: 'OUT', colorHint: '#ef4444' },
+    { id: 'DP_IN',  x: 120, y: 245, label: 'IN',  colorHint: '#ef4444' },
+    { id: 'DP_OUT', x: 185, y: 245, label: 'OUT', colorHint: '#ef4444' },
+    { id: 'ES_IN',  x: 120, y: 340, label: 'IN',  colorHint: '#ef4444' },
+    { id: 'ES_OUT', x: 185, y: 340, label: 'OUT', colorHint: '#ef4444' },
+
+    // LIGHT
+    { id: 'LT_L', x: 240, y: 40, label: 'L', colorHint: '#ef4444' },
+    { id: 'LT_N', x: 240, y: 72, label: 'N', colorHint: '#9ca3af' },
+
+    // FAN
+    { id: 'FN_L', x: 240, y: 130, label: 'L', colorHint: '#ef4444' },
+    { id: 'FN_N', x: 240, y: 162, label: 'N', colorHint: '#9ca3af' },
+
+    // AC SOCKET
+    { id: 'AC_L', x: 325, y: 215, label: 'L', colorHint: '#ef4444' },
+    { id: 'AC_N', x: 325, y: 242, label: 'N', colorHint: '#9ca3af' },
+    { id: 'AC_E', x: 325, y: 268, label: 'E', colorHint: '#22c55e' },
+
+    // EXHAUST
+    { id: 'EX_L', x: 240, y: 325, label: 'L', colorHint: '#ef4444' },
+    { id: 'EX_N', x: 240, y: 357, label: 'N', colorHint: '#9ca3af' },
+
+    // GEYSER SOCKET
+    { id: 'GY_L', x: 325, y: 325, label: 'L', colorHint: '#ef4444' },
+    { id: 'GY_N', x: 325, y: 352, label: 'N', colorHint: '#9ca3af' },
+    { id: 'GY_E', x: 325, y: 378, label: 'E', colorHint: '#22c55e' }
+  ],
+  required: [
+    // 1. RED (Phase) - Sabhi switches ke IN par loop
+    { a: 'DB_L', b: 'LS_IN', color: 'red' },
+    { a: 'LS_IN', b: 'R_IN', color: 'red' },
+    { a: 'R_IN', b: 'DP_IN', color: 'red' },
+    { a: 'DP_IN', b: 'ES_IN', color: 'red' },
+
+    // RED (Switch OUT se Load L tak)
+    { a: 'LS_OUT', b: 'LT_L', color: 'red' },
+    { a: 'R_OUT', b: 'FN_L', color: 'red' },
+    { a: 'DP_OUT', b: 'AC_L', color: 'red' },
+    { a: 'ES_OUT', b: 'EX_L', color: 'red' },
+    { a: 'ES_IN', b: 'GY_L', color: 'red' },
+
+    // 2. BLACK (Neutral) - Seedha 1 loop sabhi loads mein
+    { a: 'DB_N', b: 'LT_N', color: 'black' },
+    { a: 'LT_N', b: 'FN_N', color: 'black' },
+    { a: 'FN_N', b: 'AC_N', color: 'black' },
+    { a: 'AC_N', b: 'EX_N', color: 'black' },
+    { a: 'EX_N', b: 'GY_N', color: 'black' },
+
+    // 3. GREEN (Earth) - Seedha 1 loop sockets mein
+    { a: 'DB_E', b: 'AC_E', color: 'green' },
+    { a: 'AC_E', b: 'GY_E', color: 'green' }
+  ],
+  forbidden: [['DB_L', 'DB_N'], ['DB_L', 'DB_E'], ['DB_N', 'DB_E']],
+  winMsg: "✅ Shabaash! Master 1BHK Loop Wiring bilkul sahi aur safe hai!"
+},
+
 
   // Level 42: Staircase 3-Way (2-Way + Intermediate Switch)
   {
