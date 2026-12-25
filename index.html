@@ -51,7 +51,8 @@
         <h1 class="text-lg font-bold text-white leading-tight">⚡ Bijli Master</h1>
       </div>
       <div class="flex items-center gap-2">
-        <span id="levelBadge" class="text-xs font-bold bg-amber-400/15 text-amber-400 border border-amber-400/30 px-2.5 py-1 rounded-full">
+                <span id="levelBadge" onclick="jumpToLevel()" class="text-xs font-bold bg-amber-400/15 text-amber-400 border border-amber-400/30 px-2.5 py-1 rounded-full cursor-pointer">
+                  
           Level 1 / 100
         </span>
       </div>
@@ -1223,7 +1224,22 @@ function nextLevel() {
   else loadLevel(0);
   updateHintBtn();
 }
-
+// Secret PIN + Sirf Level 1 se 45 tak jump
+function jumpToLevel() {
+  const pin = prompt("Level jump karne ke liye Code daalein:");
+  if (pin !== "7860") {
+    alert("Galat code!");
+    return;
+  }
+  const num = prompt("Kaunsa level kholna hai? (Sirf 1 se 45 tak)");
+  const n = parseInt(num);
+  if (n >= 1 && n <= 45) {
+    loadLevel(n - 1);
+  } else {
+    alert("Sirf Level 1 se 45 tak hi jump kar sakte hain!");
+  }
+}
+    
 
     function showMsg(text, type) {
       msgBox.classList.remove('hidden');
