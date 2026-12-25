@@ -846,85 +846,105 @@ LEVELS.push(
     winMsg: "✅ Shabaash! Laundry Area ke dono heavy points bilkul safe hain!"
   },
 {
-  title: "Level 41: Master 1BHK — 1 Phase (Red), Neutral (Black) aur Earth (Green) Loop Wiring!",
+  {
+  title: "Level 41: Master 1BHK — Light+Fan (1 Circuit), AC+Exhaust (Loop), Geyser (Alag SW)!",
   parts: [
-    { type: 'db',     x: 15,  y: 90,  w: 65, h: 260, label: 'MAIN DB' },
-    { type: 'switch', x: 120, y: 20,  w: 65, h: 65,  label: 'LT SW' },
-    { type: 'switch', x: 120, y: 110, w: 65, h: 65,  label: 'REG' },
-    { type: 'switch', x: 120, y: 205, w: 65, h: 75,  label: 'AC DP' },
-    { type: 'switch', x: 120, y: 305, w: 65, h: 65,  label: 'EXH SW' },
-    { type: 'bulb',   x: 240, y: 20,  w: 70, h: 65,  label: 'LIGHT' },
-    { type: 'bulb',   x: 240, y: 110, w: 70, h: 65,  label: 'FAN' },
-    { type: 'socket', x: 325, y: 195, w: 80, h: 90,  label: 'AC' },
-    { type: 'bulb',   x: 240, y: 305, w: 70, h: 65,  label: 'EXHAUST' },
-    { type: 'socket', x: 325, y: 305, w: 80, h: 90,  label: 'GEYSER' }
+    { type: 'db',     x: 15,  y: 80,  w: 60, h: 270, label: 'MAIN DB' },
+    
+    // Switches & Controls (Middle Column)
+    { type: 'switch', x: 115, y: 15,  w: 65, h: 65,  label: 'LT SW' },
+    { type: 'switch', x: 115, y: 100, w: 65, h: 65,  label: 'REG' },
+    { type: 'switch', x: 115, y: 185, w: 65, h: 65,  label: 'AC DP' },
+    { type: 'switch', x: 115, y: 265, w: 65, h: 65,  label: 'EXH SW' },
+    { type: 'switch', x: 115, y: 342, w: 65, h: 65,  label: 'GY SW' },
+
+    // Loads (Right Side)
+    { type: 'bulb',   x: 235, y: 15,  w: 70, h: 65,  label: 'LIGHT' },
+    { type: 'bulb',   x: 235, y: 100, w: 70, h: 65,  label: 'FAN' },
+    { type: 'socket', x: 325, y: 175, w: 80, h: 85,  label: 'AC' },
+    { type: 'bulb',   x: 235, y: 265, w: 70, h: 65,  label: 'EXHAUST' },
+    { type: 'socket', x: 325, y: 320, w: 80, h: 85,  label: 'GEYSER' }
   ],
   terminals: [
-    // MAIN DB
-    { id: 'DB_L', x: 80, y: 150, label: 'L', colorHint: '#ef4444' },
-    { id: 'DB_N', x: 80, y: 230, label: 'N', colorHint: '#9ca3af' },
-    { id: 'DB_E', x: 80, y: 310, label: 'E', colorHint: '#22c55e' },
+    // MAIN DB (1 Phase, 1 Neutral, 1 Earth)
+    { id: 'DB_L', x: 75, y: 140, label: 'L', colorHint: '#ef4444' },
+    { id: 'DB_N', x: 75, y: 220, label: 'N', colorHint: '#9ca3af' },
+    { id: 'DB_E', x: 75, y: 300, label: 'E', colorHint: '#22c55e' },
 
-    // Switches (IN / OUT)
-    { id: 'LS_IN',  x: 120, y: 55,  label: 'IN',  colorHint: '#ef4444' },
-    { id: 'LS_OUT', x: 185, y: 55,  label: 'OUT', colorHint: '#ef4444' },
-    { id: 'R_IN',   x: 120, y: 145, label: 'IN',  colorHint: '#ef4444' },
-    { id: 'R_OUT',  x: 185, y: 145, label: 'OUT', colorHint: '#ef4444' },
-    { id: 'DP_IN',  x: 120, y: 245, label: 'IN',  colorHint: '#ef4444' },
-    { id: 'DP_OUT', x: 185, y: 245, label: 'OUT', colorHint: '#ef4444' },
-    { id: 'ES_IN',  x: 120, y: 340, label: 'IN',  colorHint: '#ef4444' },
-    { id: 'ES_OUT', x: 185, y: 340, label: 'OUT', colorHint: '#ef4444' },
+    // LT SW
+    { id: 'LS_IN',  x: 115, y: 48, label: 'IN',  colorHint: '#ef4444' },
+    { id: 'LS_OUT', x: 180, y: 48, label: 'OUT', colorHint: '#ef4444' },
+
+    // REG
+    { id: 'R_IN',  x: 115, y: 132, label: 'IN',  colorHint: '#ef4444' },
+    { id: 'R_OUT', x: 180, y: 132, label: 'OUT', colorHint: '#ef4444' },
+
+    // AC DP
+    { id: 'DP_IN',  x: 115, y: 218, label: 'IN',  colorHint: '#ef4444' },
+    { id: 'DP_OUT', x: 180, y: 218, label: 'OUT', colorHint: '#ef4444' },
+
+    // EXH SW
+    { id: 'ES_IN',  x: 115, y: 298, label: 'IN',  colorHint: '#ef4444' },
+    { id: 'ES_OUT', x: 180, y: 298, label: 'OUT', colorHint: '#ef4444' },
+
+    // GY SW (Naya missing switch)
+    { id: 'GS_IN',  x: 115, y: 375, label: 'IN',  colorHint: '#ef4444' },
+    { id: 'GS_OUT', x: 180, y: 375, label: 'OUT', colorHint: '#ef4444' },
 
     // LIGHT
-    { id: 'LT_L', x: 240, y: 40, label: 'L', colorHint: '#ef4444' },
-    { id: 'LT_N', x: 240, y: 72, label: 'N', colorHint: '#9ca3af' },
+    { id: 'LT_L', x: 235, y: 34, label: 'L', colorHint: '#ef4444' },
+    { id: 'LT_N', x: 235, y: 62, label: 'N', colorHint: '#9ca3af' },
 
     // FAN
-    { id: 'FN_L', x: 240, y: 130, label: 'L', colorHint: '#ef4444' },
-    { id: 'FN_N', x: 240, y: 162, label: 'N', colorHint: '#9ca3af' },
+    { id: 'FN_L', x: 235, y: 118, label: 'L', colorHint: '#ef4444' },
+    { id: 'FN_N', x: 235, y: 146, label: 'N', colorHint: '#9ca3af' },
 
     // AC SOCKET
-    { id: 'AC_L', x: 325, y: 215, label: 'L', colorHint: '#ef4444' },
-    { id: 'AC_N', x: 325, y: 242, label: 'N', colorHint: '#9ca3af' },
-    { id: 'AC_E', x: 325, y: 268, label: 'E', colorHint: '#22c55e' },
+    { id: 'AC_L', x: 325, y: 194, label: 'L', colorHint: '#ef4444' },
+    { id: 'AC_N', x: 325, y: 218, label: 'N', colorHint: '#9ca3af' },
+    { id: 'AC_E', x: 325, y: 242, label: 'E', colorHint: '#22c55e' },
 
     // EXHAUST
-    { id: 'EX_L', x: 240, y: 325, label: 'L', colorHint: '#ef4444' },
-    { id: 'EX_N', x: 240, y: 357, label: 'N', colorHint: '#9ca3af' },
+    { id: 'EX_L', x: 235, y: 284, label: 'L', colorHint: '#ef4444' },
+    { id: 'EX_N', x: 235, y: 312, label: 'N', colorHint: '#9ca3af' },
 
     // GEYSER SOCKET
-    { id: 'GY_L', x: 325, y: 325, label: 'L', colorHint: '#ef4444' },
-    { id: 'GY_N', x: 325, y: 352, label: 'N', colorHint: '#9ca3af' },
-    { id: 'GY_E', x: 325, y: 378, label: 'E', colorHint: '#22c55e' }
+    { id: 'GY_L', x: 325, y: 338, label: 'L', colorHint: '#ef4444' },
+    { id: 'GY_N', x: 325, y: 362, label: 'N', colorHint: '#9ca3af' },
+    { id: 'GY_E', x: 325, y: 386, label: 'E', colorHint: '#22c55e' }
   ],
   required: [
-    // 1. RED (Phase) - Sabhi switches ke IN par loop
-    { a: 'DB_L', b: 'LS_IN', color: 'red' },
-    { a: 'LS_IN', b: 'R_IN', color: 'red' },
-    { a: 'R_IN', b: 'DP_IN', color: 'red' },
-    { a: 'DP_IN', b: 'ES_IN', color: 'red' },
+    // --- CIRCUIT 1: Light + Fan (1 Phase + 1 Neutral loop) ---
+    { a: 'DB_L',   b: 'LS_IN',  color: 'red' },
+    { a: 'LS_IN',  b: 'R_IN',   color: 'red' },
+    { a: 'LS_OUT', b: 'LT_L',   color: 'red' },
+    { a: 'R_OUT',  b: 'FN_L',   color: 'red' },
 
-    // RED (Switch OUT se Load L tak)
-    { a: 'LS_OUT', b: 'LT_L', color: 'red' },
-    { a: 'R_OUT', b: 'FN_L', color: 'red' },
-    { a: 'DP_OUT', b: 'AC_L', color: 'red' },
-    { a: 'ES_OUT', b: 'EX_L', color: 'red' },
-    { a: 'ES_IN', b: 'GY_L', color: 'red' },
+    // --- CIRCUIT 2: AC + Exhaust (Phase loop) ---
+    { a: 'R_IN',   b: 'DP_IN',  color: 'red' },
+    { a: 'DP_IN',  b: 'ES_IN',  color: 'red' },
+    { a: 'DP_OUT', b: 'AC_L',   color: 'red' },
+    { a: 'ES_OUT', b: 'EX_L',   color: 'red' },
 
-    // 2. BLACK (Neutral) - Seedha 1 loop sabhi loads mein
+    // --- CIRCUIT 3: Geyser (Alag Phase Switch se) ---
+    { a: 'ES_IN',  b: 'GS_IN',  color: 'red' },
+    { a: 'GS_OUT', b: 'GY_L',   color: 'red' },
+
+    // --- NEUTRAL LOOP (Black) ---
     { a: 'DB_N', b: 'LT_N', color: 'black' },
     { a: 'LT_N', b: 'FN_N', color: 'black' },
     { a: 'FN_N', b: 'AC_N', color: 'black' },
     { a: 'AC_N', b: 'EX_N', color: 'black' },
     { a: 'EX_N', b: 'GY_N', color: 'black' },
 
-    // 3. GREEN (Earth) - Seedha 1 loop sockets mein
+    // --- EARTH LOOP (Green) ---
     { a: 'DB_E', b: 'AC_E', color: 'green' },
     { a: 'AC_E', b: 'GY_E', color: 'green' }
   ],
   forbidden: [['DB_L', 'DB_N'], ['DB_L', 'DB_E'], ['DB_N', 'DB_E']],
-  winMsg: "✅ Shabaash! Master 1BHK Loop Wiring bilkul sahi aur safe hai!"
+  winMsg: "✅ Shabaash! Light+Fan, AC+Exhaust aur Geyser teeno circuits sahi se connect ho gaye!"
 },
+
 
 
   // Level 42: Staircase 3-Way (2-Way + Intermediate Switch)
