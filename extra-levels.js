@@ -845,7 +845,7 @@ LEVELS.push(
     forbidden: [['L', 'N'], ['L', 'E'], ['WL', 'WN'], ['DL', 'DN']],
     winMsg: "✅ Shabaash! Laundry Area ke dono heavy points bilkul safe hain!"
   },
-{
+
 
 {
   title: "Level 41: Master 1BHK — Light+Fan (MCB 1), AC+Exhaust (MCB 2), Geyser (Alag MCB 3)!",
