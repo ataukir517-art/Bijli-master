@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Bijli Master — Interactive Wiring Game</title>
   <meta name="google-site-verification" content="0hFpxv_YGxLwe695faXH1PsWj4tL4kDAaHzj6L573CM" />
-  <meta name="description" content="Bijli Master - Free interactive electrical wiring game in Hindi. Learn residential DB, 3-phase motor, DOL, Star-Delta, VFD, PLC, and Solar wiring across 100 levels.">
+  <meta name="description" content="Bijli Master - Free interactive electrical wiring game in Hindi. Learn residential DB, 3-phase motor, DOL, Star-Delta, VFD, PLC, and Solar wiring across 125 levels.">
 <meta name="keywords" content="Bijli Master, electrical wiring game, electrician game Hindi, 3 phase wiring simulator, Star Delta game, Taukir Alam">
 <meta name="author" content="Taukir Alam">
-<meta property="og:title" content="Bijli Master - 100 Levels Electrical Wiring Game">
-<meta property="og:description" content="Interactive electrical wiring simulator in Hindi with 100 levels from Bulb to VFD, PLC, Solar & ATS.">
+<meta property="og:title" content="Bijli Master - 125 Levels Electrical Wiring Game">
+<meta property="og:description" content="Interactive electrical wiring simulator in Hindi with 125 levels from Bulb to VFD, PLC, Solar & ATS.">
 <meta property="og:url" content="https://ataukir517-art.github.io/Bijli-master/">
 <meta property="og:type" content="website">
 <!-- Google tag (gtag.js) + PWA Install Tracking -->
@@ -53,7 +53,7 @@
       <div class="flex items-center gap-2">
                 <span id="levelBadge" onclick="jumpToLevel()" class="text-xs font-bold bg-amber-400/15 text-amber-400 border border-amber-400/30 px-2.5 py-1 rounded-full cursor-pointer">
                   
-          Level 1 / 100
+          Level 1 / 125
         </span>
       </div>
     </div>
@@ -71,7 +71,7 @@
             <path d="M 21 0 L 0 0 0 21" fill="none" stroke="#1f2937" stroke-width="0.6"/>
           </pattern>
         </defs>
-        <rect width="420" height="420" fill="url(#grid)" />
+        <rect width="420" height="700" fill="url(#grid)" />
         <g id="partsLayer"></g>
         <g id="wiresLayer"></g>
         <g id="terminalsLayer"></g>
@@ -610,6 +610,10 @@
       document.getElementById('levelBadge').textContent = `Level ${curLevel + 1} / ${LEVELS.length}`;
       document.getElementById('taskText').textContent = lv.title;
 
+      // Zyada parts wale level me board lamba
+      const H = lv.h || 420;
+      document.getElementById('board').setAttribute('viewBox', `0 0 420 ${H}`);
+
       renderParts();
       renderWires();
       renderTerminals();
@@ -1006,6 +1010,13 @@
           }
         }
 
+        // Icon wale device (bell, choke, thermostat...)
+        if (p.icon) {
+          const ic = svgEl('text', { x: cx, y: cy + 6, 'text-anchor': 'middle', 'font-size': 24 });
+          ic.textContent = p.icon;
+          g.appendChild(ic);
+        }
+
         partsLayer.appendChild(g);
       });
     }
@@ -1016,10 +1027,11 @@
       const dx = t2.x - t1.x, dy = t2.y - t1.y, len = Math.hypot(dx, dy) || 1;
       let nx = -dy / len, ny = dx / len;
       if (ny > 0) { nx = -nx; ny = -ny; }
-      const clamp = v => Math.max(4, Math.min(416, v));
+      const maxY = (LEVELS[curLevel].h || 420) - 4;
+      const clamp = (v, max = 416) => Math.max(4, Math.min(max, v));
       let best = null;
       for (const k of [14, -30, 50, -66, 86, -104, 122, -140, 164, -180]) {
-        const cx = clamp((t1.x + t2.x) / 2 + nx * k), cy = clamp((t1.y + t2.y) / 2 + ny * k);
+        const cx = clamp((t1.x + t2.x) / 2 + nx * k), cy = clamp((t1.y + t2.y) / 2 + ny * k, maxY);
         let gap = Infinity;
         for (const t of all) {
           if (t === t1 || t === t2) continue;
@@ -1245,7 +1257,7 @@ function useOrShareHint() {
   } 
   // 2. Agar is level par share hint abhi tak nahi liya hai
   else if (shareUsedForLevel !== curLevel) {
-    const shareText = "Bijli Master - 100 Levels Electrical Wiring Game! Main is level par khel raha hoon, aap bhi try karein:";
+    const shareText = "Bijli Master - 125 Levels Electrical Wiring Game! Main is level par khel raha hoon, aap bhi try karein:";
     const shareUrl = "https://ataukir517-art.github.io/Bijli-master/";
 
     const unlockShareHint = () => {
@@ -1316,7 +1328,8 @@ function jumpToLevel() {
 
     
     </script>
-  <script src="extra-levels.js?v=3"></script>
+  <script src="extra-levels.js?v=4"></script>
+  <script src="extra-levels2.js?v=1"></script>
     <script src="rating.js"></script>
   <script>
     loadLevel(curLevel < LEVELS.length ? curLevel : 0);

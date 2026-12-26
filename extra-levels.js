@@ -2757,7 +2757,7 @@ LEVELS.push(
       { a: 'PE', b: 'ME', color: 'green' }
     ],
     forbidden: [['A1', 'A2'], ['PI', 'VI'], ['AO', 'AP'], ['M1', 'M2']],
-    winMsg: "👑🏆🎉 MUBARAK HO USTAD TAUKIR! Aapne Bijli Master ke poore 100 LEVELS jeet liye! Ab aap asli Chief Electrical Engineer ho!"
+    winMsg: "🏆 Level 100 poora! Ab asli site ke 25 naye mushkil kaam (101–125) ki baari!"
   }
 );
 
