@@ -1249,7 +1249,6 @@ LEVELS.push(
       { id: 'Y', x: 90, y: 165, label: 'Y', colorHint: '#facc15' },
       { id: 'B', x: 90, y: 220, label: 'B', colorHint: '#3b82f6' },
       { id: 'N', x: 90, y: 280, label: 'N', colorHint: '#9ca3af' },
-      { id: 'E', x: 90, y: 330, label: 'E', colorHint: '#22c55e' },
       { id: 'R1', x: 275, y: 55, label: 'R', colorHint: '#ef4444' },
       { id: 'N1', x: 275, y: 95, label: 'N', colorHint: '#9ca3af' },
       { id: 'Y2', x: 275, y: 190, label: 'Y', colorHint: '#facc15' },
@@ -1415,24 +1414,26 @@ LEVELS.push(
       { type: 'contactor', x: 265, y: 120, w: 130, h: 210, label: 'KM1 + NO' }
     ],
     terminals: [
+      { id: 'P', x: 60, y: 250, label: 'L', colorHint: '#ef4444' },
       { id: 'L', x: 20, y: 95, label: 'L', colorHint: '#ef4444' },
       { id: 'NC2', x: 94, y: 95, label: '2', colorHint: '#ef4444' },
       { id: 'NO1', x: 145, y: 95, label: '3', colorHint: '#ef4444' },
       { id: 'NO2', x: 219, y: 95, label: '4', colorHint: '#ef4444' },
-      { id: 'K13', x: 265, y: 155, label: '13', colorHint: '#facc15' },
-      { id: 'K14', x: 265, y: 205, label: '14', colorHint: '#facc15' },
+      { id: 'K13', x: 265, y: 155, label: '13', colorHint: '#ef4444' },
+      { id: 'K14', x: 265, y: 205, label: '14', colorHint: '#ef4444' },
       { id: 'A1', x: 265, y: 260, label: 'A1', colorHint: '#ef4444' },
       { id: 'A2', x: 265, y: 310, label: 'A2', colorHint: '#9ca3af' },
       { id: 'N', x: 60, y: 310, label: 'N', colorHint: '#9ca3af' }
     ],
     required: [
+      { a: 'P', b: 'L', color: 'red' },
       { a: 'NC2', b: 'NO1', color: 'red' },
       { a: 'NO2', b: 'A1', color: 'red' },
-      { a: 'NO1', b: 'K13', color: 'yellow' },
-      { a: 'NO2', b: 'K14', color: 'yellow' },
+      { a: 'NO1', b: 'K13', color: 'red' },
+      { a: 'NO2', b: 'K14', color: 'red' },
       { a: 'N', b: 'A2', color: 'black' }
     ],
-    forbidden: [['A1', 'A2'], ['L', 'N'], ['K13', 'N']],
+    forbidden: [['P', 'N'], ['A1', 'A2'], ['L', 'N'], ['K13', 'N']],
     winMsg: "🔥 ASLI ELECTRICIAN! Holding (Latching) ban gayi — button chhodne par bhi motor chalti rahegi!"
   },
 
@@ -1588,15 +1589,17 @@ LEVELS.push(
       { type: 'contactor', x: 310, y: 225, w: 92, h: 135, label: 'KM1' }
     ],
     terminals: [
+      { id: 'P', x: 60, y: 250, label: 'L', colorHint: '#ef4444' },
       { id: 'S1A', x: 16, y: 82, label: '1', colorHint: '#ef4444' }, { id: 'S1B', x: 88, y: 82, label: '2', colorHint: '#ef4444' },
       { id: 'S2A', x: 112, y: 82, label: '1', colorHint: '#ef4444' }, { id: 'S2B', x: 184, y: 82, label: '2', colorHint: '#ef4444' },
-      { id: 'G1A', x: 215, y: 72, label: '3', colorHint: '#facc15' }, { id: 'G1B', x: 291, y: 72, label: '4', colorHint: '#ef4444' },
-      { id: 'G2A', x: 215, y: 187, label: '3', colorHint: '#facc15' }, { id: 'G2B', x: 291, y: 187, label: '4', colorHint: '#ef4444' },
+      { id: 'G1A', x: 215, y: 72, label: '3', colorHint: '#ef4444' }, { id: 'G1B', x: 291, y: 72, label: '4', colorHint: '#ef4444' },
+      { id: 'G2A', x: 215, y: 187, label: '3', colorHint: '#ef4444' }, { id: 'G2B', x: 291, y: 187, label: '4', colorHint: '#ef4444' },
       { id: 'A1', x: 310, y: 265, label: 'A1', colorHint: '#ef4444' },
       { id: 'A2', x: 310, y: 325, label: 'A2', colorHint: '#9ca3af' },
       { id: 'N', x: 60, y: 325, label: 'N', colorHint: '#9ca3af' }
     ],
     required: [
+      { a: 'P', b: 'S1A', color: 'red' },
       { a: 'S1B', b: 'S2A', color: 'red' },
       { a: 'S2B', b: 'G1A', color: 'red' },
       { a: 'G1A', b: 'G2A', color: 'red' },
@@ -1604,7 +1607,7 @@ LEVELS.push(
       { a: 'G2B', b: 'A1', color: 'red' },
       { a: 'N', b: 'A2', color: 'black' }
     ],
-    forbidden: [['A1', 'A2'], ['S1A', 'N'], ['G1A', 'N']],
+    forbidden: [['P', 'N'], ['A1', 'A2'], ['S1A', 'N'], ['G1A', 'N']],
     winMsg: "✅ Smart Industrial Wiring! Ab motor machine ke paas se aur control room dono jagah se chalegi!"
   },
 
@@ -1643,6 +1646,8 @@ LEVELS.push(
       { type: 'contactor', x: 280, y: 120, w: 112, h: 170, label: 'KM1' }
     ],
     terminals: [
+      { id: 'P', x: 130, y: 372, label: 'L', colorHint: '#ef4444' },
+      { id: 'CM', x: 18, y: 172, label: 'COM', colorHint: '#ef4444' },
       { id: 'AU', x: 98, y: 125, label: 'AUTO', colorHint: '#facc15' },
       { id: 'MN', x: 98, y: 220, label: 'MAN', colorHint: '#3b82f6' },
       { id: 'T1', x: 145, y: 95, label: 'IN', colorHint: '#facc15' }, { id: 'T2', x: 235, y: 95, label: 'OUT', colorHint: '#ef4444' },
@@ -1652,11 +1657,12 @@ LEVELS.push(
       { id: 'N', x: 58, y: 315, label: 'N', colorHint: '#9ca3af' }
     ],
     required: [
+      { a: 'P', b: 'CM', color: 'red' },
       { a: 'AU', b: 'T1', color: 'yellow' }, { a: 'T2', b: 'A1', color: 'red' },
       { a: 'MN', b: 'B1', color: 'blue' }, { a: 'B2', b: 'A1', color: 'red' },
       { a: 'N', b: 'A2', color: 'black' }
     ],
-    forbidden: [['AU', 'MN'], ['A1', 'A2'], ['AU', 'N']],
+    forbidden: [['P', 'N'], ['AU', 'MN'], ['A1', 'A2'], ['AU', 'N']],
     winMsg: "✅ Shandaar! Ab Panel Auto aur Manual dono mode mein smoothly kaam karega!"
   },
 
@@ -1699,6 +1705,9 @@ LEVELS.push(
       { type: 'contactor', x: 295, y: 235, w: 95, h: 120, label: 'KM2 COIL' }
     ],
     terminals: [
+      { id: 'A2F', x: 295, y: 145, label: 'A2', colorHint: '#9ca3af' },
+      { id: 'A2R', x: 295, y: 330, label: 'A2', colorHint: '#9ca3af' },
+      { id: 'N', x: 260, y: 205, label: 'N', colorHint: '#9ca3af' },
       { id: 'FB', x: 82, y: 102, label: 'OUT', colorHint: '#ef4444' },
       { id: 'RB', x: 82, y: 297, label: 'OUT', colorHint: '#facc15' },
       { id: 'K1I', x: 140, y: 110, label: 'NC1', colorHint: '#facc15' }, { id: 'K1O', x: 236, y: 110, label: 'NC2', colorHint: '#facc15' },
@@ -1707,6 +1716,8 @@ LEVELS.push(
       { id: 'A1R', x: 295, y: 295, label: 'A1', colorHint: '#facc15' }
     ],
     required: [
+      { a: 'N', b: 'A2F', color: 'black' },
+      { a: 'A2F', b: 'A2R', color: 'black' },
       { a: 'FB', b: 'K2I', color: 'red' }, { a: 'K2O', b: 'A1F', color: 'red' },
       { a: 'RB', b: 'K1I', color: 'yellow' }, { a: 'K1O', b: 'A1R', color: 'yellow' }
     ],
@@ -1862,6 +1873,9 @@ LEVELS.push(
       { type: 'contactor', x: 292, y: 235, w: 96, h: 125, label: 'DELTA' }
     ],
     terminals: [
+      { id: 'A2S', x: 292, y: 145, label: 'A2', colorHint: '#9ca3af' },
+      { id: 'A2D', x: 292, y: 335, label: 'A2', colorHint: '#9ca3af' },
+      { id: 'N', x: 262, y: 205, label: 'N', colorHint: '#9ca3af' },
       { id: 'T16', x: 86, y: 145, label: '16', colorHint: '#facc15' },
       { id: 'T18', x: 86, y: 265, label: '18', colorHint: '#3b82f6' },
       { id: 'DNC1', x: 140, y: 105, label: 'NC1', colorHint: '#facc15' }, { id: 'DNC2', x: 234, y: 105, label: 'NC2', colorHint: '#facc15' },
@@ -1870,6 +1884,8 @@ LEVELS.push(
       { id: 'DA1', x: 292, y: 295, label: 'A1', colorHint: '#3b82f6' }
     ],
     required: [
+      { a: 'N', b: 'A2S', color: 'black' },
+      { a: 'A2S', b: 'A2D', color: 'black' },
       { a: 'T16', b: 'DNC1', color: 'yellow' }, { a: 'DNC2', b: 'SA1', color: 'yellow' },
       { a: 'T18', b: 'SNC1', color: 'blue' }, { a: 'SNC2', b: 'DA1', color: 'blue' }
     ],
@@ -1886,6 +1902,7 @@ LEVELS.push(
       { type: 'lamp', x: 270, y: 225, w: 115, h: 125, label: 'STOP (R)' }
     ],
     terminals: [
+      { id: 'P', x: 190, y: 60, label: 'L', colorHint: '#ef4444' },
       { id: 'K13', x: 130, y: 115, label: '13', colorHint: '#ef4444' },
       { id: 'K14', x: 130, y: 165, label: '14', colorHint: '#22c55e' },
       { id: 'K21', x: 130, y: 240, label: '21', colorHint: '#ef4444' },
@@ -1895,12 +1912,14 @@ LEVELS.push(
       { id: 'N', x: 60, y: 355, label: 'N', colorHint: '#9ca3af' }
     ],
     required: [
+      { a: 'P', b: 'K13', color: 'red' },
+      { a: 'P', b: 'K21', color: 'red' },
       { a: 'K14', b: 'GL', color: 'green' },
       { a: 'K22', b: 'RL', color: 'yellow' },
       { a: 'N', b: 'GN', color: 'black' },
       { a: 'N', b: 'RN', color: 'black' }
     ],
-    forbidden: [['GL', 'GN'], ['RL', 'RN'], ['K14', 'RL']],
+    forbidden: [['P', 'N'], ['GL', 'GN'], ['RL', 'RN'], ['K14', 'RL']],
     winMsg: "✅ Shandaar! Door se hi dikh jayega ki motor chal rahi hai ya ruki hui hai!"
   },
 
@@ -1963,6 +1982,7 @@ LEVELS.push(
       { type: 'contactor', x: 265, y: 225, w: 120, h: 135, label: 'PUMP 2' }
     ],
     terminals: [
+      { id: 'P', x: 60, y: 60, label: 'L', colorHint: '#ef4444' },
       { id: 'L', x: 20, y: 200, label: 'L', colorHint: '#ef4444' },
       { id: 'O1', x: 105, y: 155, label: 'P1', colorHint: '#facc15' },
       { id: 'O2', x: 105, y: 245, label: 'P2', colorHint: '#3b82f6' },
@@ -1973,12 +1993,13 @@ LEVELS.push(
       { id: 'N', x: 60, y: 350, label: 'N', colorHint: '#9ca3af' }
     ],
     required: [
+      { a: 'P', b: 'L', color: 'red' },
       { a: 'O1', b: 'A1', color: 'yellow' },
       { a: 'O2', b: 'B1', color: 'blue' },
       { a: 'N', b: 'A2', color: 'black' },
       { a: 'N', b: 'B2', color: 'black' }
     ],
-    forbidden: [['O1', 'O2'], ['A1', 'A2'], ['B1', 'B2']],
+    forbidden: [['P', 'N'], ['O1', 'O2'], ['A1', 'A2'], ['B1', 'B2']],
     winMsg: "✅ Zabardast! Duty/Standby switching se dono pumps ko barabar aaram milta hai!"
   },
 
@@ -1991,6 +2012,8 @@ LEVELS.push(
       { type: 'contactor', x: 282, y: 120, w: 110, h: 175, label: 'MAIN KM' }
     ],
     terminals: [
+      { id: 'A2', x: 282, y: 240, label: 'A2', colorHint: '#9ca3af' },
+      { id: 'N', x: 262, y: 375, label: 'N', colorHint: '#9ca3af' },
       { id: 'R', x: 78, y: 115, label: 'R', colorHint: '#ef4444' },
       { id: 'Y', x: 78, y: 185, label: 'Y', colorHint: '#facc15' },
       { id: 'B', x: 78, y: 255, label: 'B', colorHint: '#3b82f6' },
@@ -2001,6 +2024,7 @@ LEVELS.push(
       { id: 'A1', x: 282, y: 170, label: 'A1', colorHint: '#facc15' }
     ],
     required: [
+      { a: 'N', b: 'A2', color: 'black' },
       { a: 'R', b: 'PR', color: 'red' },
       { a: 'Y', b: 'PY', color: 'yellow' },
       { a: 'B', b: 'PB', color: 'blue' },
@@ -2025,14 +2049,13 @@ LEVELS.push(
       { id: 'V1', x: 268, y: 90, label: 'R', colorHint: '#ef4444' },
       { id: 'V2', x: 268, y: 140, label: 'Y', colorHint: '#facc15' },
       { id: 'I1', x: 268, y: 265, label: 'S1', colorHint: '#3b82f6' },
-      { id: 'I2', x: 268, y: 315, label: 'S2', colorHint: '#9ca3af' }
     ],
     required: [
       { a: 'R', b: 'V1', color: 'red' },
       { a: 'Y', b: 'V2', color: 'yellow' },
       { a: 'B', b: 'I1', color: 'blue' }
     ],
-    forbidden: [['R', 'Y'], ['V1', 'V2'], ['I1', 'I2']],
+    forbidden: [['R', 'Y'], ['V1', 'V2']],
     winMsg: "✅ Exact Reading! Panel par 415V Line Voltage aur Load Current dono dikh rahe hain!"
   },
 
@@ -2047,6 +2070,11 @@ LEVELS.push(
       { type: 'contactor', x: 280, y: 220, w: 108, h: 120, label: 'DELTA KM' }
     ],
     terminals: [
+      { id: 'TA2', x: 132, y: 140, label: 'A2', colorHint: '#9ca3af' },
+      { id: 'MA2', x: 132, y: 320, label: 'A2', colorHint: '#9ca3af' },
+      { id: 'SA2', x: 280, y: 140, label: 'A2', colorHint: '#9ca3af' },
+      { id: 'DA2', x: 280, y: 320, label: 'A2', colorHint: '#9ca3af' },
+      { id: 'N', x: 245, y: 378, label: 'N', colorHint: '#9ca3af' },
       { id: 'O96', x: 86, y: 150, label: '96', colorHint: '#ef4444' },
       { id: 'TA1', x: 132, y: 100, label: 'A1', colorHint: '#ef4444' },
       { id: 'MA1', x: 132, y: 280, label: 'A1', colorHint: '#ef4444' },
@@ -2056,6 +2084,10 @@ LEVELS.push(
       { id: 'DA1', x: 280, y: 280, label: 'A1', colorHint: '#3b82f6' }
     ],
     required: [
+      { a: 'N', b: 'TA2', color: 'black' },
+      { a: 'TA2', b: 'MA2', color: 'black' },
+      { a: 'MA2', b: 'SA2', color: 'black' },
+      { a: 'SA2', b: 'DA2', color: 'black' },
       { a: 'O96', b: 'TA1', color: 'red' },
       { a: 'O96', b: 'MA1', color: 'red' },
       { a: 'T16', b: 'SA1', color: 'yellow' },
@@ -2403,6 +2435,7 @@ LEVELS.push(
       { type: 'contactor', x: 262, y: 225, w: 126, h: 135, label: 'SMOKE FAN' }
     ],
     terminals: [
+      { id: 'P', x: 180, y: 205, label: 'L', colorHint: '#ef4444' },
       { id: 'L', x: 14, y: 205, label: 'L', colorHint: '#ef4444' },
       { id: 'NC', x: 110, y: 108, label: 'NC', colorHint: '#ef4444' },
       { id: 'NO', x: 110, y: 292, label: 'NO', colorHint: '#facc15' },
@@ -2413,12 +2446,13 @@ LEVELS.push(
       { id: 'N', x: 60, y: 365, label: 'N', colorHint: '#9ca3af' }
     ],
     required: [
+      { a: 'P', b: 'L', color: 'red' },
       { a: 'NC', b: 'AA1', color: 'red' },
       { a: 'NO', b: 'EA1', color: 'yellow' },
       { a: 'N', b: 'AA2', color: 'black' },
       { a: 'N', b: 'EA2', color: 'black' }
     ],
-    forbidden: [['NC', 'EA1'], ['NO', 'AA1'], ['AA1', 'EA1']],
+    forbidden: [['P', 'N'], ['NC', 'EA1'], ['NO', 'AA1'], ['AA1', 'EA1']],
     winMsg: "🔥 Life Safety Champion! Fire aate hi AHU band hoga aur Smoke Fan dhuan bahar nikalega!"
   },
 
@@ -2432,20 +2466,22 @@ LEVELS.push(
       { type: 'contactor', x: 280, y: 220, w: 112, h: 145, label: 'BRAKE KM' }
     ],
     terminals: [
+      { id: 'P', x: 46, y: 250, label: 'L', colorHint: '#ef4444' },
       { id: 'E1', x: 10, y: 128, label: 'L', colorHint: '#ef4444' }, { id: 'E2', x: 82, y: 128, label: '2', colorHint: '#ef4444' },
-      { id: 'D1A', x: 108, y: 128, label: '1', colorHint: '#facc15' }, { id: 'D1B', x: 180, y: 128, label: '2', colorHint: '#facc15' },
-      { id: 'D2A', x: 205, y: 128, label: '1', colorHint: '#3b82f6' }, { id: 'D2B', x: 277, y: 128, label: '2', colorHint: '#3b82f6' },
-      { id: 'A1', x: 280, y: 265, label: 'A1', colorHint: '#3b82f6' },
+      { id: 'D1A', x: 108, y: 128, label: '1', colorHint: '#ef4444' }, { id: 'D1B', x: 180, y: 128, label: '2', colorHint: '#ef4444' },
+      { id: 'D2A', x: 205, y: 128, label: '1', colorHint: '#ef4444' }, { id: 'D2B', x: 277, y: 128, label: '2', colorHint: '#ef4444' },
+      { id: 'A1', x: 280, y: 265, label: 'A1', colorHint: '#ef4444' },
       { id: 'A2', x: 280, y: 330, label: 'A2', colorHint: '#9ca3af' },
       { id: 'N', x: 50, y: 330, label: 'N', colorHint: '#9ca3af' }
     ],
     required: [
-      { a: 'E2', b: 'D1A', color: 'yellow' },
-      { a: 'D1B', b: 'D2A', color: 'blue' },
-      { a: 'D2B', b: 'A1', color: 'blue' },
+      { a: 'P', b: 'E1', color: 'red' },
+      { a: 'E2', b: 'D1A', color: 'red' },
+      { a: 'D1B', b: 'D2A', color: 'red' },
+      { a: 'D2B', b: 'A1', color: 'red' },
       { a: 'N', b: 'A2', color: 'black' }
     ],
-    forbidden: [['E2', 'A1'], ['D1B', 'A1'], ['A1', 'A2']],
+    forbidden: [['P', 'N'], ['E2', 'A1'], ['D1B', 'A1'], ['A1', 'A2']],
     winMsg: "✅ Zero Accident! Safety chain ka ek bhi contact khula toh Lift brake lock rahega!"
   },
 
@@ -2458,18 +2494,23 @@ LEVELS.push(
       { type: 'contactor', x: 262, y: 110, w: 125, h: 185, label: 'LIGHT KM' }
     ],
     terminals: [
-      { id: 'PO', x: 108, y: 102, label: 'OUT', colorHint: '#facc15' },
-      { id: 'TO', x: 108, y: 288, label: 'OUT', colorHint: '#3b82f6' },
+      { id: 'P', x: 60, y: 200, label: 'L', colorHint: '#ef4444' },
+      { id: 'PI', x: 16, y: 102, label: 'IN', colorHint: '#ef4444' },
+      { id: 'TI', x: 16, y: 288, label: 'IN', colorHint: '#ef4444' },
+      { id: 'PO', x: 108, y: 102, label: 'OUT', colorHint: '#ef4444' },
+      { id: 'TO', x: 108, y: 288, label: 'OUT', colorHint: '#ef4444' },
       { id: 'A1', x: 262, y: 155, label: 'A1', colorHint: '#ef4444' },
       { id: 'A2', x: 262, y: 250, label: 'A2', colorHint: '#9ca3af' },
       { id: 'N', x: 60, y: 368, label: 'N', colorHint: '#9ca3af' }
     ],
     required: [
-      { a: 'PO', b: 'A1', color: 'yellow' },
-      { a: 'TO', b: 'A1', color: 'blue' },
+      { a: 'P', b: 'PI', color: 'red' },
+      { a: 'P', b: 'TI', color: 'red' },
+      { a: 'PO', b: 'A1', color: 'red' },
+      { a: 'TO', b: 'A1', color: 'red' },
       { a: 'N', b: 'A2', color: 'black' }
     ],
-    forbidden: [['A1', 'A2']],
+    forbidden: [['P', 'N'], ['A1', 'A2']],
     winMsg: "✅ Dual Redundancy! Chahe badal ho ya shaam, street lights time par ON ho jayengi!"
   },
 

@@ -698,7 +698,7 @@
           const nBar = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
           nBar.setAttribute('x', p.x + 10); nBar.setAttribute('y', barY);
           nBar.setAttribute('width', p.w - 20); nBar.setAttribute('height', 7);
-          nBar.setAttribute('rx', 2); nBar.setAttribute('fill', '#3b82f6');
+          nBar.setAttribute('rx', 2); nBar.setAttribute('fill', '#9ca3af');
           g.appendChild(nBar);
 
           const eBar = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
@@ -1009,6 +1009,44 @@
     }
 
 
+    // Wire ko aise modo ki wo kisi doosre point ke upar se na guzre
+    function wirePath(t1, t2, all) {
+      const dx = t2.x - t1.x, dy = t2.y - t1.y, len = Math.hypot(dx, dy) || 1;
+      let nx = -dy / len, ny = dx / len;
+      if (ny > 0) { nx = -nx; ny = -ny; }
+      const clamp = v => Math.max(4, Math.min(416, v));
+      let best = null;
+      for (const k of [14, -30, 50, -66, 86, -104, 122, -140, 164, -180]) {
+        const cx = clamp((t1.x + t2.x) / 2 + nx * k), cy = clamp((t1.y + t2.y) / 2 + ny * k);
+        let gap = Infinity;
+        for (const t of all) {
+          if (t === t1 || t === t2) continue;
+          for (let s = 0; s <= 1; s += 0.02) {
+            const x = (1 - s) * (1 - s) * t1.x + 2 * s * (1 - s) * cx + s * s * t2.x;
+            const y = (1 - s) * (1 - s) * t1.y + 2 * s * (1 - s) * cy + s * s * t2.y;
+            gap = Math.min(gap, Math.hypot(x - t.x, y - t.y));
+          }
+        }
+        if (!best || gap > best.gap) best = { cx, cy, gap };
+        if (gap >= 14) break;
+      }
+      return `M ${t1.x} ${t1.y} Q ${best.cx} ${best.cy} ${t2.x} ${t2.y}`;
+    }
+
+    // Paas-paas wale points mein ungli ke sabse nazdeek wala point chuno
+    function nearestTerminal(e, fallback) {
+      const svg = document.getElementById('board');
+      const m = svg.getScreenCTM();
+      if (!m || (!e.clientX && !e.clientY)) return fallback;
+      const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+      let id = fallback, min = Infinity;
+      for (const t of LEVELS[curLevel].terminals) {
+        const d = Math.hypot(t.x - p.x, t.y - p.y);
+        if (d < min) { min = d; id = t.id; }
+      }
+      return id;
+    }
+
     function renderWires() {
       wiresLayer.innerHTML = '';
       const lv = LEVELS[curLevel];
@@ -1016,10 +1054,8 @@
       wires.forEach(w => {
         const t1 = byId[w.a], t2 = byId[w.b];
         if (!t1 || !t2) return;
-        const midX = (t1.x + t2.x) / 2;
-        const midY = (t1.y + t2.y) / 2 - 14;
         wiresLayer.appendChild(svgEl('path', {
-          d: `M ${t1.x} ${t1.y} Q ${midX} ${midY} ${t2.x} ${t2.y}`,
+          d: wirePath(t1, t2, lv.terminals),
           fill: 'none', stroke: WIRE_HEX[w.color], 'stroke-width': 4, class: 'wire-line'
         }));
       });
@@ -1048,7 +1084,7 @@
     g.appendChild(hitCircle);
     g.appendChild(circle);
     g.appendChild(txt);
-    g.addEventListener('click', () => onTerminalClick(t.id));
+    g.addEventListener('click', e => onTerminalClick(nearestTerminal(e, t.id)));
     terminalsLayer.appendChild(g);
   });
 }
@@ -1100,6 +1136,13 @@
       });
     }
 
+    function makeNets(list) {
+      const parent = {};
+      const find = x => (parent[x] === undefined || parent[x] === x) ? x : (parent[x] = find(parent[x]));
+      list.forEach(e => { parent[find(e.a)] = find(e.b); });
+      return find;
+    }
+
     function testPower() {
       const lv = LEVELS[curLevel];
       for (const [f1, f2] of lv.forbidden) {
@@ -1114,16 +1157,27 @@
         }
       }
 
-      let wrongColor = false;
-      let missing = false;
-      for (const req of lv.required) {
-        if (hasEdge(req.a, req.b, req.color)) continue;
-        else if (hasEdge(req.a, req.b)) wrongColor = true;
-        else missing = true;
+      // Jo points aapas mein jude hone chahiye unka group (net)
+      const need = makeNets(lv.required);
+      const done = makeNets(wires);
+
+      // Faltu / galat wire: do alag group ko jodna
+      if (wires.some(w => need(w.a) !== need(w.b))) {
+        powerIsOn = false;
+        renderParts();
+        showMsg("❌ Ek faltu ya galat wire laga hai! Undo ya Reset karke use hatayein.", "error");
+        return;
       }
 
+      const wrongColor = wires.some(w => {
+        const exact = lv.required.find(r => (r.a === w.a && r.b === w.b) || (r.a === w.b && r.b === w.a));
+        const allowed = exact ? [exact.color] : lv.required.filter(r => need(r.a) === need(w.a)).map(r => r.color);
+        return !allowed.includes(w.color);
+      });
+      const missing = lv.required.some(r => done(r.a) !== done(r.b));
+
       if (wrongColor) {
-        showMsg("⚠️ Connection toh laga hai, par Wire Color galat hai! (Phase=Red, Inv/Y=Yellow, Neutral=Black, Earth=Green)", "warn");
+        showMsg("⚠️ Connection toh laga hai, par Wire Color galat hai! (R Phase=Red, Y Phase/Inv=Yellow, B Phase=Blue, Neutral=Black, Earth=Green)", "warn");
         return;
       }
       if (missing) {
@@ -1174,9 +1228,10 @@ function useOrShareHint() {
 
   // 1. Agar Hint available hai to dikhao
   if (hintsAvailable > 0) {
-    const missing = lv.required.find(req => !hasEdge(req.a, req.b, req.color));
+    const done = makeNets(wires);
+    const missing = lv.required.find(req => done(req.a) !== done(req.b));
     if (!missing) {
-      showMsg("Saare sahi wires jude hain! Ab Power ON Test dabayein.", "ok");
+      showMsg("Saare points jude hain! Ab Power ON Test dabayein.", "ok");
       return;
     }
 
@@ -1259,7 +1314,7 @@ function jumpToLevel() {
 
     
     </script>
-  <script src="extra-levels.js"></script>
+  <script src="extra-levels.js?v=2"></script>
     <script src="rating.js"></script>
   <script>
     loadLevel(curLevel < LEVELS.length ? curLevel : 0);
