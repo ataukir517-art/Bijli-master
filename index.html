@@ -29,7 +29,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <style>
     body { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
-    .terminal { cursor: pointer; transition: transform 0.15s, filter 0.15s; }
+    .terminal { cursor: pointer; transform-box: fill-box; transform-origin: center; transition: transform 0.15s, filter 0.15s; }
     .terminal:hover, .terminal.selected { transform: scale(1.25); filter: drop-shadow(0 0 8px #fbbf24); }
     .wire-line { stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.6)); pointer-events: none; }
     @keyframes shake {
@@ -404,8 +404,9 @@
         ],
         terminals: [
           { id: 'L', x: 98, y: 125, label: 'L (Red)', colorHint: '#ef4444' },
-          { id: 'INV', x: 98, y: 185, label: 'INV (Y)', colorHint: '#facc15' },
-          { id: 'N', x: 98, y: 245, label: 'N', colorHint: '#9ca3af' },
+          { id: 'INV', x: 98, y: 170, label: 'INV (Y)', colorHint: '#facc15' },
+          { id: 'N', x: 98, y: 215, label: 'N', colorHint: '#9ca3af' },
+          { id: 'NI', x: 98, y: 260, label: 'N-INV', colorHint: '#9ca3af' },
           { id: 'E', x: 98, y: 305, label: 'E', colorHint: '#22c55e' },
           { id: 'BL', x: 290, y: 80, label: 'INV', colorHint: '#facc15' },
           { id: 'BN', x: 290, y: 135, label: 'N', colorHint: '#9ca3af' },
@@ -417,10 +418,10 @@
           { a: 'INV', b: 'BL', color: 'yellow' },
           { a: 'L', b: 'SL', color: 'red' },
           { a: 'N', b: 'SN', color: 'black' },
-          { a: 'SN', b: 'BN', color: 'black' },
+          { a: 'NI', b: 'BN', color: 'black' },
           { a: 'E', b: 'SE', color: 'green' }
         ],
-        forbidden: [['L', 'INV'], ['L', 'N'], ['INV', 'N'], ['L', 'BL'], ['INV', 'SL']],
+        forbidden: [['N', 'NI'], ['L', 'INV'], ['L', 'N'], ['INV', 'N'], ['L', 'BL'], ['INV', 'SL']],
         winMsg: "✅ Shabaash! Light jaane par bhi Bulb Inverter (Yellow) se jalta rahega!"
       },
       {
@@ -529,8 +530,9 @@
         ],
         terminals: [
           { id: 'L', x: 90, y: 120, label: 'L (R)', colorHint: '#ef4444' },
-          { id: 'INV', x: 90, y: 185, label: 'INV (Y)', colorHint: '#facc15' },
-          { id: 'N', x: 90, y: 250, label: 'N', colorHint: '#9ca3af' },
+          { id: 'INV', x: 90, y: 169, label: 'INV (Y)', colorHint: '#facc15' },
+          { id: 'N', x: 90, y: 218, label: 'N', colorHint: '#9ca3af' },
+          { id: 'NI', x: 90, y: 266, label: 'N-INV', colorHint: '#9ca3af' },
           { id: 'E', x: 90, y: 315, label: 'E', colorHint: '#22c55e' },
           { id: 'S1', x: 135, y: 70, label: 'IN', colorHint: '#ef4444' },
           { id: 'S2', x: 213, y: 70, label: 'OUT', colorHint: '#ef4444' },
@@ -548,11 +550,11 @@
           { a: 'L', b: 'SL', color: 'red' },
           { a: 'INV', b: 'FL', color: 'yellow' },
           { a: 'N', b: 'SN', color: 'black' },
-          { a: 'SN', b: 'FN', color: 'black' },
-          { a: 'FN', b: 'LN', color: 'black' },
+          { a: 'SN', b: 'LN', color: 'black' },
+          { a: 'NI', b: 'FN', color: 'black' },
           { a: 'E', b: 'SE', color: 'green' }
         ],
-        forbidden: [['L', 'INV'], ['L', 'N'], ['INV', 'N'], ['L', 'FL'], ['INV', 'SL']],
+        forbidden: [['N', 'NI'], ['L', 'INV'], ['L', 'N'], ['INV', 'N'], ['L', 'FL'], ['INV', 'SL']],
         winMsg: "🏆 Mubarak ho! Aapne poore 15 Levels jeet liye—ab aap Dubai level ke Ustad Bijli Master ho!"
       }
     ];
@@ -999,7 +1001,7 @@
             mt.setAttribute('text-anchor', 'middle');
             mt.setAttribute('font-size', '9'); mt.setAttribute('font-weight', '800');
             mt.setAttribute('fill', '#fbbf24');
-            mt.textContent = label.includes('A') ? 'AMP' : (label.includes('V') ? 'VOLT' : 'kWh');
+            mt.textContent = label.includes('APFC') ? 'APFC' : label.includes('A') ? 'AMP' : (label.includes('V') ? 'VOLT' : 'kWh');
             g.appendChild(mt);
           }
         }
@@ -1314,7 +1316,7 @@ function jumpToLevel() {
 
     
     </script>
-  <script src="extra-levels.js?v=2"></script>
+  <script src="extra-levels.js?v=3"></script>
     <script src="rating.js"></script>
   <script>
     loadLevel(curLevel < LEVELS.length ? curLevel : 0);

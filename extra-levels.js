@@ -1,32 +1,38 @@
 LEVELS.push(
   // Level 16
   {
-    title: "Level 16: Changeover / Dual Supply (Main Red + Gen/Inv Yellow + Neutral + Earth).",
+    title: "Level 16: DP Changeover (Main aur Gen/Inv ka Phase + Neutral dono badlo, Earth seedha).",
     parts: [
-      { type: 'db', x: 16, y: 80, w: 80, h: 265, label: 'MAIN / GEN' },
-      { type: 'switch', x: 140, y: 110, w: 82, h: 150, label: 'CHANGEOVER' },
+      { type: 'db', x: 16, y: 80, w: 80, h: 270, label: 'MAIN / GEN' },
+      { type: 'switch', x: 140, y: 70, w: 82, h: 250, label: 'DP CHANGEOVER' },
       { type: 'socket', x: 280, y: 120, w: 115, h: 195, label: 'LOAD PANEL' }
     ],
     terminals: [
       { id: 'R', x: 96, y: 120, label: 'MAIN', colorHint: '#ef4444' },
-      { id: 'Y', x: 96, y: 185, label: 'GEN', colorHint: '#facc15' },
-      { id: 'N', x: 96, y: 250, label: 'N', colorHint: '#9ca3af' },
-      { id: 'E', x: 96, y: 315, label: 'E', colorHint: '#22c55e' },
-      { id: 'C1', x: 140, y: 145, label: 'M-IN', colorHint: '#ef4444' },
-      { id: 'C2', x: 140, y: 215, label: 'G-IN', colorHint: '#facc15' },
-      { id: 'COUT', x: 222, y: 180, label: 'OUT', colorHint: '#ef4444' },
+      { id: 'Y', x: 96, y: 170, label: 'GEN', colorHint: '#facc15' },
+      { id: 'N', x: 96, y: 220, label: 'N-M', colorHint: '#9ca3af' },
+      { id: 'NG', x: 96, y: 270, label: 'N-G', colorHint: '#9ca3af' },
+      { id: 'E', x: 96, y: 320, label: 'E', colorHint: '#22c55e' },
+      { id: 'C1', x: 140, y: 110, label: 'M-L', colorHint: '#ef4444' },
+      { id: 'N1', x: 140, y: 160, label: 'M-N', colorHint: '#9ca3af' },
+      { id: 'C2', x: 140, y: 225, label: 'G-L', colorHint: '#facc15' },
+      { id: 'N2', x: 140, y: 275, label: 'G-N', colorHint: '#9ca3af' },
+      { id: 'COUT', x: 222, y: 150, label: 'OUT-L', colorHint: '#ef4444' },
+      { id: 'NOUT', x: 222, y: 235, label: 'OUT-N', colorHint: '#9ca3af' },
       { id: 'SL', x: 280, y: 155, label: 'L', colorHint: '#ef4444' },
       { id: 'SN', x: 280, y: 225, label: 'N', colorHint: '#9ca3af' },
       { id: 'SE', x: 280, y: 290, label: 'E', colorHint: '#22c55e' }
     ],
     required: [
       { a: 'R', b: 'C1', color: 'red' },
+      { a: 'N', b: 'N1', color: 'black' },
       { a: 'Y', b: 'C2', color: 'yellow' },
+      { a: 'NG', b: 'N2', color: 'black' },
       { a: 'COUT', b: 'SL', color: 'red' },
-      { a: 'N', b: 'SN', color: 'black' },
+      { a: 'NOUT', b: 'SN', color: 'black' },
       { a: 'E', b: 'SE', color: 'green' }
     ],
-    forbidden: [['R', 'Y'], ['R', 'N'], ['Y', 'N'], ['C1', 'C2'], ['R', 'E']],
+    forbidden: [['R', 'Y'], ['R', 'N'], ['Y', 'N'], ['C1', 'C2'], ['R', 'E'], ['N', 'NG'], ['N1', 'N2']],
     winMsg: "✅ Zabardast! Changeover Switch ki Dual Supply wiring ekdum sahi hai!"
   },
   // Level 17
@@ -101,8 +107,9 @@ LEVELS.push(
     ],
     terminals: [
       { id: 'L', x: 96, y: 115, label: 'L (R)', colorHint: '#ef4444' },
-      { id: 'INV', x: 96, y: 180, label: 'INV (Y)', colorHint: '#facc15' },
-      { id: 'N', x: 96, y: 245, label: 'N', colorHint: '#9ca3af' },
+      { id: 'INV', x: 96, y: 164, label: 'INV (Y)', colorHint: '#facc15' },
+      { id: 'N', x: 96, y: 212, label: 'N', colorHint: '#9ca3af' },
+      { id: 'NI', x: 96, y: 261, label: 'N-INV', colorHint: '#9ca3af' },
       { id: 'E', x: 96, y: 310, label: 'E', colorHint: '#22c55e' },
       { id: 'S1', x: 135, y: 82, label: 'IN', colorHint: '#facc15' },
       { id: 'S2', x: 213, y: 82, label: 'OUT', colorHint: '#facc15' },
@@ -117,10 +124,10 @@ LEVELS.push(
       { a: 'S2', b: 'FL', color: 'yellow' },
       { a: 'L', b: 'AL', color: 'red' },
       { a: 'N', b: 'AN', color: 'black' },
-      { a: 'AN', b: 'FN', color: 'black' },
+      { a: 'NI', b: 'FN', color: 'black' },
       { a: 'E', b: 'AE', color: 'green' }
     ],
-    forbidden: [['L', 'INV'], ['L', 'N'], ['INV', 'N'], ['L', 'S1'], ['INV', 'AL']],
+    forbidden: [['N', 'NI'], ['L', 'INV'], ['L', 'N'], ['INV', 'N'], ['L', 'S1'], ['INV', 'AL']],
     winMsg: "✅ Perfect! AC main power par aur Fan Inverter backup par set ho gaya."
   },
   // Level 20
@@ -134,8 +141,9 @@ LEVELS.push(
     ],
     terminals: [
       { id: 'L', x: 90, y: 115, label: 'L (R)', colorHint: '#ef4444' },
-      { id: 'INV', x: 90, y: 180, label: 'INV (Y)', colorHint: '#facc15' },
-      { id: 'N', x: 90, y: 245, label: 'N', colorHint: '#9ca3af' },
+      { id: 'INV', x: 90, y: 164, label: 'INV (Y)', colorHint: '#facc15' },
+      { id: 'N', x: 90, y: 212, label: 'N', colorHint: '#9ca3af' },
+      { id: 'NI', x: 90, y: 261, label: 'N-INV', colorHint: '#9ca3af' },
       { id: 'E', x: 90, y: 310, label: 'E', colorHint: '#22c55e' },
       { id: 'L1', x: 165, y: 70, label: 'L', colorHint: '#ef4444' },
       { id: 'N1', x: 165, y: 115, label: 'N', colorHint: '#9ca3af' },
@@ -150,11 +158,11 @@ LEVELS.push(
       { a: 'L', b: 'SL', color: 'red' },
       { a: 'INV', b: 'L2', color: 'yellow' },
       { a: 'N', b: 'N1', color: 'black' },
-      { a: 'N1', b: 'N2', color: 'black' },
       { a: 'N', b: 'SN', color: 'black' },
+      { a: 'NI', b: 'N2', color: 'black' },
       { a: 'E', b: 'SE', color: 'green' }
     ],
-    forbidden: [['L', 'INV'], ['L', 'N'], ['INV', 'N'], ['L', 'L2'], ['INV', 'L1']],
+    forbidden: [['N', 'NI'], ['L', 'INV'], ['L', 'N'], ['INV', 'N'], ['L', 'L2'], ['INV', 'L1']],
     winMsg: "✅ Shandaar! Level 20 complete — ab aap office board bhi asani se dress kar sakte ho!"
   },
   // Level 21
@@ -351,8 +359,9 @@ LEVELS.push(
     ],
     terminals: [
       { id: 'L', x: 92, y: 115, label: 'L (R)', colorHint: '#ef4444' },
-      { id: 'INV', x: 92, y: 180, label: 'INV (Y)', colorHint: '#facc15' },
-      { id: 'N', x: 92, y: 245, label: 'N', colorHint: '#9ca3af' },
+      { id: 'INV', x: 92, y: 164, label: 'INV (Y)', colorHint: '#facc15' },
+      { id: 'N', x: 92, y: 212, label: 'N', colorHint: '#9ca3af' },
+      { id: 'NI', x: 92, y: 261, label: 'N-INV', colorHint: '#9ca3af' },
       { id: 'E', x: 92, y: 310, label: 'E', colorHint: '#22c55e' },
       { id: 'L1', x: 165, y: 70, label: 'INV', colorHint: '#facc15' },
       { id: 'N1', x: 165, y: 115, label: 'N', colorHint: '#9ca3af' },
@@ -366,12 +375,12 @@ LEVELS.push(
       { a: 'INV', b: 'L1', color: 'yellow' },
       { a: 'L1', b: 'L2', color: 'yellow' },
       { a: 'L', b: 'SL', color: 'red' },
-      { a: 'N', b: 'N1', color: 'black' },
+      { a: 'NI', b: 'N1', color: 'black' },
       { a: 'N1', b: 'N2', color: 'black' },
       { a: 'N', b: 'SN', color: 'black' },
       { a: 'E', b: 'SE', color: 'green' }
     ],
-    forbidden: [['L', 'INV'], ['L', 'N'], ['INV', 'N'], ['L', 'L1'], ['INV', 'SL']],
+    forbidden: [['N', 'NI'], ['L', 'INV'], ['L', 'N'], ['INV', 'N'], ['L', 'L1'], ['INV', 'SL']],
     winMsg: "✅ Zabardast! Dono zone Inverter (Yellow) se bilkul sahi link hue!"
   },
   // Level 28
@@ -446,8 +455,9 @@ LEVELS.push(
     ],
     terminals: [
       { id: 'L', x: 90, y: 115, label: 'L (R)', colorHint: '#ef4444' },
-      { id: 'INV', x: 90, y: 180, label: 'INV (Y)', colorHint: '#facc15' },
-      { id: 'N', x: 90, y: 245, label: 'N', colorHint: '#9ca3af' },
+      { id: 'INV', x: 90, y: 164, label: 'INV (Y)', colorHint: '#facc15' },
+      { id: 'N', x: 90, y: 212, label: 'N', colorHint: '#9ca3af' },
+      { id: 'NI', x: 90, y: 261, label: 'N-INV', colorHint: '#9ca3af' },
       { id: 'E', x: 90, y: 310, label: 'E', colorHint: '#22c55e' },
       { id: 'L1', x: 165, y: 70, label: 'L', colorHint: '#ef4444' },
       { id: 'N1', x: 165, y: 115, label: 'N', colorHint: '#9ca3af' },
@@ -462,11 +472,11 @@ LEVELS.push(
       { a: 'L', b: 'SL', color: 'red' },
       { a: 'INV', b: 'L2', color: 'yellow' },
       { a: 'N', b: 'N1', color: 'black' },
-      { a: 'N1', b: 'N2', color: 'black' },
       { a: 'N', b: 'SN', color: 'black' },
+      { a: 'NI', b: 'N2', color: 'black' },
       { a: 'E', b: 'SE', color: 'green' }
     ],
-    forbidden: [['L', 'INV'], ['L', 'N'], ['INV', 'N'], ['L', 'L2'], ['INV', 'L1']],
+    forbidden: [['N', 'NI'], ['L', 'INV'], ['L', 'N'], ['INV', 'N'], ['L', 'L2'], ['INV', 'L1']],
     winMsg: "✅ Shabaash! Level 30 clear — Shop ka Signboard aur Counter ekdum mast!"
   },
   // Level 31
@@ -507,8 +517,9 @@ LEVELS.push(
     ],
     terminals: [
       { id: 'L', x: 90, y: 120, label: 'L (R)', colorHint: '#ef4444' },
-      { id: 'INV', x: 90, y: 185, label: 'INV (Y)', colorHint: '#facc15' },
-      { id: 'N', x: 90, y: 250, label: 'N', colorHint: '#9ca3af' },
+      { id: 'INV', x: 90, y: 169, label: 'INV (Y)', colorHint: '#facc15' },
+      { id: 'N', x: 90, y: 218, label: 'N', colorHint: '#9ca3af' },
+      { id: 'NI', x: 90, y: 266, label: 'N-INV', colorHint: '#9ca3af' },
       { id: 'E', x: 90, y: 315, label: 'E', colorHint: '#22c55e' },
       { id: 'S1', x: 135, y: 70, label: 'IN', colorHint: '#ef4444' },
       { id: 'S2', x: 213, y: 70, label: 'OUT', colorHint: '#ef4444' },
@@ -526,11 +537,11 @@ LEVELS.push(
       { a: 'L', b: 'SL', color: 'red' },
       { a: 'INV', b: 'FL', color: 'yellow' },
       { a: 'N', b: 'SN', color: 'black' },
-      { a: 'SN', b: 'FN', color: 'black' },
-      { a: 'FN', b: 'LN', color: 'black' },
+      { a: 'SN', b: 'LN', color: 'black' },
+      { a: 'NI', b: 'FN', color: 'black' },
       { a: 'E', b: 'SE', color: 'green' }
     ],
-    forbidden: [['L', 'INV'], ['L', 'N'], ['INV', 'N'], ['L', 'FL'], ['INV', 'SL']],
+    forbidden: [['N', 'NI'], ['L', 'INV'], ['L', 'N'], ['INV', 'N'], ['L', 'FL'], ['INV', 'SL']],
     winMsg: "✅ Shandaar! Room ka Fan, Light aur Charger Socket sab perfect!"
   },
   // Level 33
@@ -613,8 +624,9 @@ LEVELS.push(
     ],
     terminals: [
       { id: 'L', x: 92, y: 115, label: 'L (R)', colorHint: '#ef4444' },
-      { id: 'INV', x: 92, y: 185, label: 'INV (Y)', colorHint: '#facc15' },
-      { id: 'N', x: 92, y: 255, label: 'N', colorHint: '#9ca3af' },
+      { id: 'INV', x: 92, y: 168, label: 'INV (Y)', colorHint: '#facc15' },
+      { id: 'N', x: 92, y: 220, label: 'N', colorHint: '#9ca3af' },
+      { id: 'NI', x: 92, y: 272, label: 'N-INV', colorHint: '#9ca3af' },
       { id: 'E', x: 92, y: 325, label: 'E', colorHint: '#22c55e' },
       { id: 'S1', x: 135, y: 70, label: 'IN', colorHint: '#ef4444' },
       { id: 'S2', x: 213, y: 70, label: 'OUT', colorHint: '#ef4444' },
@@ -632,11 +644,11 @@ LEVELS.push(
       { a: 'L', b: 'SL', color: 'red' },
       { a: 'INV', b: 'EL', color: 'yellow' },
       { a: 'N', b: 'SN', color: 'black' },
-      { a: 'SN', b: 'EN', color: 'black' },
-      { a: 'EN', b: 'HN', color: 'black' },
+      { a: 'SN', b: 'HN', color: 'black' },
+      { a: 'NI', b: 'EN', color: 'black' },
       { a: 'E', b: 'SE', color: 'green' }
     ],
-    forbidden: [['L', 'INV'], ['L', 'N'], ['INV', 'N'], ['L', 'EL'], ['INV', 'SL']],
+    forbidden: [['N', 'NI'], ['L', 'INV'], ['L', 'N'], ['INV', 'N'], ['L', 'EL'], ['INV', 'SL']],
     winMsg: "🏆 MUBARAK HO! Aapne poore 35 Levels jeet liye—ab aap asli Bijli Master ho!"
   },
 
@@ -728,8 +740,9 @@ LEVELS.push(
     ],
     terminals: [
       { id: 'L', x: 94, y: 120, label: 'L', colorHint: '#ef4444' },
-      { id: 'INV', x: 94, y: 180, label: 'INV', colorHint: '#facc15' },
-      { id: 'N', x: 94, y: 245, label: 'N', colorHint: '#9ca3af' },
+      { id: 'INV', x: 94, y: 168, label: 'INV', colorHint: '#facc15' },
+      { id: 'N', x: 94, y: 215, label: 'N', colorHint: '#9ca3af' },
+      { id: 'NI', x: 94, y: 262, label: 'N-INV', colorHint: '#9ca3af' },
       { id: 'E', x: 94, y: 310, label: 'E', colorHint: '#22c55e' },
       { id: 'S1', x: 140, y: 80, label: 'IN', colorHint: '#facc15' },
       { id: 'S2', x: 218, y: 80, label: 'OUT', colorHint: '#facc15' },
@@ -749,12 +762,12 @@ LEVELS.push(
       { a: 'INV', b: 'R1', color: 'yellow' },
       { a: 'R2', b: 'FL', color: 'yellow' },
       { a: 'L', b: 'SL', color: 'red' },
-      { a: 'N', b: 'BN', color: 'black' },
-      { a: 'N', b: 'FN', color: 'black' },
+      { a: 'NI', b: 'BN', color: 'black' },
+      { a: 'NI', b: 'FN', color: 'black' },
       { a: 'N', b: 'SN', color: 'black' },
       { a: 'E', b: 'SE', color: 'green' }
     ],
-    forbidden: [['L', 'INV'], ['L', 'N'], ['BL', 'BN'], ['SL', 'SN']],
+    forbidden: [['N', 'NI'], ['L', 'INV'], ['L', 'N'], ['BL', 'BN'], ['SL', 'SN']],
     winMsg: "✅ Ustad! Light aur Fan Inverter par aur AC Main Phase par bilkul perfect!"
   },
 
@@ -1213,8 +1226,9 @@ LEVELS.push(
     ],
     terminals: [
       { id: 'L', x: 90, y: 110, label: 'L', colorHint: '#ef4444' },
-      { id: 'INV', x: 90, y: 170, label: 'INV', colorHint: '#facc15' },
-      { id: 'N', x: 90, y: 240, label: 'N', colorHint: '#9ca3af' },
+      { id: 'INV', x: 90, y: 161, label: 'INV', colorHint: '#facc15' },
+      { id: 'N', x: 90, y: 212, label: 'N', colorHint: '#9ca3af' },
+      { id: 'NI', x: 90, y: 264, label: 'N-INV', colorHint: '#9ca3af' },
       { id: 'E', x: 90, y: 315, label: 'E', colorHint: '#22c55e' },
       { id: 'S1', x: 125, y: 74, label: 'I', colorHint: '#facc15' }, { id: 'S2', x: 201, y: 74, label: 'O', colorHint: '#facc15' },
       { id: 'HL', x: 280, y: 55, label: 'INV', colorHint: '#facc15' }, { id: 'HN', x: 280, y: 95, label: 'N', colorHint: '#9ca3af' },
@@ -1224,14 +1238,19 @@ LEVELS.push(
       { id: 'AL', x: 280, y: 308, label: 'L', colorHint: '#ef4444' }, { id: 'AN', x: 280, y: 338, label: 'N', colorHint: '#9ca3af' }, { id: 'AE', x: 280, y: 368, label: 'E', colorHint: '#22c55e' }
     ],
     required: [
-      { a: 'INV', b: 'S1', color: 'yellow' }, { a: 'S2', b: 'HL', color: 'yellow' },
+      { a: 'INV', b: 'S1', color: 'yellow' },
+      { a: 'S2', b: 'HL', color: 'yellow' },
       { a: 'L', b: 'SL', color: 'red' },
-      { a: 'L', b: 'D1', color: 'red' }, { a: 'D2', b: 'AL', color: 'red' },
-      { a: 'N', b: 'HN', color: 'black' }, { a: 'N', b: 'SN', color: 'black' },
-      { a: 'N', b: 'DN1', color: 'black' }, { a: 'DN2', b: 'AN', color: 'black' },
-      { a: 'E', b: 'SE', color: 'green' }, { a: 'E', b: 'AE', color: 'green' }
+      { a: 'L', b: 'D1', color: 'red' },
+      { a: 'D2', b: 'AL', color: 'red' },
+      { a: 'NI', b: 'HN', color: 'black' },
+      { a: 'N', b: 'SN', color: 'black' },
+      { a: 'N', b: 'DN1', color: 'black' },
+      { a: 'DN2', b: 'AN', color: 'black' },
+      { a: 'E', b: 'SE', color: 'green' },
+      { a: 'E', b: 'AE', color: 'green' }
     ],
-    forbidden: [['L', 'INV'], ['L', 'N'], ['L', 'E'], ['SL', 'SN'], ['AL', 'AN']],
+    forbidden: [['N', 'NI'], ['L', 'INV'], ['L', 'N'], ['L', 'E'], ['SL', 'SN'], ['AL', 'AN']],
     winMsg: "🏆 MUBARAK HO! Aapne Level 50 (Residential Master) poora kar liya! Ab Industrial 3-Phase / Motor / Star-Delta shuru hoga!"
   },
   
@@ -2249,7 +2268,7 @@ LEVELS.push(
 
   // Level 86: PLC Dual Output → Interposing Relay → Solenoid & Alarm
   {
-    title: "Level 86: PLC Output Card — Q0.0 se Valve Relay (R1) aur Q0.1 se Fault Hooter Relay (R2) trigger karo!",
+    title: "Level 86: PLC Output — Q0.0/Q0.1 se Relay coil (A1-A2), phir relay contact (11-14) se Valve aur Hooter chalao. 0V = Black wire.",
     parts: [
       { type: 'plc', x: 12, y: 75, w: 80, h: 260, label: 'PLC DQ' },
       { type: 'contactor', x: 140, y: 40, w: 86, h: 135, label: 'RLY 1' },
@@ -2259,17 +2278,35 @@ LEVELS.push(
     ],
     terminals: [
       { id: 'Q0', x: 92, y: 115, label: 'Q0.0', colorHint: '#3b82f6' },
+      { id: 'V', x: 92, y: 175, label: '+24V', colorHint: '#ef4444' },
+      { id: 'M', x: 92, y: 235, label: '0V', colorHint: '#9ca3af' },
       { id: 'Q1', x: 92, y: 295, label: 'Q0.1', colorHint: '#facc15' },
-      { id: 'R1A', x: 140, y: 115, label: 'A1', colorHint: '#3b82f6' }, { id: 'R1N', x: 226, y: 115, label: 'NO', colorHint: '#22c55e' },
-      { id: 'R2A', x: 140, y: 295, label: 'A1', colorHint: '#facc15' }, { id: 'R2N', x: 226, y: 295, label: 'NO', colorHint: '#ef4444' },
-      { id: 'VL', x: 286, y: 115, label: 'L', colorHint: '#22c55e' },
-      { id: 'AL', x: 286, y: 295, label: 'L', colorHint: '#ef4444' }
+      { id: 'R1A', x: 140, y: 80, label: 'A1', colorHint: '#3b82f6' },
+      { id: 'R1B', x: 140, y: 140, label: 'A2', colorHint: '#9ca3af' },
+      { id: 'C1', x: 226, y: 80, label: '11', colorHint: '#ef4444' },
+      { id: 'R1N', x: 226, y: 140, label: '14', colorHint: '#22c55e' },
+      { id: 'R2A', x: 140, y: 265, label: 'A1', colorHint: '#facc15' },
+      { id: 'R2B', x: 140, y: 325, label: 'A2', colorHint: '#9ca3af' },
+      { id: 'C2', x: 226, y: 265, label: '11', colorHint: '#ef4444' },
+      { id: 'R2N', x: 226, y: 325, label: '14', colorHint: '#ef4444' },
+      { id: 'VL', x: 286, y: 85, label: '+', colorHint: '#22c55e' },
+      { id: 'VN', x: 286, y: 140, label: '0V', colorHint: '#9ca3af' },
+      { id: 'AL', x: 286, y: 270, label: '+', colorHint: '#ef4444' },
+      { id: 'AN', x: 286, y: 325, label: '0V', colorHint: '#9ca3af' }
     ],
     required: [
-      { a: 'Q0', b: 'R1A', color: 'blue' }, { a: 'R1N', b: 'VL', color: 'green' },
-      { a: 'Q1', b: 'R2A', color: 'yellow' }, { a: 'R2N', b: 'AL', color: 'red' }
+      { a: 'Q0', b: 'R1A', color: 'blue' },
+      { a: 'Q1', b: 'R2A', color: 'yellow' },
+      { a: 'M', b: 'R1B', color: 'black' },
+      { a: 'R1B', b: 'R2B', color: 'black' },
+      { a: 'V', b: 'C1', color: 'red' },
+      { a: 'C1', b: 'C2', color: 'red' },
+      { a: 'R1N', b: 'VL', color: 'green' },
+      { a: 'R2N', b: 'AL', color: 'red' },
+      { a: 'M', b: 'VN', color: 'black' },
+      { a: 'VN', b: 'AN', color: 'black' }
     ],
-    forbidden: [['Q0', 'VL'], ['Q1', 'AL'], ['R1A', 'R2A']],
+    forbidden: [['Q0', 'VL'], ['Q1', 'AL'], ['R1A', 'R2A'], ['V', 'M']],
     winMsg: "✅ Shabaash! Dono field loads PLC card se 100% isolated aur safe hain!"
   },
 
@@ -2370,34 +2407,54 @@ LEVELS.push(
 
   // Level 90: APFC Capacitor Bank + CT Relay Feedback
   {
-    title: "Level 90: APFC 100kVAR — Busbar se R-Y-B Capacitor Duty Contactor ke through Bank tak + CT S1/S2 wire karo!",
+    title: "Level 90: APFC — Capacitor contactor se Bank, relay sensing (R-Y), OUT se coil A1, N se A2, aur CT S1-S2 ko k-l par jodo!",
     parts: [
-      { type: 'db', x: 10, y: 65, w: 66, h: 275, label: 'BUSBAR' },
-      { type: 'contactor', x: 130, y: 65, w: 96, h: 275, label: 'CAP KM' },
-      { type: 'meter', x: 285, y: 55, w: 105, h: 120, label: 'APFC REL' },
+      { type: 'db', x: 10, y: 65, w: 66, h: 300, label: 'BUSBAR' },
+      { type: 'ct', x: 130, y: 4, w: 96, h: 50, label: 'CT' },
+      { type: 'contactor', x: 130, y: 65, w: 96, h: 335, label: 'CAP KM' },
+      { type: 'meter', x: 285, y: 45, w: 115, h: 150, label: 'APFC REL' },
       { type: 'db', x: 285, y: 205, w: 105, h: 145, label: '100 kVAR' }
     ],
         terminals: [
-      { id: 'R', x: 76, y: 110, label: 'R', colorHint: '#ef4444' },
-      { id: 'Y', x: 76, y: 185, label: 'Y', colorHint: '#facc15' },
-      { id: 'B', x: 76, y: 260, label: 'B', colorHint: '#3b82f6' },
-      { id: 'C1', x: 130, y: 110, label: 'L1', colorHint: '#ef4444' }, { id: 'T1', x: 226, y: 225, label: 'T1', colorHint: '#ef4444' },
-      { id: 'C2', x: 130, y: 185, label: 'L2', colorHint: '#facc15' }, { id: 'T2', x: 226, y: 275, label: 'T2', colorHint: '#facc15' },
-      { id: 'C3', x: 130, y: 260, label: 'L3', colorHint: '#3b82f6' }, { id: 'T3', x: 226, y: 325, label: 'T3', colorHint: '#3b82f6' },
-      { id: 'PR', x: 285, y: 95, label: 'V1', colorHint: '#ef4444' },
-      { id: 'PY', x: 285, y: 140, label: 'V2', colorHint: '#facc15' },
-      { id: 'K1', x: 285, y: 225, label: 'R', colorHint: '#ef4444' },
-      { id: 'K2', x: 285, y: 275, label: 'Y', colorHint: '#facc15' },
-      { id: 'K3', x: 285, y: 325, label: 'B', colorHint: '#3b82f6' }
+          { id: 'R', x: 76, y: 110, label: 'R', colorHint: '#ef4444' },
+          { id: 'Y', x: 76, y: 185, label: 'Y', colorHint: '#facc15' },
+          { id: 'B', x: 76, y: 260, label: 'B', colorHint: '#3b82f6' },
+          { id: 'N', x: 76, y: 340, label: 'N', colorHint: '#9ca3af' },
+          { id: 'S1', x: 130, y: 35, label: 'S1', colorHint: '#3b82f6' },
+          { id: 'S2', x: 226, y: 35, label: 'S2', colorHint: '#9ca3af' },
+          { id: 'C1', x: 130, y: 110, label: 'L1', colorHint: '#ef4444' },
+          { id: 'T1', x: 226, y: 225, label: 'T1', colorHint: '#ef4444' },
+          { id: 'C2', x: 130, y: 185, label: 'L2', colorHint: '#facc15' },
+          { id: 'T2', x: 226, y: 275, label: 'T2', colorHint: '#facc15' },
+          { id: 'C3', x: 130, y: 260, label: 'L3', colorHint: '#3b82f6' },
+          { id: 'T3', x: 226, y: 325, label: 'T3', colorHint: '#3b82f6' },
+          { id: 'A1', x: 130, y: 375, label: 'A1', colorHint: '#ef4444' },
+          { id: 'A2', x: 226, y: 375, label: 'A2', colorHint: '#9ca3af' },
+          { id: 'PR', x: 285, y: 80, label: 'V1', colorHint: '#ef4444' },
+          { id: 'PY', x: 285, y: 125, label: 'V2', colorHint: '#facc15' },
+          { id: 'OUT', x: 285, y: 170, label: 'OUT', colorHint: '#ef4444' },
+          { id: 'IS1', x: 400, y: 80, label: 'k', colorHint: '#3b82f6' },
+          { id: 'IS2', x: 400, y: 135, label: 'l', colorHint: '#9ca3af' },
+          { id: 'K1', x: 285, y: 225, label: 'R', colorHint: '#ef4444' },
+          { id: 'K2', x: 285, y: 275, label: 'Y', colorHint: '#facc15' },
+          { id: 'K3', x: 285, y: 325, label: 'B', colorHint: '#3b82f6' }
     ],
 
     required: [
-      { a: 'R', b: 'C1', color: 'red' }, { a: 'T1', b: 'K1', color: 'red' },
-      { a: 'Y', b: 'C2', color: 'yellow' }, { a: 'T2', b: 'K2', color: 'yellow' },
-      { a: 'B', b: 'C3', color: 'blue' }, { a: 'T3', b: 'K3', color: 'blue' },
-      { a: 'R', b: 'PR', color: 'red' }, { a: 'Y', b: 'PY', color: 'yellow' }
+      { a: 'R', b: 'C1', color: 'red' },
+      { a: 'T1', b: 'K1', color: 'red' },
+      { a: 'Y', b: 'C2', color: 'yellow' },
+      { a: 'T2', b: 'K2', color: 'yellow' },
+      { a: 'B', b: 'C3', color: 'blue' },
+      { a: 'T3', b: 'K3', color: 'blue' },
+      { a: 'R', b: 'PR', color: 'red' },
+      { a: 'Y', b: 'PY', color: 'yellow' },
+      { a: 'OUT', b: 'A1', color: 'red' },
+      { a: 'N', b: 'A2', color: 'black' },
+      { a: 'S1', b: 'IS1', color: 'blue' },
+      { a: 'S2', b: 'IS2', color: 'black' }
     ],
-    forbidden: [['C1', 'C2'], ['C2', 'C3'], ['PR', 'PY']],
+    forbidden: [['C1', 'C2'], ['C2', 'C3'], ['PR', 'PY'], ['A1', 'A2'], ['S1', 'S2']],
     winMsg: "✅ 0.99 Power Factor! Auto Capacitor bank ne industrial efficiency peak par pahuncha di!"
   },
 
