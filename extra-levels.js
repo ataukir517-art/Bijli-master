@@ -1598,8 +1598,8 @@ LEVELS.push(
     ],
     required: [
       { a: 'S1B', b: 'S2A', color: 'red' },
-      { a: 'S2B', b: 'G1A', color: 'yellow' },
-      { a: 'G1A', b: 'G2A', color: 'yellow' },
+      { a: 'S2B', b: 'G1A', color: 'red' },
+      { a: 'G1A', b: 'G2A', color: 'red' },
       { a: 'G1B', b: 'A1', color: 'red' },
       { a: 'G2B', b: 'A1', color: 'red' },
       { a: 'N', b: 'A2', color: 'black' }
