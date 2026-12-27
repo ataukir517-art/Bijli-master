@@ -1426,34 +1426,165 @@ LEVELS.push(
 
   // Level 57: Contactor Holding Circuit (Latching with NO Aux)
   {
-    title: "Level 57: Holding Circuit — START button ke parallel mein Contactor ka NO (13-14) contact jodo!",
-    parts: [
-      { type: 'button', x: 20, y: 50, w: 74, h: 88, label: 'STOP' },
-      { type: 'button', x: 145, y: 50, w: 74, h: 88, label: 'START' },
-      { type: 'contactor', x: 265, y: 120, w: 130, h: 210, label: 'KM1 + NO' }
+    "title": "Level 57: Holding Circuit — START button ke parallel mein Contactor ka NO (13-14) contact jodo!",
+    "parts": [
+      {
+        "type": "button",
+        "x": 20,
+        "y": 50,
+        "w": 74,
+        "h": 88,
+        "label": "STOP"
+      },
+      {
+        "type": "button",
+        "x": 145,
+        "y": 50,
+        "w": 74,
+        "h": 88,
+        "label": "START"
+      },
+      {
+        "type": "contactor",
+        "x": 265,
+        "y": 120,
+        "w": 130,
+        "h": 210,
+        "label": "KM1 + NO"
+      },
+      {
+        "type": "device",
+        "x": 18,
+        "y": 212,
+        "w": 84,
+        "h": 120,
+        "label": "SUPPLY",
+        "icon": ""
+      }
     ],
-    terminals: [
-      { id: 'P', x: 60, y: 250, label: 'L', colorHint: '#ef4444' },
-      { id: 'L', x: 20, y: 95, label: '1', colorHint: '#ef4444' },
-      { id: 'NC2', x: 94, y: 95, label: '2', colorHint: '#ef4444' },
-      { id: 'NO1', x: 145, y: 95, label: '3', colorHint: '#ef4444' },
-      { id: 'NO2', x: 219, y: 95, label: '4', colorHint: '#ef4444' },
-      { id: 'K13', x: 265, y: 155, label: '13', colorHint: '#ef4444' },
-      { id: 'K14', x: 265, y: 205, label: '14', colorHint: '#ef4444' },
-      { id: 'A1', x: 265, y: 260, label: 'A1', colorHint: '#ef4444' },
-      { id: 'A2', x: 265, y: 310, label: 'A2', colorHint: '#9ca3af' },
-      { id: 'N', x: 60, y: 310, label: 'N', colorHint: '#9ca3af' }
+    "terminals": [
+      {
+        "id": "P",
+        "x": 60,
+        "y": 250,
+        "label": "L",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "L",
+        "x": 20,
+        "y": 95,
+        "label": "1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "NC2",
+        "x": 94,
+        "y": 95,
+        "label": "2",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "NO1",
+        "x": 145,
+        "y": 95,
+        "label": "3",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "NO2",
+        "x": 219,
+        "y": 95,
+        "label": "4",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "K13",
+        "x": 265,
+        "y": 155,
+        "label": "13",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "K14",
+        "x": 265,
+        "y": 205,
+        "label": "14",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "A1",
+        "x": 265,
+        "y": 260,
+        "label": "A1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "A2",
+        "x": 265,
+        "y": 310,
+        "label": "A2",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "N",
+        "x": 60,
+        "y": 310,
+        "label": "N",
+        "colorHint": "#9ca3af"
+      }
     ],
-    required: [
-      { a: 'P', b: 'L', color: 'red' },
-      { a: 'NC2', b: 'NO1', color: 'red' },
-      { a: 'NO2', b: 'A1', color: 'red' },
-      { a: 'NO1', b: 'K13', color: 'red' },
-      { a: 'NO2', b: 'K14', color: 'red' },
-      { a: 'N', b: 'A2', color: 'black' }
+    "required": [
+      {
+        "a": "P",
+        "b": "L",
+        "color": "red"
+      },
+      {
+        "a": "NC2",
+        "b": "NO1",
+        "color": "red"
+      },
+      {
+        "a": "NO2",
+        "b": "A1",
+        "color": "red"
+      },
+      {
+        "a": "NO1",
+        "b": "K13",
+        "color": "red"
+      },
+      {
+        "a": "NO2",
+        "b": "K14",
+        "color": "red"
+      },
+      {
+        "a": "N",
+        "b": "A2",
+        "color": "black"
+      }
     ],
-    forbidden: [['P', 'N'], ['A1', 'A2'], ['L', 'N'], ['K13', 'N']],
-    winMsg: "🔥 ASLI ELECTRICIAN! Holding (Latching) ban gayi — button chhodne par bhi motor chalti rahegi!"
+    "forbidden": [
+      [
+        "P",
+        "N"
+      ],
+      [
+        "A1",
+        "A2"
+      ],
+      [
+        "L",
+        "N"
+      ],
+      [
+        "K13",
+        "N"
+      ]
+    ],
+    "winMsg": "🔥 ASLI ELECTRICIAN! Holding (Latching) ban gayi — button chhodne par bhi motor chalti rahegi!"
   },
 
   // Level 58: Overload Relay (OLR) Trip Safety
@@ -1599,35 +1730,200 @@ LEVELS.push(
 
   // Level 63: Remote Start/Stop Panel (2 Places Control)
   {
-    title: "Level 63: 2-Place Control — Local & Remote STOP series mein aur dono START parallel mein jodo!",
-    parts: [
-      { type: 'button', x: 16, y: 40, w: 72, h: 85, label: 'STOP 1' },
-      { type: 'button', x: 112, y: 40, w: 72, h: 85, label: 'STOP 2' },
-      { type: 'button', x: 215, y: 30, w: 76, h: 85, label: 'START 1' },
-      { type: 'button', x: 215, y: 145, w: 76, h: 85, label: 'START 2' },
-      { type: 'contactor', x: 310, y: 225, w: 92, h: 135, label: 'KM1' }
+    "title": "Level 63: 2-Place Control — Local & Remote STOP series mein aur dono START parallel mein jodo!",
+    "parts": [
+      {
+        "type": "button",
+        "x": 16,
+        "y": 40,
+        "w": 72,
+        "h": 85,
+        "label": "STOP 1"
+      },
+      {
+        "type": "button",
+        "x": 112,
+        "y": 40,
+        "w": 72,
+        "h": 85,
+        "label": "STOP 2"
+      },
+      {
+        "type": "button",
+        "x": 215,
+        "y": 30,
+        "w": 76,
+        "h": 85,
+        "label": "START 1"
+      },
+      {
+        "type": "button",
+        "x": 215,
+        "y": 145,
+        "w": 76,
+        "h": 85,
+        "label": "START 2"
+      },
+      {
+        "type": "contactor",
+        "x": 310,
+        "y": 225,
+        "w": 92,
+        "h": 135,
+        "label": "KM1"
+      },
+      {
+        "type": "device",
+        "x": 18,
+        "y": 212,
+        "w": 84,
+        "h": 120,
+        "label": "SUPPLY",
+        "icon": ""
+      }
     ],
-    terminals: [
-      { id: 'P', x: 60, y: 250, label: 'L', colorHint: '#ef4444' },
-      { id: 'S1A', x: 16, y: 82, label: '1', colorHint: '#ef4444' }, { id: 'S1B', x: 88, y: 82, label: '2', colorHint: '#ef4444' },
-      { id: 'S2A', x: 112, y: 82, label: '1', colorHint: '#ef4444' }, { id: 'S2B', x: 184, y: 82, label: '2', colorHint: '#ef4444' },
-      { id: 'G1A', x: 215, y: 72, label: '3', colorHint: '#ef4444' }, { id: 'G1B', x: 291, y: 72, label: '4', colorHint: '#ef4444' },
-      { id: 'G2A', x: 215, y: 187, label: '3', colorHint: '#ef4444' }, { id: 'G2B', x: 291, y: 187, label: '4', colorHint: '#ef4444' },
-      { id: 'A1', x: 310, y: 265, label: 'A1', colorHint: '#ef4444' },
-      { id: 'A2', x: 310, y: 325, label: 'A2', colorHint: '#9ca3af' },
-      { id: 'N', x: 60, y: 325, label: 'N', colorHint: '#9ca3af' }
+    "terminals": [
+      {
+        "id": "P",
+        "x": 60,
+        "y": 250,
+        "label": "L",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "S1A",
+        "x": 16,
+        "y": 82,
+        "label": "1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "S1B",
+        "x": 88,
+        "y": 82,
+        "label": "2",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "S2A",
+        "x": 112,
+        "y": 82,
+        "label": "1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "S2B",
+        "x": 184,
+        "y": 82,
+        "label": "2",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "G1A",
+        "x": 215,
+        "y": 72,
+        "label": "3",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "G1B",
+        "x": 291,
+        "y": 72,
+        "label": "4",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "G2A",
+        "x": 215,
+        "y": 187,
+        "label": "3",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "G2B",
+        "x": 291,
+        "y": 187,
+        "label": "4",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "A1",
+        "x": 310,
+        "y": 265,
+        "label": "A1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "A2",
+        "x": 310,
+        "y": 325,
+        "label": "A2",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "N",
+        "x": 60,
+        "y": 325,
+        "label": "N",
+        "colorHint": "#9ca3af"
+      }
     ],
-    required: [
-      { a: 'P', b: 'S1A', color: 'red' },
-      { a: 'S1B', b: 'S2A', color: 'red' },
-      { a: 'S2B', b: 'G1A', color: 'red' },
-      { a: 'G1A', b: 'G2A', color: 'red' },
-      { a: 'G1B', b: 'A1', color: 'red' },
-      { a: 'G2B', b: 'A1', color: 'red' },
-      { a: 'N', b: 'A2', color: 'black' }
+    "required": [
+      {
+        "a": "P",
+        "b": "S1A",
+        "color": "red"
+      },
+      {
+        "a": "S1B",
+        "b": "S2A",
+        "color": "red"
+      },
+      {
+        "a": "S2B",
+        "b": "G1A",
+        "color": "red"
+      },
+      {
+        "a": "G1A",
+        "b": "G2A",
+        "color": "red"
+      },
+      {
+        "a": "G1B",
+        "b": "A1",
+        "color": "red"
+      },
+      {
+        "a": "G2B",
+        "b": "A1",
+        "color": "red"
+      },
+      {
+        "a": "N",
+        "b": "A2",
+        "color": "black"
+      }
     ],
-    forbidden: [['P', 'N'], ['A1', 'A2'], ['S1A', 'N'], ['G1A', 'N']],
-    winMsg: "✅ Smart Industrial Wiring! Ab motor machine ke paas se aur control room dono jagah se chalegi!"
+    "forbidden": [
+      [
+        "P",
+        "N"
+      ],
+      [
+        "A1",
+        "A2"
+      ],
+      [
+        "S1A",
+        "N"
+      ],
+      [
+        "G1A",
+        "N"
+      ]
+    ],
+    "winMsg": "✅ Smart Industrial Wiring! Ab motor machine ke paas se aur control room dono jagah se chalegi!"
   },
 
   // Level 64: Emergency Stop (E-Stop) Safety Loop
@@ -1657,91 +1953,549 @@ LEVELS.push(
 
   // Level 65: Auto/Manual Selector Switch Control
   {
-    title: "Level 65: Auto/Manual Panel — Selector Switch se Coil ko AUTO (Timer) ya MANUAL (Button) par chalao.",
-    parts: [
-      { type: 'switch', x: 18, y: 85, w: 80, h: 175, label: 'A/M SW' },
-      { type: 'timer', x: 145, y: 40, w: 90, h: 115, label: 'AUTO TMR' },
-      { type: 'button', x: 145, y: 195, w: 90, h: 95, label: 'MAN BTN' },
-      { type: 'contactor', x: 280, y: 120, w: 112, h: 170, label: 'KM1' }
+    "title": "Level 65: Auto/Manual Panel — Selector Switch se Coil ko AUTO (Timer) ya MANUAL (Button) par chalao.",
+    "parts": [
+      {
+        "type": "switch",
+        "x": 18,
+        "y": 85,
+        "w": 80,
+        "h": 175,
+        "label": "A/M SW"
+      },
+      {
+        "type": "timer",
+        "x": 145,
+        "y": 40,
+        "w": 90,
+        "h": 115,
+        "label": "AUTO TMR"
+      },
+      {
+        "type": "button",
+        "x": 145,
+        "y": 195,
+        "w": 90,
+        "h": 95,
+        "label": "MAN BTN"
+      },
+      {
+        "type": "contactor",
+        "x": 280,
+        "y": 120,
+        "w": 112,
+        "h": 170,
+        "label": "KM1"
+      },
+      {
+        "type": "device",
+        "x": 18,
+        "y": 280,
+        "w": 84,
+        "h": 110,
+        "label": "SUPPLY",
+        "icon": ""
+      }
     ],
-    terminals: [
-      { id: 'P', x: 130, y: 372, label: 'L', colorHint: '#ef4444' },
-      { id: 'CM', x: 18, y: 172, label: 'COM', colorHint: '#ef4444' },
-      { id: 'AU', x: 98, y: 125, label: 'AUTO', colorHint: '#ef4444' },
-      { id: 'MN', x: 98, y: 220, label: 'MAN', colorHint: '#ef4444' },
-      { id: 'T1', x: 145, y: 95, label: 'IN', colorHint: '#ef4444' }, { id: 'T2', x: 235, y: 95, label: 'OUT', colorHint: '#ef4444' },
-      { id: 'B1', x: 145, y: 242, label: 'IN', colorHint: '#ef4444' }, { id: 'B2', x: 235, y: 242, label: 'OUT', colorHint: '#ef4444' },
-      { id: 'A1', x: 280, y: 165, label: 'A1', colorHint: '#ef4444' },
-      { id: 'A2', x: 280, y: 255, label: 'A2', colorHint: '#9ca3af' },
-      { id: 'N', x: 58, y: 315, label: 'N', colorHint: '#9ca3af' }
+    "terminals": [
+      {
+        "id": "P",
+        "x": 60,
+        "y": 322,
+        "label": "L",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "CM",
+        "x": 18,
+        "y": 172,
+        "label": "COM",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "AU",
+        "x": 98,
+        "y": 125,
+        "label": "AUTO",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "MN",
+        "x": 98,
+        "y": 220,
+        "label": "MAN",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "T1",
+        "x": 145,
+        "y": 95,
+        "label": "IN",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "T2",
+        "x": 235,
+        "y": 95,
+        "label": "OUT",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "B1",
+        "x": 145,
+        "y": 242,
+        "label": "IN",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "B2",
+        "x": 235,
+        "y": 242,
+        "label": "OUT",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "A1",
+        "x": 280,
+        "y": 165,
+        "label": "A1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "A2",
+        "x": 280,
+        "y": 255,
+        "label": "A2",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "N",
+        "x": 60,
+        "y": 362,
+        "label": "N",
+        "colorHint": "#9ca3af"
+      }
     ],
-    required: [
-      { a: 'P', b: 'CM', color: 'red' },
-      { a: 'AU', b: 'T1', color: 'red' }, { a: 'T2', b: 'A1', color: 'red' },
-      { a: 'MN', b: 'B1', color: 'red' }, { a: 'B2', b: 'A1', color: 'red' },
-      { a: 'N', b: 'A2', color: 'black' }
+    "required": [
+      {
+        "a": "P",
+        "b": "CM",
+        "color": "red"
+      },
+      {
+        "a": "AU",
+        "b": "T1",
+        "color": "red"
+      },
+      {
+        "a": "T2",
+        "b": "A1",
+        "color": "red"
+      },
+      {
+        "a": "MN",
+        "b": "B1",
+        "color": "red"
+      },
+      {
+        "a": "B2",
+        "b": "A1",
+        "color": "red"
+      },
+      {
+        "a": "N",
+        "b": "A2",
+        "color": "black"
+      }
     ],
-    forbidden: [['P', 'N'], ['AU', 'MN'], ['A1', 'A2'], ['AU', 'N']],
-    winMsg: "✅ Shandaar! Ab Panel Auto aur Manual dono mode mein smoothly kaam karega!"
+    "forbidden": [
+      [
+        "P",
+        "N"
+      ],
+      [
+        "AU",
+        "MN"
+      ],
+      [
+        "A1",
+        "A2"
+      ],
+      [
+        "AU",
+        "N"
+      ]
+    ],
+    "winMsg": "✅ Shandaar! Ab Panel Auto aur Manual dono mode mein smoothly kaam karega!"
   },
 
   // Level 66: Forward/Reverse Phase Swap (Power Wiring)
   {
-    title: "Level 66: Forward/Reverse — Motor ulta ghumane ke liye Reverse side mein R aur Y phase swap karo! (Safed motor point par wire ka colour aane wale phase ka rakho)",
-    parts: [
-      { type: 'contactor', x: 18, y: 40, w: 96, h: 155, label: 'FWD KM1' },
-      { type: 'contactor', x: 18, y: 225, w: 96, h: 155, label: 'REV KM2' },
-      { type: 'motor', x: 270, y: 105, w: 120, h: 205, label: '3~ MOTOR' }
+    "title": "Level 66: Forward/Reverse — Motor ulta ghumane ke liye Reverse side me R aur Y phase swap karo! (U aur V par do rang: Forward aur Reverse ka phase)",
+    "parts": [
+      {
+        "type": "contactor",
+        "x": 18,
+        "y": 40,
+        "w": 96,
+        "h": 155,
+        "label": "FWD KM1"
+      },
+      {
+        "type": "contactor",
+        "x": 18,
+        "y": 225,
+        "w": 96,
+        "h": 155,
+        "label": "REV KM2"
+      },
+      {
+        "type": "motor",
+        "x": 270,
+        "y": 105,
+        "w": 120,
+        "h": 205,
+        "label": "3~ MOTOR"
+      }
     ],
-    terminals: [
-      { id: 'FR', x: 114, y: 75, label: 'R', colorHint: '#ef4444' },
-      { id: 'FY', x: 114, y: 118, label: 'Y', colorHint: '#facc15' },
-      { id: 'FB', x: 114, y: 160, label: 'B', colorHint: '#3b82f6' },
-      { id: 'RR', x: 114, y: 260, label: 'R', colorHint: '#ef4444' },
-      { id: 'RY', x: 114, y: 302, label: 'Y', colorHint: '#facc15' },
-      { id: 'RB', x: 114, y: 345, label: 'B', colorHint: '#3b82f6' },
-      { id: 'U', x: 270, y: 145, label: 'U', colorHint: '#f4f4f5' },
-      { id: 'V', x: 270, y: 205, label: 'V', colorHint: '#f4f4f5' },
-      { id: 'W', x: 270, y: 265, label: 'W', colorHint: '#f4f4f5' }
+    "terminals": [
+      {
+        "id": "FR",
+        "x": 114,
+        "y": 75,
+        "label": "R",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "FY",
+        "x": 114,
+        "y": 118,
+        "label": "Y",
+        "colorHint": "#facc15"
+      },
+      {
+        "id": "FB",
+        "x": 114,
+        "y": 160,
+        "label": "B",
+        "colorHint": "#3b82f6"
+      },
+      {
+        "id": "RR",
+        "x": 114,
+        "y": 260,
+        "label": "R",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "RY",
+        "x": 114,
+        "y": 302,
+        "label": "Y",
+        "colorHint": "#facc15"
+      },
+      {
+        "id": "RB",
+        "x": 114,
+        "y": 345,
+        "label": "B",
+        "colorHint": "#3b82f6"
+      },
+      {
+        "id": "U",
+        "x": 270,
+        "y": 145,
+        "label": "U",
+        "colorHint": "#ef4444",
+        "colorHint2": "#facc15"
+      },
+      {
+        "id": "V",
+        "x": 270,
+        "y": 205,
+        "label": "V",
+        "colorHint": "#facc15",
+        "colorHint2": "#ef4444"
+      },
+      {
+        "id": "W",
+        "x": 270,
+        "y": 265,
+        "label": "W",
+        "colorHint": "#3b82f6"
+      }
     ],
-    required: [
-      { a: 'FR', b: 'U', color: 'red' }, { a: 'FY', b: 'V', color: 'yellow' }, { a: 'FB', b: 'W', color: 'blue' },
-      { a: 'RR', b: 'V', color: 'red' }, { a: 'RY', b: 'U', color: 'yellow' }, { a: 'RB', b: 'W', color: 'blue' }
+    "required": [
+      {
+        "a": "FR",
+        "b": "U",
+        "color": "red"
+      },
+      {
+        "a": "FY",
+        "b": "V",
+        "color": "yellow"
+      },
+      {
+        "a": "FB",
+        "b": "W",
+        "color": "blue"
+      },
+      {
+        "a": "RR",
+        "b": "V",
+        "color": "red"
+      },
+      {
+        "a": "RY",
+        "b": "U",
+        "color": "yellow"
+      },
+      {
+        "a": "RB",
+        "b": "W",
+        "color": "blue"
+      }
     ],
-    forbidden: [['FR', 'FY'], ['FY', 'FB'], ['RR', 'RY']],
-    winMsg: "🔥 EXPERT MOVE! Do phase (R↔Y) swap karte hi Motor Reverse direction mein ghoomne lagi!"
+    "forbidden": [
+      [
+        "FR",
+        "FY"
+      ],
+      [
+        "FY",
+        "FB"
+      ],
+      [
+        "RR",
+        "RY"
+      ]
+    ],
+    "winMsg": "🔥 EXPERT MOVE! Do phase (R↔Y) swap karte hi Motor Reverse direction mein ghoomne lagi!"
   },
 
   // Level 67: Electrical Interlocking (FWD ↔ REV NC)
   {
-    title: "Level 67: Interlocking — KM1 ka supply KM2 (NC) se aur KM2 ka supply KM1 (NC) se guzaro!",
-    parts: [
-      { type: 'button', x: 14, y: 60, w: 68, h: 85, label: 'FWD BTN' },
-      { type: 'button', x: 14, y: 255, w: 68, h: 85, label: 'REV BTN' },
-      { type: 'contactor', x: 140, y: 50, w: 96, h: 120, label: 'KM1 NC' },
-      { type: 'contactor', x: 140, y: 235, w: 96, h: 120, label: 'KM2 NC' },
-      { type: 'contactor', x: 295, y: 50, w: 95, h: 120, label: 'KM1 COIL' },
-      { type: 'contactor', x: 295, y: 235, w: 95, h: 120, label: 'KM2 COIL' }
+    "title": "Level 67: Interlocking — L dono button tak do. KM1 coil ka supply KM2 (NC) se aur KM2 coil ka supply KM1 (NC) se guzaro!",
+    "parts": [
+      {
+        "type": "button",
+        "x": 14,
+        "y": 60,
+        "w": 68,
+        "h": 85,
+        "label": "FWD BTN"
+      },
+      {
+        "type": "button",
+        "x": 14,
+        "y": 255,
+        "w": 68,
+        "h": 85,
+        "label": "REV BTN"
+      },
+      {
+        "type": "contactor",
+        "x": 140,
+        "y": 50,
+        "w": 96,
+        "h": 120,
+        "label": "KM1 NC",
+        "sub": "CONTACT"
+      },
+      {
+        "type": "contactor",
+        "x": 140,
+        "y": 235,
+        "w": 96,
+        "h": 120,
+        "label": "KM2 NC",
+        "sub": "CONTACT"
+      },
+      {
+        "type": "contactor",
+        "x": 295,
+        "y": 50,
+        "w": 95,
+        "h": 120,
+        "label": "KM1 COIL"
+      },
+      {
+        "type": "contactor",
+        "x": 295,
+        "y": 235,
+        "w": 95,
+        "h": 120,
+        "label": "KM2 COIL"
+      },
+      {
+        "type": "device",
+        "x": 14,
+        "y": 370,
+        "w": 130,
+        "h": 75,
+        "label": "SUPPLY",
+        "icon": ""
+      }
     ],
-    terminals: [
-      { id: 'A2F', x: 295, y: 145, label: 'A2', colorHint: '#9ca3af' },
-      { id: 'A2R', x: 295, y: 330, label: 'A2', colorHint: '#9ca3af' },
-      { id: 'N', x: 260, y: 205, label: 'N', colorHint: '#9ca3af' },
-      { id: 'FB', x: 82, y: 102, label: 'OUT', colorHint: '#ef4444' },
-      { id: 'RB', x: 82, y: 297, label: 'OUT', colorHint: '#ef4444' },
-      { id: 'K1I', x: 140, y: 110, label: 'NC1', colorHint: '#ef4444' }, { id: 'K1O', x: 236, y: 110, label: 'NC2', colorHint: '#ef4444' },
-      { id: 'K2I', x: 140, y: 295, label: 'NC1', colorHint: '#ef4444' }, { id: 'K2O', x: 236, y: 295, label: 'NC2', colorHint: '#ef4444' },
-      { id: 'A1F', x: 295, y: 110, label: 'A1', colorHint: '#ef4444' },
-      { id: 'A1R', x: 295, y: 295, label: 'A1', colorHint: '#ef4444' }
+    "terminals": [
+      {
+        "id": "A2F",
+        "x": 295,
+        "y": 145,
+        "label": "A2",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "A2R",
+        "x": 295,
+        "y": 330,
+        "label": "A2",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "N",
+        "x": 108,
+        "y": 420,
+        "label": "N",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "FB",
+        "x": 82,
+        "y": 102,
+        "label": "OUT",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "RB",
+        "x": 82,
+        "y": 297,
+        "label": "OUT",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "K1I",
+        "x": 140,
+        "y": 110,
+        "label": "NC1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "K1O",
+        "x": 236,
+        "y": 110,
+        "label": "NC2",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "K2I",
+        "x": 140,
+        "y": 295,
+        "label": "NC1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "K2O",
+        "x": 236,
+        "y": 295,
+        "label": "NC2",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "A1F",
+        "x": 295,
+        "y": 110,
+        "label": "A1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "A1R",
+        "x": 295,
+        "y": 295,
+        "label": "A1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "L",
+        "x": 48,
+        "y": 420,
+        "label": "L",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "FI",
+        "x": 14,
+        "y": 102,
+        "label": "IN",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "RI",
+        "x": 14,
+        "y": 297,
+        "label": "IN",
+        "colorHint": "#ef4444"
+      }
     ],
-    required: [
-      { a: 'N', b: 'A2F', color: 'black' },
-      { a: 'A2F', b: 'A2R', color: 'black' },
-      { a: 'FB', b: 'K2I', color: 'red' }, { a: 'K2O', b: 'A1F', color: 'red' },
-      { a: 'RB', b: 'K1I', color: 'red' }, { a: 'K1O', b: 'A1R', color: 'red' }
+    "required": [
+      {
+        "a": "L",
+        "b": "RI",
+        "color": "red"
+      },
+      {
+        "a": "RI",
+        "b": "FI",
+        "color": "red"
+      },
+      {
+        "a": "FB",
+        "b": "K2I",
+        "color": "red"
+      },
+      {
+        "a": "K2O",
+        "b": "A1F",
+        "color": "red"
+      },
+      {
+        "a": "RB",
+        "b": "K1I",
+        "color": "red"
+      },
+      {
+        "a": "K1O",
+        "b": "A1R",
+        "color": "red"
+      },
+      {
+        "a": "N",
+        "b": "A2R",
+        "color": "black"
+      },
+      {
+        "a": "A2R",
+        "b": "A2F",
+        "color": "black"
+      }
     ],
-    forbidden: [['A1F', 'A1R'], ['FB', 'A1R'], ['RB', 'A1F']],
-    winMsg: "✅ Zero Short-Circuit! Electrical Interlocking se dono contactor ek saath kabhi ON nahi honge!"
+    "forbidden": [
+      [
+        "A1F",
+        "A1R"
+      ],
+      [
+        "FB",
+        "A1R"
+      ],
+      [
+        "RB",
+        "A1F"
+      ]
+    ],
+    "winMsg": "✅ Zero Short-Circuit! Electrical Interlocking se dono contactor ek saath kabhi ON nahi honge!",
+    "h": 460
   },
 
   // Level 68: ON-Delay Timer Coil & Motor Start
@@ -1827,119 +2581,683 @@ LEVELS.push(
 
   // Level 71: Star Connection Shorting Link (U2-V2-W2)
   {
-    title: "Level 71: Star Winding — Motor ke U2, V2, W2 terminals ko short (link) karke Star point banao!",
-    parts: [
-      { type: 'contactor', x: 18, y: 70, w: 96, h: 270, label: 'STAR KM' },
-      { type: 'motor', x: 255, y: 70, w: 135, h: 270, label: '3~ WINDING' }
+    "title": "Level 71: Star Winding — Contactor ke T1-T2-T3 ko motor ke U2-V2-W2 se jodo, aur L1-L2-L3 ko Black link se short karo (Star point)!",
+    "parts": [
+      {
+        "type": "contactor",
+        "x": 18,
+        "y": 70,
+        "w": 96,
+        "h": 270,
+        "label": "STAR KM"
+      },
+      {
+        "type": "motor",
+        "x": 255,
+        "y": 70,
+        "w": 135,
+        "h": 270,
+        "label": "3~ WINDING"
+      }
     ],
-    terminals: [
-      { id: 'S1', x: 114, y: 120, label: 'T1', colorHint: '#9ca3af' },
-      { id: 'S2', x: 114, y: 205, label: 'T2', colorHint: '#9ca3af' },
-      { id: 'S3', x: 114, y: 290, label: 'T3', colorHint: '#9ca3af' },
-      { id: 'U2', x: 255, y: 120, label: 'U2', colorHint: '#9ca3af' },
-      { id: 'V2', x: 255, y: 205, label: 'V2', colorHint: '#9ca3af' },
-      { id: 'W2', x: 255, y: 290, label: 'W2', colorHint: '#9ca3af' }
+    "terminals": [
+      {
+        "id": "S1",
+        "x": 114,
+        "y": 120,
+        "label": "T1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "S2",
+        "x": 114,
+        "y": 205,
+        "label": "T2",
+        "colorHint": "#facc15"
+      },
+      {
+        "id": "S3",
+        "x": 114,
+        "y": 290,
+        "label": "T3",
+        "colorHint": "#3b82f6"
+      },
+      {
+        "id": "U2",
+        "x": 255,
+        "y": 120,
+        "label": "U2",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "V2",
+        "x": 255,
+        "y": 205,
+        "label": "V2",
+        "colorHint": "#facc15"
+      },
+      {
+        "id": "W2",
+        "x": 255,
+        "y": 290,
+        "label": "W2",
+        "colorHint": "#3b82f6"
+      },
+      {
+        "id": "K1",
+        "x": 18,
+        "y": 120,
+        "label": "L1",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "K2",
+        "x": 18,
+        "y": 205,
+        "label": "L2",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "K3",
+        "x": 18,
+        "y": 290,
+        "label": "L3",
+        "colorHint": "#9ca3af"
+      }
     ],
-    required: [
-      { a: 'S1', b: 'S2', color: 'black' },
-      { a: 'S2', b: 'S3', color: 'black' },
-      { a: 'S1', b: 'U2', color: 'black' },
-      { a: 'S2', b: 'V2', color: 'black' },
-      { a: 'S3', b: 'W2', color: 'black' }
+    "required": [
+      {
+        "a": "K1",
+        "b": "K2",
+        "color": "black"
+      },
+      {
+        "a": "K2",
+        "b": "K3",
+        "color": "black"
+      },
+      {
+        "a": "S1",
+        "b": "U2",
+        "color": "red"
+      },
+      {
+        "a": "S2",
+        "b": "V2",
+        "color": "yellow"
+      },
+      {
+        "a": "S3",
+        "b": "W2",
+        "color": "blue"
+      }
     ],
-    forbidden: [],
-    winMsg: "✅ Perfect Star Point! U2-V2-W2 short hote hi low starting current Star mode ready!"
+    "forbidden": [],
+    "winMsg": "✅ Perfect Star Point! U2-V2-W2 short hote hi low starting current Star mode ready!"
   },
 
   // Level 72: Star-Delta Timer Switching (Star NC → Delta NO)
   {
-    title: "Level 72: Star-Delta Timer — Timer ke NC (16) se Star Coil aur NO (18) se Delta Coil jodo!",
-    parts: [
-      { type: 'timer', x: 18, y: 90, w: 105, h: 230, label: 'S-D TIMER' },
-      { type: 'contactor', x: 265, y: 45, w: 120, h: 135, label: 'STAR KM' },
-      { type: 'contactor', x: 265, y: 225, w: 120, h: 135, label: 'DELTA KM' }
+    "title": "Level 72: Star-Delta Timer — Timer (A1/A2) aur COM (15) ko supply do, NC (16) se Star Coil aur NO (18) se Delta Coil jodo!",
+    "parts": [
+      {
+        "type": "timer",
+        "x": 18,
+        "y": 90,
+        "w": 105,
+        "h": 230,
+        "label": "S-D TIMER"
+      },
+      {
+        "type": "contactor",
+        "x": 265,
+        "y": 45,
+        "w": 120,
+        "h": 135,
+        "label": "STAR KM"
+      },
+      {
+        "type": "contactor",
+        "x": 265,
+        "y": 225,
+        "w": 120,
+        "h": 135,
+        "label": "DELTA KM"
+      },
+      {
+        "type": "device",
+        "x": 14,
+        "y": 345,
+        "w": 120,
+        "h": 72,
+        "label": "SUPPLY",
+        "icon": ""
+      }
     ],
-    terminals: [
-      { id: 'C15', x: 123, y: 135, label: '15 (COM)', colorHint: '#ef4444' },
-      { id: 'NC16', x: 123, y: 200, label: '16 (NC)', colorHint: '#ef4444' },
-      { id: 'NO18', x: 123, y: 270, label: '18 (NO)', colorHint: '#ef4444' },
-      { id: 'L', x: 18, y: 135, label: 'L', colorHint: '#ef4444' },
-      { id: 'SA1', x: 265, y: 95, label: 'A1', colorHint: '#ef4444' },
-      { id: 'SA2', x: 265, y: 145, label: 'A2', colorHint: '#9ca3af' },
-      { id: 'DA1', x: 265, y: 275, label: 'A1', colorHint: '#ef4444' },
-      { id: 'DA2', x: 265, y: 325, label: 'A2', colorHint: '#9ca3af' },
-      { id: 'N', x: 60, y: 355, label: 'N', colorHint: '#9ca3af' }
+    "terminals": [
+      {
+        "id": "C15",
+        "x": 123,
+        "y": 135,
+        "label": "15 (COM)",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "NC16",
+        "x": 123,
+        "y": 200,
+        "label": "16 (NC)",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "NO18",
+        "x": 123,
+        "y": 270,
+        "label": "18 (NO)",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "L",
+        "x": 45,
+        "y": 392,
+        "label": "L",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "SA1",
+        "x": 265,
+        "y": 95,
+        "label": "A1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "SA2",
+        "x": 265,
+        "y": 145,
+        "label": "A2",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "DA1",
+        "x": 265,
+        "y": 275,
+        "label": "A1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "DA2",
+        "x": 265,
+        "y": 325,
+        "label": "A2",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "N",
+        "x": 100,
+        "y": 392,
+        "label": "N",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "TA1",
+        "x": 18,
+        "y": 200,
+        "label": "A1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "TA2",
+        "x": 18,
+        "y": 270,
+        "label": "A2",
+        "colorHint": "#9ca3af"
+      }
     ],
-    required: [
-      { a: 'L', b: 'C15', color: 'red' },
-      { a: 'NC16', b: 'SA1', color: 'red' },
-      { a: 'NO18', b: 'DA1', color: 'red' },
-      { a: 'N', b: 'SA2', color: 'black' },
-      { a: 'N', b: 'DA2', color: 'black' }
+    "required": [
+      {
+        "a": "L",
+        "b": "TA1",
+        "color": "red"
+      },
+      {
+        "a": "TA1",
+        "b": "C15",
+        "color": "red"
+      },
+      {
+        "a": "N",
+        "b": "TA2",
+        "color": "black"
+      },
+      {
+        "a": "NC16",
+        "b": "SA1",
+        "color": "red"
+      },
+      {
+        "a": "NO18",
+        "b": "DA1",
+        "color": "red"
+      },
+      {
+        "a": "N",
+        "b": "SA2",
+        "color": "black"
+      },
+      {
+        "a": "N",
+        "b": "DA2",
+        "color": "black"
+      }
     ],
-    forbidden: [['SA1', 'DA1'], ['SA1', 'SA2'], ['DA1', 'DA2']],
-    winMsg: "🏆 ASLI PANEL MASTER! Pehle Star chalega, phir Timer automatically Delta par shift kar dega!"
+    "forbidden": [
+      [
+        "SA1",
+        "DA1"
+      ],
+      [
+        "SA1",
+        "SA2"
+      ],
+      [
+        "DA1",
+        "DA2"
+      ]
+    ],
+    "winMsg": "🏆 ASLI PANEL MASTER! Pehle Star chalega, phir Timer automatically Delta par shift kar dega!",
+    "h": 440
   },
 
   // Level 73: Star-Delta Electrical Interlock
   {
-    title: "Level 73: S-D Interlock — Star (NC) se Delta ko aur Delta (NC) se Star ko safety lock lagao!",
-    parts: [
-      { type: 'timer', x: 14, y: 100, w: 72, h: 210, label: 'TMR' },
-      { type: 'contactor', x: 140, y: 45, w: 94, h: 125, label: 'DELTA NC' },
-      { type: 'contactor', x: 140, y: 235, w: 94, h: 125, label: 'STAR NC' },
-      { type: 'contactor', x: 292, y: 45, w: 96, h: 125, label: 'STAR' },
-      { type: 'contactor', x: 292, y: 235, w: 96, h: 125, label: 'DELTA' }
+    "title": "Level 73: S-D Interlock — Star (NC) se Delta ko aur Delta (NC) se Star ko safety lock lagao!",
+    "parts": [
+      {
+        "type": "timer",
+        "x": 14,
+        "y": 100,
+        "w": 72,
+        "h": 210,
+        "label": "TMR"
+      },
+      {
+        "type": "contactor",
+        "x": 140,
+        "y": 45,
+        "w": 94,
+        "h": 125,
+        "label": "DELTA NC",
+        "sub": "CONTACT"
+      },
+      {
+        "type": "contactor",
+        "x": 140,
+        "y": 235,
+        "w": 94,
+        "h": 125,
+        "label": "STAR NC",
+        "sub": "CONTACT"
+      },
+      {
+        "type": "contactor",
+        "x": 292,
+        "y": 45,
+        "w": 96,
+        "h": 125,
+        "label": "STAR"
+      },
+      {
+        "type": "contactor",
+        "x": 292,
+        "y": 235,
+        "w": 96,
+        "h": 125,
+        "label": "DELTA"
+      },
+      {
+        "type": "device",
+        "x": 14,
+        "y": 345,
+        "w": 120,
+        "h": 72,
+        "label": "SUPPLY",
+        "icon": ""
+      }
     ],
-    terminals: [
-      { id: 'A2S', x: 292, y: 145, label: 'A2', colorHint: '#9ca3af' },
-      { id: 'A2D', x: 292, y: 335, label: 'A2', colorHint: '#9ca3af' },
-      { id: 'N', x: 262, y: 205, label: 'N', colorHint: '#9ca3af' },
-      { id: 'T16', x: 86, y: 145, label: '16', colorHint: '#ef4444' },
-      { id: 'T18', x: 86, y: 265, label: '18', colorHint: '#ef4444' },
-      { id: 'DNC1', x: 140, y: 105, label: 'NC1', colorHint: '#ef4444' }, { id: 'DNC2', x: 234, y: 105, label: 'NC2', colorHint: '#ef4444' },
-      { id: 'SNC1', x: 140, y: 295, label: 'NC1', colorHint: '#ef4444' }, { id: 'SNC2', x: 234, y: 295, label: 'NC2', colorHint: '#ef4444' },
-      { id: 'SA1', x: 292, y: 105, label: 'A1', colorHint: '#ef4444' },
-      { id: 'DA1', x: 292, y: 295, label: 'A1', colorHint: '#ef4444' }
+    "terminals": [
+      {
+        "id": "A2S",
+        "x": 292,
+        "y": 145,
+        "label": "A2",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "A2D",
+        "x": 292,
+        "y": 335,
+        "label": "A2",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "N",
+        "x": 100,
+        "y": 392,
+        "label": "N",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "T16",
+        "x": 86,
+        "y": 145,
+        "label": "16",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "T18",
+        "x": 86,
+        "y": 265,
+        "label": "18",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "DNC1",
+        "x": 140,
+        "y": 105,
+        "label": "NC1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "DNC2",
+        "x": 234,
+        "y": 105,
+        "label": "NC2",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "SNC1",
+        "x": 140,
+        "y": 295,
+        "label": "NC1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "SNC2",
+        "x": 234,
+        "y": 295,
+        "label": "NC2",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "SA1",
+        "x": 292,
+        "y": 105,
+        "label": "A1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "DA1",
+        "x": 292,
+        "y": 295,
+        "label": "A1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "L",
+        "x": 45,
+        "y": 392,
+        "label": "L",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "T15",
+        "x": 86,
+        "y": 205,
+        "label": "15",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "TA1",
+        "x": 14,
+        "y": 160,
+        "label": "A1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "TA2",
+        "x": 14,
+        "y": 260,
+        "label": "A2",
+        "colorHint": "#9ca3af"
+      }
     ],
-    required: [
-      { a: 'N', b: 'A2S', color: 'black' },
-      { a: 'A2S', b: 'A2D', color: 'black' },
-      { a: 'T16', b: 'DNC1', color: 'red' }, { a: 'DNC2', b: 'SA1', color: 'red' },
-      { a: 'T18', b: 'SNC1', color: 'red' }, { a: 'SNC2', b: 'DA1', color: 'red' }
+    "required": [
+      {
+        "a": "L",
+        "b": "TA1",
+        "color": "red"
+      },
+      {
+        "a": "TA1",
+        "b": "T15",
+        "color": "red"
+      },
+      {
+        "a": "N",
+        "b": "TA2",
+        "color": "black"
+      },
+      {
+        "a": "T16",
+        "b": "DNC1",
+        "color": "red"
+      },
+      {
+        "a": "DNC2",
+        "b": "SA1",
+        "color": "red"
+      },
+      {
+        "a": "T18",
+        "b": "SNC1",
+        "color": "red"
+      },
+      {
+        "a": "SNC2",
+        "b": "DA1",
+        "color": "red"
+      },
+      {
+        "a": "N",
+        "b": "A2D",
+        "color": "black"
+      },
+      {
+        "a": "A2D",
+        "b": "A2S",
+        "color": "black"
+      }
     ],
-    forbidden: [['SA1', 'DA1'], ['T16', 'DA1'], ['T18', 'SA1']],
-    winMsg: "✅ Zero Blast Guarantee! Star aur Delta dono kabhi ek saath short nahi honge!"
+    "forbidden": [
+      [
+        "SA1",
+        "DA1"
+      ],
+      [
+        "T16",
+        "DA1"
+      ],
+      [
+        "T18",
+        "SA1"
+      ]
+    ],
+    "winMsg": "✅ Zero Blast Guarantee! Star aur Delta dono kabhi ek saath short nahi honge!",
+    "h": 440
   },
 
   // Level 74: Run & Stop Pilot Lamp Indication
   {
-    title: "Level 74: Status Lamps — Contactor NO (13-14) se GREEN RUN Lamp aur NC (21-22) se RED STOP Lamp jodo.",
-    parts: [
-      { type: 'contactor', x: 20, y: 80, w: 110, h: 245, label: 'KM1 AUX' },
-      { type: 'lamp', x: 270, y: 45, w: 115, h: 125, label: 'RUN (G)' },
-      { type: 'lamp', x: 270, y: 225, w: 115, h: 125, label: 'STOP (R)' }
+    "title": "Level 74: Status Lamps — Contactor NO (13-14) se GREEN RUN Lamp aur NC (21-22) se RED STOP Lamp jodo.",
+    "parts": [
+      {
+        "type": "contactor",
+        "x": 20,
+        "y": 80,
+        "w": 110,
+        "h": 245,
+        "label": "KM1 AUX",
+        "sub": "CONTACT"
+      },
+      {
+        "type": "lamp",
+        "x": 270,
+        "y": 45,
+        "w": 115,
+        "h": 125,
+        "label": "RUN (G)"
+      },
+      {
+        "type": "lamp",
+        "x": 270,
+        "y": 225,
+        "w": 115,
+        "h": 125,
+        "label": "STOP (R)"
+      },
+      {
+        "type": "device",
+        "x": 150,
+        "y": 20,
+        "w": 100,
+        "h": 72,
+        "label": "SUPPLY",
+        "icon": ""
+      }
     ],
-    terminals: [
-      { id: 'P', x: 190, y: 60, label: 'L', colorHint: '#ef4444' },
-      { id: 'K13', x: 130, y: 115, label: '13', colorHint: '#ef4444' },
-      { id: 'K14', x: 130, y: 165, label: '14', colorHint: '#ef4444' },
-      { id: 'K21', x: 130, y: 240, label: '21', colorHint: '#ef4444' },
-      { id: 'K22', x: 130, y: 290, label: '22', colorHint: '#ef4444' },
-      { id: 'GL', x: 270, y: 90, label: 'L', colorHint: '#ef4444' }, { id: 'GN', x: 270, y: 140, label: 'N', colorHint: '#9ca3af' },
-      { id: 'RL', x: 270, y: 270, label: 'L', colorHint: '#ef4444' }, { id: 'RN', x: 270, y: 320, label: 'N', colorHint: '#9ca3af' },
-      { id: 'N', x: 60, y: 355, label: 'N', colorHint: '#9ca3af' }
+    "terminals": [
+      {
+        "id": "P",
+        "x": 175,
+        "y": 68,
+        "label": "L",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "K13",
+        "x": 130,
+        "y": 115,
+        "label": "13",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "K14",
+        "x": 130,
+        "y": 165,
+        "label": "14",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "K21",
+        "x": 130,
+        "y": 240,
+        "label": "21",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "K22",
+        "x": 130,
+        "y": 290,
+        "label": "22",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "GL",
+        "x": 270,
+        "y": 90,
+        "label": "L",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "GN",
+        "x": 270,
+        "y": 140,
+        "label": "N",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "RL",
+        "x": 270,
+        "y": 270,
+        "label": "L",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "RN",
+        "x": 270,
+        "y": 320,
+        "label": "N",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "N",
+        "x": 225,
+        "y": 68,
+        "label": "N",
+        "colorHint": "#9ca3af"
+      }
     ],
-    required: [
-      { a: 'P', b: 'K13', color: 'red' },
-      { a: 'P', b: 'K21', color: 'red' },
-      { a: 'K14', b: 'GL', color: 'red' },
-      { a: 'K22', b: 'RL', color: 'red' },
-      { a: 'N', b: 'GN', color: 'black' },
-      { a: 'N', b: 'RN', color: 'black' }
+    "required": [
+      {
+        "a": "P",
+        "b": "K13",
+        "color": "red"
+      },
+      {
+        "a": "P",
+        "b": "K21",
+        "color": "red"
+      },
+      {
+        "a": "K14",
+        "b": "GL",
+        "color": "red"
+      },
+      {
+        "a": "K22",
+        "b": "RL",
+        "color": "red"
+      },
+      {
+        "a": "N",
+        "b": "GN",
+        "color": "black"
+      },
+      {
+        "a": "N",
+        "b": "RN",
+        "color": "black"
+      }
     ],
-    forbidden: [['P', 'N'], ['GL', 'GN'], ['RL', 'RN'], ['K14', 'RL']],
-    winMsg: "✅ Shandaar! Door se hi dikh jayega ki motor chal rahi hai ya ruki hui hai!"
+    "forbidden": [
+      [
+        "P",
+        "N"
+      ],
+      [
+        "GL",
+        "GN"
+      ],
+      [
+        "RL",
+        "RN"
+      ],
+      [
+        "K14",
+        "RL"
+      ]
+    ],
+    "winMsg": "✅ Shandaar! Door se hi dikh jayega ki motor chal rahi hai ya ruki hui hai!"
   },
 
   // Level 75: Automatic Water Tank Float Switch
@@ -1994,126 +3312,694 @@ LEVELS.push(
 
   // Level 77: 2-Pump Duty / Standby Panel
   {
-    title: "Level 77: Duty/Standby — Selector Switch se Pump 1 ya Pump 2 ko chalane ki wiring karo.",
-    parts: [
-      { type: 'switch', x: 20, y: 110, w: 85, h: 185, label: 'P1 / P2' },
-      { type: 'contactor', x: 265, y: 45, w: 120, h: 135, label: 'PUMP 1' },
-      { type: 'contactor', x: 265, y: 225, w: 120, h: 135, label: 'PUMP 2' }
+    "title": "Level 77: Duty/Standby — Selector Switch se Pump 1 ya Pump 2 ko chalane ki wiring karo.",
+    "parts": [
+      {
+        "type": "switch",
+        "x": 20,
+        "y": 110,
+        "w": 85,
+        "h": 185,
+        "label": "P1 / P2"
+      },
+      {
+        "type": "contactor",
+        "x": 265,
+        "y": 45,
+        "w": 120,
+        "h": 135,
+        "label": "PUMP 1"
+      },
+      {
+        "type": "contactor",
+        "x": 265,
+        "y": 225,
+        "w": 120,
+        "h": 135,
+        "label": "PUMP 2"
+      },
+      {
+        "type": "device",
+        "x": 14,
+        "y": 315,
+        "w": 100,
+        "h": 88,
+        "label": "SUPPLY",
+        "icon": ""
+      }
     ],
-    terminals: [
-      { id: 'P', x: 60, y: 60, label: 'L', colorHint: '#ef4444' },
-      { id: 'L', x: 20, y: 200, label: 'L', colorHint: '#ef4444' },
-      { id: 'O1', x: 105, y: 155, label: 'P1', colorHint: '#ef4444' },
-      { id: 'O2', x: 105, y: 245, label: 'P2', colorHint: '#ef4444' },
-      { id: 'A1', x: 265, y: 95, label: 'A1', colorHint: '#ef4444' },
-      { id: 'A2', x: 265, y: 145, label: 'A2', colorHint: '#9ca3af' },
-      { id: 'B1', x: 265, y: 275, label: 'A1', colorHint: '#ef4444' },
-      { id: 'B2', x: 265, y: 325, label: 'A2', colorHint: '#9ca3af' },
-      { id: 'N', x: 60, y: 350, label: 'N', colorHint: '#9ca3af' }
+    "terminals": [
+      {
+        "id": "P",
+        "x": 40,
+        "y": 372,
+        "label": "L",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "L",
+        "x": 20,
+        "y": 200,
+        "label": "L",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "O1",
+        "x": 105,
+        "y": 155,
+        "label": "P1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "O2",
+        "x": 105,
+        "y": 245,
+        "label": "P2",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "A1",
+        "x": 265,
+        "y": 95,
+        "label": "A1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "A2",
+        "x": 265,
+        "y": 145,
+        "label": "A2",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "B1",
+        "x": 265,
+        "y": 275,
+        "label": "A1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "B2",
+        "x": 265,
+        "y": 325,
+        "label": "A2",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "N",
+        "x": 88,
+        "y": 372,
+        "label": "N",
+        "colorHint": "#9ca3af"
+      }
     ],
-    required: [
-      { a: 'P', b: 'L', color: 'red' },
-      { a: 'O1', b: 'A1', color: 'red' },
-      { a: 'O2', b: 'B1', color: 'red' },
-      { a: 'N', b: 'A2', color: 'black' },
-      { a: 'N', b: 'B2', color: 'black' }
+    "required": [
+      {
+        "a": "P",
+        "b": "L",
+        "color": "red"
+      },
+      {
+        "a": "O1",
+        "b": "A1",
+        "color": "red"
+      },
+      {
+        "a": "O2",
+        "b": "B1",
+        "color": "red"
+      },
+      {
+        "a": "N",
+        "b": "A2",
+        "color": "black"
+      },
+      {
+        "a": "N",
+        "b": "B2",
+        "color": "black"
+      }
     ],
-    forbidden: [['P', 'N'], ['O1', 'O2'], ['A1', 'A2'], ['B1', 'B2']],
-    winMsg: "✅ Zabardast! Duty/Standby switching se dono pumps ko barabar aaram milta hai!"
+    "forbidden": [
+      [
+        "P",
+        "N"
+      ],
+      [
+        "O1",
+        "O2"
+      ],
+      [
+        "A1",
+        "A2"
+      ],
+      [
+        "B1",
+        "B2"
+      ]
+    ],
+    "winMsg": "✅ Zabardast! Duty/Standby switching se dono pumps ko barabar aaram milta hai!"
   },
 
   // Level 78: Phase Failure Relay (PFR / SPP) Safety
   {
-    title: "Level 78: SPP Protection — R-Y-B ko Phase Failure Relay mein do aur uske NO se Coil A1 chalao.",
-    parts: [
-      { type: 'db', x: 12, y: 75, w: 66, h: 260, label: 'MCCB' },
-      { type: 'olr', x: 132, y: 65, w: 92, h: 280, label: 'SPP RELAY' },
-      { type: 'contactor', x: 282, y: 120, w: 110, h: 175, label: 'MAIN KM' }
+    "title": "Level 78: SPP Protection — R-Y-B Phase Failure Relay me do, relay COM ko R phase do aur NO se Contactor Coil (A1) chalao.",
+    "parts": [
+      {
+        "type": "db",
+        "x": 12,
+        "y": 75,
+        "w": 66,
+        "h": 260,
+        "label": "MCCB"
+      },
+      {
+        "type": "olr",
+        "x": 132,
+        "y": 65,
+        "w": 92,
+        "h": 280,
+        "label": "SPP RELAY",
+        "sub": "PHASE RELAY"
+      },
+      {
+        "type": "contactor",
+        "x": 282,
+        "y": 120,
+        "w": 110,
+        "h": 175,
+        "label": "MAIN KM"
+      },
+      {
+        "type": "device",
+        "x": 232,
+        "y": 325,
+        "w": 76,
+        "h": 72,
+        "label": "SUPPLY",
+        "icon": ""
+      }
     ],
-    terminals: [
-      { id: 'A2', x: 282, y: 240, label: 'A2', colorHint: '#9ca3af' },
-      { id: 'N', x: 262, y: 375, label: 'N', colorHint: '#9ca3af' },
-      { id: 'R', x: 78, y: 115, label: 'R', colorHint: '#ef4444' },
-      { id: 'Y', x: 78, y: 185, label: 'Y', colorHint: '#ef4444' },
-      { id: 'B', x: 78, y: 255, label: 'B', colorHint: '#ef4444' },
-      { id: 'PR', x: 132, y: 115, label: 'R', colorHint: '#ef4444' },
-      { id: 'PY', x: 132, y: 185, label: 'Y', colorHint: '#ef4444' },
-      { id: 'PB', x: 132, y: 255, label: 'B', colorHint: '#ef4444' },
-      { id: 'NO', x: 224, y: 170, label: 'NO', colorHint: '#ef4444' },
-      { id: 'A1', x: 282, y: 170, label: 'A1', colorHint: '#ef4444' }
+    "terminals": [
+      {
+        "id": "A2",
+        "x": 282,
+        "y": 240,
+        "label": "A2",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "N",
+        "x": 270,
+        "y": 375,
+        "label": "N",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "R",
+        "x": 78,
+        "y": 115,
+        "label": "R",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "Y",
+        "x": 78,
+        "y": 185,
+        "label": "Y",
+        "colorHint": "#facc15"
+      },
+      {
+        "id": "B",
+        "x": 78,
+        "y": 255,
+        "label": "B",
+        "colorHint": "#3b82f6"
+      },
+      {
+        "id": "PR",
+        "x": 132,
+        "y": 115,
+        "label": "R",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "PY",
+        "x": 132,
+        "y": 185,
+        "label": "Y",
+        "colorHint": "#facc15"
+      },
+      {
+        "id": "PB",
+        "x": 132,
+        "y": 255,
+        "label": "B",
+        "colorHint": "#3b82f6"
+      },
+      {
+        "id": "NO",
+        "x": 224,
+        "y": 170,
+        "label": "NO",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "A1",
+        "x": 282,
+        "y": 170,
+        "label": "A1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "COM",
+        "x": 224,
+        "y": 240,
+        "label": "COM",
+        "colorHint": "#ef4444"
+      }
     ],
-    required: [
-      { a: 'N', b: 'A2', color: 'black' },
-      { a: 'R', b: 'PR', color: 'red' },
-      { a: 'Y', b: 'PY', color: 'red' },
-      { a: 'B', b: 'PB', color: 'red' },
-      { a: 'NO', b: 'A1', color: 'red' }
+    "required": [
+      {
+        "a": "R",
+        "b": "PR",
+        "color": "red"
+      },
+      {
+        "a": "Y",
+        "b": "PY",
+        "color": "yellow"
+      },
+      {
+        "a": "B",
+        "b": "PB",
+        "color": "blue"
+      },
+      {
+        "a": "R",
+        "b": "COM",
+        "color": "red"
+      },
+      {
+        "a": "NO",
+        "b": "A1",
+        "color": "red"
+      },
+      {
+        "a": "N",
+        "b": "A2",
+        "color": "black"
+      }
     ],
-    forbidden: [['R', 'Y'], ['Y', 'B'], ['PR', 'PY']],
-    winMsg: "✅ Motor Safe! Ek bhi phase gayab hua toh SPP Relay turant motor bacha lega!"
+    "forbidden": [
+      [
+        "R",
+        "Y"
+      ],
+      [
+        "Y",
+        "B"
+      ],
+      [
+        "PR",
+        "PY"
+      ]
+    ],
+    "winMsg": "✅ Motor Safe! Ek bhi phase gayab hua toh SPP Relay turant motor bacha lega!"
   },
 
   // Level 79: Voltmeter & Ammeter Panel Indication
   {
-    title: "Level 79: Metering Panel — R-Y-B se Voltmeter ko 415V (R-Y) aur Ammeter ko series CT se jodo.",
-    parts: [
-      { type: 'db', x: 14, y: 80, w: 68, h: 255, label: '3-PH IN' },
-      { type: 'meter', x: 268, y: 50, w: 118, h: 125, label: 'VOLT (V)' },
-      { type: 'meter', x: 268, y: 225, w: 118, h: 125, label: 'AMP (A)' }
+    "title": "Level 79: Metering Panel — Voltmeter R-Y (415V) par jodo; Ammeter ko B-phase CT ke S1-S2 se chalao aur CT S2 ko Earth karo!",
+    "parts": [
+      {
+        "type": "db",
+        "x": 14,
+        "y": 80,
+        "w": 68,
+        "h": 255,
+        "label": "3-PH IN"
+      },
+      {
+        "type": "meter",
+        "x": 268,
+        "y": 50,
+        "w": 118,
+        "h": 125,
+        "label": "VOLT (V)"
+      },
+      {
+        "type": "meter",
+        "x": 268,
+        "y": 225,
+        "w": 118,
+        "h": 125,
+        "label": "AMP (A)"
+      },
+      {
+        "type": "ct",
+        "x": 118,
+        "y": 225,
+        "w": 88,
+        "h": 125,
+        "label": "CT (B PH)",
+        "icon": "⭕"
+      }
     ],
-    terminals: [
-      { id: 'R', x: 82, y: 120, label: 'R', colorHint: '#ef4444' },
-      { id: 'Y', x: 82, y: 185, label: 'Y', colorHint: '#facc15' },
-      { id: 'B', x: 82, y: 265, label: 'B', colorHint: '#3b82f6' },
-      { id: 'V1', x: 268, y: 90, label: 'R', colorHint: '#ef4444' },
-      { id: 'V2', x: 268, y: 140, label: 'Y', colorHint: '#facc15' },
-      { id: 'I1', x: 268, y: 265, label: 'S1', colorHint: '#3b82f6' },
+    "terminals": [
+      {
+        "id": "R",
+        "x": 82,
+        "y": 120,
+        "label": "R",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "Y",
+        "x": 82,
+        "y": 185,
+        "label": "Y",
+        "colorHint": "#facc15"
+      },
+      {
+        "id": "PE",
+        "x": 82,
+        "y": 265,
+        "label": "PE",
+        "colorHint": "#22c55e"
+      },
+      {
+        "id": "V1",
+        "x": 268,
+        "y": 90,
+        "label": "R",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "V2",
+        "x": 268,
+        "y": 140,
+        "label": "Y",
+        "colorHint": "#facc15"
+      },
+      {
+        "id": "I1",
+        "x": 268,
+        "y": 265,
+        "label": "S1",
+        "colorHint": "#3b82f6"
+      },
+      {
+        "id": "S1",
+        "x": 206,
+        "y": 265,
+        "label": "S1",
+        "colorHint": "#3b82f6"
+      },
+      {
+        "id": "S2",
+        "x": 206,
+        "y": 320,
+        "label": "S2",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "I2",
+        "x": 268,
+        "y": 320,
+        "label": "S2",
+        "colorHint": "#9ca3af"
+      }
     ],
-    required: [
-      { a: 'R', b: 'V1', color: 'red' },
-      { a: 'Y', b: 'V2', color: 'yellow' },
-      { a: 'B', b: 'I1', color: 'blue' }
+    "required": [
+      {
+        "a": "R",
+        "b": "V1",
+        "color": "red"
+      },
+      {
+        "a": "Y",
+        "b": "V2",
+        "color": "yellow"
+      },
+      {
+        "a": "S1",
+        "b": "I1",
+        "color": "blue"
+      },
+      {
+        "a": "S2",
+        "b": "I2",
+        "color": "black"
+      },
+      {
+        "a": "S2",
+        "b": "PE",
+        "color": "green"
+      }
     ],
-    forbidden: [['R', 'Y'], ['V1', 'V2']],
-    winMsg: "✅ Exact Reading! Panel par 415V Line Voltage aur Load Current dono dikh rahe hain!"
+    "forbidden": [
+      [
+        "R",
+        "Y"
+      ],
+      [
+        "V1",
+        "V2"
+      ]
+    ],
+    "winMsg": "✅ Exact Reading! Panel par 415V Line Voltage aur Load Current dono dikh rahe hain!"
   },
 
   // Level 80: Industrial Star-Delta Panel Finale
   {
-    title: "Level 80 (FINALE): Master Control Panel — Main KM, Star KM, Delta KM aur OLR Trip sab ek saath!",
-    parts: [
-      { type: 'olr', x: 14, y: 95, w: 72, h: 220, label: 'OLR 95-96' },
-      { type: 'timer', x: 132, y: 40, w: 88, h: 120, label: 'S-D TMR' },
-      { type: 'contactor', x: 132, y: 220, w: 88, h: 120, label: 'MAIN KM' },
-      { type: 'contactor', x: 280, y: 40, w: 108, h: 120, label: 'STAR KM' },
-      { type: 'contactor', x: 280, y: 220, w: 108, h: 120, label: 'DELTA KM' }
+    "title": "Level 80 (FINALE): (FINALE): Master Control Panel — L → OLR (95-96) → Main KM, Timer aur 15 COM; Timer 16 se Star, 18 se Delta KM!",
+    "parts": [
+      {
+        "type": "olr",
+        "x": 14,
+        "y": 95,
+        "w": 72,
+        "h": 220,
+        "label": "OLR 95-96"
+      },
+      {
+        "type": "timer",
+        "x": 132,
+        "y": 40,
+        "w": 88,
+        "h": 120,
+        "label": "S-D TMR"
+      },
+      {
+        "type": "contactor",
+        "x": 132,
+        "y": 220,
+        "w": 88,
+        "h": 120,
+        "label": "MAIN KM"
+      },
+      {
+        "type": "contactor",
+        "x": 280,
+        "y": 40,
+        "w": 108,
+        "h": 120,
+        "label": "STAR KM"
+      },
+      {
+        "type": "contactor",
+        "x": 280,
+        "y": 220,
+        "w": 108,
+        "h": 120,
+        "label": "DELTA KM"
+      },
+      {
+        "type": "device",
+        "x": 14,
+        "y": 345,
+        "w": 120,
+        "h": 72,
+        "label": "SUPPLY",
+        "icon": ""
+      }
     ],
-    terminals: [
-      { id: 'TA2', x: 132, y: 140, label: 'A2', colorHint: '#9ca3af' },
-      { id: 'MA2', x: 132, y: 320, label: 'A2', colorHint: '#9ca3af' },
-      { id: 'SA2', x: 280, y: 140, label: 'A2', colorHint: '#9ca3af' },
-      { id: 'DA2', x: 280, y: 320, label: 'A2', colorHint: '#9ca3af' },
-      { id: 'N', x: 245, y: 378, label: 'N', colorHint: '#9ca3af' },
-      { id: 'O96', x: 86, y: 150, label: '96', colorHint: '#ef4444' },
-      { id: 'TA1', x: 132, y: 100, label: 'A1', colorHint: '#ef4444' },
-      { id: 'MA1', x: 132, y: 280, label: 'A1', colorHint: '#ef4444' },
-      { id: 'T16', x: 220, y: 75, label: '16', colorHint: '#ef4444' },
-      { id: 'T18', x: 220, y: 130, label: '18', colorHint: '#ef4444' },
-      { id: 'SA1', x: 280, y: 100, label: 'A1', colorHint: '#ef4444' },
-      { id: 'DA1', x: 280, y: 280, label: 'A1', colorHint: '#ef4444' }
+    "terminals": [
+      {
+        "id": "TA2",
+        "x": 132,
+        "y": 140,
+        "label": "A2",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "MA2",
+        "x": 132,
+        "y": 320,
+        "label": "A2",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "SA2",
+        "x": 280,
+        "y": 140,
+        "label": "A2",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "DA2",
+        "x": 280,
+        "y": 320,
+        "label": "A2",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "N",
+        "x": 100,
+        "y": 392,
+        "label": "N",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "O96",
+        "x": 86,
+        "y": 150,
+        "label": "96",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "TA1",
+        "x": 132,
+        "y": 100,
+        "label": "A1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "MA1",
+        "x": 132,
+        "y": 280,
+        "label": "A1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "T16",
+        "x": 220,
+        "y": 65,
+        "label": "16",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "T18",
+        "x": 220,
+        "y": 140,
+        "label": "18",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "SA1",
+        "x": 280,
+        "y": 100,
+        "label": "A1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "DA1",
+        "x": 280,
+        "y": 280,
+        "label": "A1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "L",
+        "x": 45,
+        "y": 392,
+        "label": "L",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "O95",
+        "x": 86,
+        "y": 235,
+        "label": "95",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "T15",
+        "x": 220,
+        "y": 102,
+        "label": "15",
+        "colorHint": "#ef4444"
+      }
     ],
-    required: [
-      { a: 'N', b: 'TA2', color: 'black' },
-      { a: 'TA2', b: 'MA2', color: 'black' },
-      { a: 'MA2', b: 'SA2', color: 'black' },
-      { a: 'SA2', b: 'DA2', color: 'black' },
-      { a: 'O96', b: 'TA1', color: 'red' },
-      { a: 'O96', b: 'MA1', color: 'red' },
-      { a: 'T16', b: 'SA1', color: 'red' },
-      { a: 'T18', b: 'DA1', color: 'red' }
+    "required": [
+      {
+        "a": "L",
+        "b": "O95",
+        "color": "red"
+      },
+      {
+        "a": "O96",
+        "b": "TA1",
+        "color": "red"
+      },
+      {
+        "a": "O96",
+        "b": "MA1",
+        "color": "red"
+      },
+      {
+        "a": "O96",
+        "b": "T15",
+        "color": "red"
+      },
+      {
+        "a": "T16",
+        "b": "SA1",
+        "color": "red"
+      },
+      {
+        "a": "T18",
+        "b": "DA1",
+        "color": "red"
+      },
+      {
+        "a": "N",
+        "b": "MA2",
+        "color": "black"
+      },
+      {
+        "a": "MA2",
+        "b": "TA2",
+        "color": "black"
+      },
+      {
+        "a": "TA2",
+        "b": "SA2",
+        "color": "black"
+      },
+      {
+        "a": "SA2",
+        "b": "DA2",
+        "color": "black"
+      }
     ],
-    forbidden: [['SA1', 'DA1'], ['T16', 'DA1'], ['T18', 'SA1']],
-    winMsg: "🏆👑 CONGRATULATIONS! Phase 2 (Level 80) poora hua! Ab VFD, PLC, Transformer, Solar aur ATS (Levels 81–100) ki baari!"
+    "forbidden": [
+      [
+        "SA1",
+        "DA1"
+      ],
+      [
+        "T16",
+        "DA1"
+      ],
+      [
+        "T18",
+        "SA1"
+      ]
+    ],
+    "winMsg": "🏆👑 CONGRATULATIONS! Phase 2 (Level 80) poora hua! Ab VFD, PLC, Transformer, Solar aur ATS (Levels 81–100) ki baari!",
+    "h": 440
   },
   // Level 81: Step-Down Transformer (11kV Delta → 415V Star + Neutral Earthing)
   {
@@ -2239,31 +4125,202 @@ LEVELS.push(
 
   // Level 85: PLC Interlock Sensor (START + STOP + Proximity Sensor)
   {
-    title: "Level 85: Automation Inputs — +24V se START (I0.0), STOP (I0.1), aur Proximity Sensor (I0.2) wire karo!",
-    parts: [
-      { type: 'button', x: 14, y: 30, w: 74, h: 85, label: 'START' },
-      { type: 'button', x: 14, y: 150, w: 74, h: 85, label: 'STOP' },
-      { type: 'timer', x: 14, y: 270, w: 74, h: 95, label: 'PROX PNP' },
-      { type: 'plc', x: 245, y: 55, w: 145, h: 295, label: 'PLC DI' }
+    "title": "Level 85: Automation Inputs — +24V (Red) buttons aur Sensor ko do, signal (Blue) I0.0/I0.1/I0.2 par, 0V Black.",
+    "parts": [
+      {
+        "type": "button",
+        "x": 14,
+        "y": 30,
+        "w": 74,
+        "h": 85,
+        "label": "START"
+      },
+      {
+        "type": "button",
+        "x": 14,
+        "y": 150,
+        "w": 74,
+        "h": 85,
+        "label": "STOP"
+      },
+      {
+        "type": "timer",
+        "x": 14,
+        "y": 270,
+        "w": 74,
+        "h": 95,
+        "label": "PROX PNP",
+        "sub": "SENSOR"
+      },
+      {
+        "type": "plc",
+        "x": 245,
+        "y": 55,
+        "w": 145,
+        "h": 295,
+        "label": "PLC DI"
+      },
+      {
+        "type": "device",
+        "x": 14,
+        "y": 385,
+        "w": 150,
+        "h": 72,
+        "label": "24V DC",
+        "icon": ""
+      }
     ],
-    terminals: [
-      { id: 'S1', x: 88, y: 72, label: 'NO', colorHint: '#22c55e' },
-      { id: 'T1', x: 88, y: 192, label: 'NC', colorHint: '#ef4444' },
-      { id: 'PX', x: 88, y: 300, label: 'SIG', colorHint: '#facc15' },
-      { id: 'PN', x: 88, y: 340, label: '0V', colorHint: '#9ca3af' },
-      { id: 'I0', x: 245, y: 95, label: 'I0.0', colorHint: '#22c55e' },
-      { id: 'I1', x: 245, y: 192, label: 'I0.1', colorHint: '#ef4444' },
-      { id: 'I2', x: 245, y: 295, label: 'I0.2', colorHint: '#facc15' },
-      { id: 'M0', x: 245, y: 340, label: '0V', colorHint: '#9ca3af' }
+    "terminals": [
+      {
+        "id": "S1",
+        "x": 88,
+        "y": 72,
+        "label": "NO",
+        "colorHint": "#3b82f6"
+      },
+      {
+        "id": "T1",
+        "x": 88,
+        "y": 192,
+        "label": "NC",
+        "colorHint": "#3b82f6"
+      },
+      {
+        "id": "PX",
+        "x": 88,
+        "y": 300,
+        "label": "SIG",
+        "colorHint": "#3b82f6"
+      },
+      {
+        "id": "PN",
+        "x": 88,
+        "y": 340,
+        "label": "0V",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "I0",
+        "x": 245,
+        "y": 95,
+        "label": "I0.0",
+        "colorHint": "#3b82f6"
+      },
+      {
+        "id": "I1",
+        "x": 245,
+        "y": 192,
+        "label": "I0.1",
+        "colorHint": "#3b82f6"
+      },
+      {
+        "id": "I2",
+        "x": 245,
+        "y": 295,
+        "label": "I0.2",
+        "colorHint": "#3b82f6"
+      },
+      {
+        "id": "M0",
+        "x": 245,
+        "y": 340,
+        "label": "0V",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "V",
+        "x": 48,
+        "y": 432,
+        "label": "+24V",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "M",
+        "x": 128,
+        "y": 432,
+        "label": "0V",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "SI",
+        "x": 14,
+        "y": 72,
+        "label": "+24V",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "TI",
+        "x": 14,
+        "y": 192,
+        "label": "+24V",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "PV",
+        "x": 14,
+        "y": 318,
+        "label": "V+",
+        "colorHint": "#ef4444"
+      }
     ],
-    required: [
-      { a: 'S1', b: 'I0', color: 'green' },
-      { a: 'T1', b: 'I1', color: 'red' },
-      { a: 'PX', b: 'I2', color: 'yellow' },
-      { a: 'PN', b: 'M0', color: 'black' }
+    "required": [
+      {
+        "a": "V",
+        "b": "PV",
+        "color": "red"
+      },
+      {
+        "a": "PV",
+        "b": "TI",
+        "color": "red"
+      },
+      {
+        "a": "TI",
+        "b": "SI",
+        "color": "red"
+      },
+      {
+        "a": "M",
+        "b": "PN",
+        "color": "black"
+      },
+      {
+        "a": "PN",
+        "b": "M0",
+        "color": "black"
+      },
+      {
+        "a": "S1",
+        "b": "I0",
+        "color": "blue"
+      },
+      {
+        "a": "T1",
+        "b": "I1",
+        "color": "blue"
+      },
+      {
+        "a": "PX",
+        "b": "I2",
+        "color": "blue"
+      }
     ],
-    forbidden: [['I0', 'I1'], ['I1', 'I2'], ['PX', 'PN']],
-    winMsg: "✅ Conveyor Sensor Live! Object aate hi PLC turant detect kar lega!"
+    "forbidden": [
+      [
+        "I0",
+        "I1"
+      ],
+      [
+        "I1",
+        "I2"
+      ],
+      [
+        "PX",
+        "PN"
+      ]
+    ],
+    "winMsg": "✅ Conveyor Sensor Live! Object aate hi PLC turant detect kar lega!",
+    "h": 470
   },
 
   // Level 86: PLC Dual Output → Interposing Relay → Solenoid & Alarm
@@ -2312,31 +4369,151 @@ LEVELS.push(
 
   // Level 87: Hybrid Solar String + Battery Bank + DC Breaker
   {
-    title: "Level 87: Hybrid Solar DC — PV String (+ / -) aur Battery Bank (+ / -) ko DC SPD ke through Inverter se jodo!",
-    parts: [
-      { type: 'db', x: 12, y: 35, w: 72, h: 145, label: 'PV STRING' },
-      { type: 'db', x: 12, y: 225, w: 72, h: 145, label: 'BATTERY' },
-      { type: 'solar', x: 252, y: 55, w: 138, h: 300, label: 'HYBRID INV' }
+    "title": "Level 87: Hybrid Solar DC — PV String (+ / -), Battery Bank (+ / -) aur Earth ko Hybrid Inverter se jodo!",
+    "parts": [
+      {
+        "type": "db",
+        "x": 12,
+        "y": 35,
+        "w": 72,
+        "h": 185,
+        "label": "PV STRING"
+      },
+      {
+        "type": "db",
+        "x": 12,
+        "y": 225,
+        "w": 72,
+        "h": 145,
+        "label": "BATTERY"
+      },
+      {
+        "type": "solar",
+        "x": 252,
+        "y": 55,
+        "w": 138,
+        "h": 300,
+        "label": "HYBRID INV"
+      }
     ],
-    terminals: [
-      { id: 'PP', x: 84, y: 78, label: 'PV+', colorHint: '#ef4444' },
-      { id: 'PN', x: 84, y: 138, label: 'PV-', colorHint: '#9ca3af' },
-      { id: 'BP', x: 84, y: 265, label: 'B+', colorHint: '#facc15' },
-      { id: 'BN', x: 84, y: 325, label: 'B-', colorHint: '#9ca3af' },
-      { id: 'IP', x: 252, y: 78, label: 'PV+', colorHint: '#ef4444' },
-      { id: 'IN', x: 252, y: 138, label: 'PV-', colorHint: '#9ca3af' },
-      { id: 'IBP', x: 252, y: 265, label: 'BAT+', colorHint: '#facc15' },
-      { id: 'IBN', x: 252, y: 325, label: 'BAT-', colorHint: '#9ca3af' },
-      { id: 'PE', x: 252, y: 200, label: 'PE', colorHint: '#22c55e' },
-      { id: 'GE', x: 84, y: 200, label: 'PE', colorHint: '#22c55e' }
+    "terminals": [
+      {
+        "id": "PP",
+        "x": 84,
+        "y": 78,
+        "label": "PV+",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "PN",
+        "x": 84,
+        "y": 138,
+        "label": "PV-",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "BP",
+        "x": 84,
+        "y": 265,
+        "label": "B+",
+        "colorHint": "#facc15"
+      },
+      {
+        "id": "BN",
+        "x": 84,
+        "y": 325,
+        "label": "B-",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "IP",
+        "x": 252,
+        "y": 78,
+        "label": "PV+",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "IN",
+        "x": 252,
+        "y": 138,
+        "label": "PV-",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "IBP",
+        "x": 252,
+        "y": 265,
+        "label": "BAT+",
+        "colorHint": "#facc15"
+      },
+      {
+        "id": "IBN",
+        "x": 252,
+        "y": 325,
+        "label": "BAT-",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "PE",
+        "x": 252,
+        "y": 200,
+        "label": "PE",
+        "colorHint": "#22c55e"
+      },
+      {
+        "id": "GE",
+        "x": 84,
+        "y": 200,
+        "label": "PE",
+        "colorHint": "#22c55e"
+      }
     ],
-    required: [
-      { a: 'PP', b: 'IP', color: 'red' }, { a: 'PN', b: 'IN', color: 'black' },
-      { a: 'BP', b: 'IBP', color: 'yellow' }, { a: 'BN', b: 'IBN', color: 'black' },
-      { a: 'GE', b: 'PE', color: 'green' }
+    "required": [
+      {
+        "a": "PP",
+        "b": "IP",
+        "color": "red"
+      },
+      {
+        "a": "PN",
+        "b": "IN",
+        "color": "black"
+      },
+      {
+        "a": "BP",
+        "b": "IBP",
+        "color": "yellow"
+      },
+      {
+        "a": "BN",
+        "b": "IBN",
+        "color": "black"
+      },
+      {
+        "a": "GE",
+        "b": "PE",
+        "color": "green"
+      }
     ],
-    forbidden: [['PP', 'PN'], ['BP', 'BN'], ['PP', 'BP'], ['IP', 'IBP']],
-    winMsg: "☀️🔋 Hybrid Ready! Din mein Solar se chalega aur raat ko Battery backup dega!"
+    "forbidden": [
+      [
+        "PP",
+        "PN"
+      ],
+      [
+        "BP",
+        "BN"
+      ],
+      [
+        "PP",
+        "BP"
+      ],
+      [
+        "IP",
+        "IBP"
+      ]
+    ],
+    "winMsg": "☀️🔋 Hybrid Ready! Din mein Solar se chalega aur raat ko Battery backup dega!"
   },
 
   // Level 88: Solar Anti-Islanding + Bidirectional Net Meter
@@ -2460,146 +4637,775 @@ LEVELS.push(
 
   // Level 91: Chiller + Cooling Tower + Flow Switch Triple Interlock
   {
-    title: "Level 91: HVAC Triple Interlock — CT Fan (NO) → Water Flow Switch (NO) → Chiller Compressor Coil (A1)!",
-    parts: [
-      { type: 'contactor', x: 12, y: 90, w: 86, h: 225, label: 'CT FAN' },
-      { type: 'switch', x: 140, y: 90, w: 88, h: 225, label: 'FLOW SW' },
-      { type: 'contactor', x: 275, y: 90, w: 112, h: 225, label: 'CHILLER' }
+    "title": "Level 91: HVAC Triple Interlock — CT Fan (NO) → Water Flow Switch (NO) → Chiller Compressor Coil (A1)!",
+    "parts": [
+      {
+        "type": "contactor",
+        "x": 12,
+        "y": 90,
+        "w": 86,
+        "h": 225,
+        "label": "CT FAN",
+        "sub": "CONTACT"
+      },
+      {
+        "type": "switch",
+        "x": 140,
+        "y": 90,
+        "w": 88,
+        "h": 225,
+        "label": "FLOW SW"
+      },
+      {
+        "type": "contactor",
+        "x": 275,
+        "y": 90,
+        "w": 112,
+        "h": 225,
+        "label": "CHILLER"
+      },
+      {
+        "type": "device",
+        "x": 14,
+        "y": 345,
+        "w": 120,
+        "h": 72,
+        "label": "SUPPLY",
+        "icon": ""
+      }
     ],
-    terminals: [
-      { id: 'C14', x: 98, y: 150, label: '14', colorHint: '#ef4444' },
-      { id: 'F1', x: 140, y: 150, label: 'COM', colorHint: '#ef4444' },
-      { id: 'F2', x: 228, y: 150, label: 'NO', colorHint: '#ef4444' },
-      { id: 'A1', x: 275, y: 150, label: 'A1', colorHint: '#ef4444' },
-      { id: 'A2', x: 275, y: 255, label: 'A2', colorHint: '#9ca3af' },
-      { id: 'N', x: 98, y: 255, label: 'N', colorHint: '#9ca3af' }
+    "terminals": [
+      {
+        "id": "C14",
+        "x": 98,
+        "y": 150,
+        "label": "14",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "F1",
+        "x": 140,
+        "y": 150,
+        "label": "COM",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "F2",
+        "x": 228,
+        "y": 150,
+        "label": "NO",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "A1",
+        "x": 275,
+        "y": 150,
+        "label": "A1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "A2",
+        "x": 275,
+        "y": 255,
+        "label": "A2",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "N",
+        "x": 100,
+        "y": 392,
+        "label": "N",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "L",
+        "x": 45,
+        "y": 392,
+        "label": "L",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "C13",
+        "x": 12,
+        "y": 150,
+        "label": "13",
+        "colorHint": "#ef4444"
+      }
     ],
-    required: [
-      { a: 'C14', b: 'F1', color: 'red' },
-      { a: 'F2', b: 'A1', color: 'red' },
-      { a: 'N', b: 'A2', color: 'black' }
+    "required": [
+      {
+        "a": "L",
+        "b": "C13",
+        "color": "red"
+      },
+      {
+        "a": "C14",
+        "b": "F1",
+        "color": "red"
+      },
+      {
+        "a": "F2",
+        "b": "A1",
+        "color": "red"
+      },
+      {
+        "a": "N",
+        "b": "A2",
+        "color": "black"
+      }
     ],
-    forbidden: [['C14', 'A1'], ['A1', 'A2']],
-    winMsg: "✅ Compressor Protected! Bina paani ke flow aur CT fan ke Chiller kabhi start nahi hoga!"
+    "forbidden": [
+      [
+        "C14",
+        "A1"
+      ],
+      [
+        "A1",
+        "A2"
+      ]
+    ],
+    "winMsg": "✅ Compressor Protected! Bina paani ke flow aur CT fan ke Chiller kabhi start nahi hoga!",
+    "h": 440
   },
 
   // Level 92: Fire Alarm (FACP) AHU Trip + Exhaust Fan Force Start
   {
-    title: "Level 92: Fire Safety Matrix — FACP NC se Supply AHU band karo aur FACP NO se Smoke Exhaust Fan chalao!",
-    parts: [
-      { type: 'olr', x: 14, y: 65, w: 96, h: 280, label: 'FACP RLY' },
-      { type: 'contactor', x: 262, y: 40, w: 126, h: 135, label: 'AHU (STOP)' },
-      { type: 'contactor', x: 262, y: 225, w: 126, h: 135, label: 'SMOKE FAN' }
+    "title": "Level 92: Fire Safety Matrix — FACP NC se Supply AHU band karo aur FACP NO se Smoke Exhaust Fan chalao!",
+    "parts": [
+      {
+        "type": "olr",
+        "x": 14,
+        "y": 65,
+        "w": 96,
+        "h": 280,
+        "label": "FACP RLY",
+        "sub": "FIRE PANEL"
+      },
+      {
+        "type": "contactor",
+        "x": 262,
+        "y": 40,
+        "w": 126,
+        "h": 135,
+        "label": "AHU (STOP)"
+      },
+      {
+        "type": "contactor",
+        "x": 262,
+        "y": 225,
+        "w": 126,
+        "h": 135,
+        "label": "SMOKE FAN"
+      },
+      {
+        "type": "device",
+        "x": 145,
+        "y": 172,
+        "w": 82,
+        "h": 128,
+        "label": "SUPPLY",
+        "icon": ""
+      }
     ],
-    terminals: [
-      { id: 'P', x: 180, y: 205, label: 'L', colorHint: '#ef4444' },
-      { id: 'L', x: 14, y: 205, label: 'L', colorHint: '#ef4444' },
-      { id: 'NC', x: 110, y: 108, label: 'NC', colorHint: '#ef4444' },
-      { id: 'NO', x: 110, y: 292, label: 'NO', colorHint: '#ef4444' },
-      { id: 'AA1', x: 262, y: 108, label: 'A1', colorHint: '#ef4444' },
-      { id: 'EA1', x: 262, y: 292, label: 'A1', colorHint: '#ef4444' },
-      { id: 'AA2', x: 262, y: 150, label: 'A2', colorHint: '#9ca3af' },
-      { id: 'EA2', x: 262, y: 335, label: 'A2', colorHint: '#9ca3af' },
-      { id: 'N', x: 60, y: 365, label: 'N', colorHint: '#9ca3af' }
+    "terminals": [
+      {
+        "id": "P",
+        "x": 186,
+        "y": 220,
+        "label": "L",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "L",
+        "x": 14,
+        "y": 205,
+        "label": "COM",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "NC",
+        "x": 110,
+        "y": 108,
+        "label": "NC",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "NO",
+        "x": 110,
+        "y": 292,
+        "label": "NO",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "AA1",
+        "x": 262,
+        "y": 108,
+        "label": "A1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "EA1",
+        "x": 262,
+        "y": 292,
+        "label": "A1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "AA2",
+        "x": 262,
+        "y": 150,
+        "label": "A2",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "EA2",
+        "x": 262,
+        "y": 335,
+        "label": "A2",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "N",
+        "x": 186,
+        "y": 275,
+        "label": "N",
+        "colorHint": "#9ca3af"
+      }
     ],
-    required: [
-      { a: 'P', b: 'L', color: 'red' },
-      { a: 'NC', b: 'AA1', color: 'red' },
-      { a: 'NO', b: 'EA1', color: 'red' },
-      { a: 'N', b: 'AA2', color: 'black' },
-      { a: 'N', b: 'EA2', color: 'black' }
+    "required": [
+      {
+        "a": "P",
+        "b": "L",
+        "color": "red"
+      },
+      {
+        "a": "NC",
+        "b": "AA1",
+        "color": "red"
+      },
+      {
+        "a": "NO",
+        "b": "EA1",
+        "color": "red"
+      },
+      {
+        "a": "N",
+        "b": "AA2",
+        "color": "black"
+      },
+      {
+        "a": "N",
+        "b": "EA2",
+        "color": "black"
+      }
     ],
-    forbidden: [['P', 'N'], ['NC', 'EA1'], ['NO', 'AA1'], ['AA1', 'EA1']],
-    winMsg: "🔥 Life Safety Champion! Fire aate hi AHU band hoga aur Smoke Fan dhuan bahar nikalega!"
+    "forbidden": [
+      [
+        "P",
+        "N"
+      ],
+      [
+        "NC",
+        "EA1"
+      ],
+      [
+        "NO",
+        "AA1"
+      ],
+      [
+        "AA1",
+        "EA1"
+      ]
+    ],
+    "winMsg": "🔥 Life Safety Champion! Fire aate hi AHU band hoga aur Smoke Fan dhuan bahar nikalega!"
   },
 
   // Level 93: Lift Safety Chain (Door + Limit + E-Stop in Series)
   {
-    title: "Level 93: Lift Safety Chain — E-Stop → Landing Door → Car Door → Brake Contactor A1 (strict series)!",
-    parts: [
-      { type: 'button', x: 10, y: 80, w: 72, h: 95, label: 'E-STOP' },
-      { type: 'switch', x: 108, y: 80, w: 72, h: 95, label: 'DOOR 1' },
-      { type: 'switch', x: 205, y: 80, w: 72, h: 95, label: 'DOOR 2' },
-      { type: 'contactor', x: 280, y: 220, w: 112, h: 145, label: 'BRAKE KM' }
+    "title": "Level 93: Lift Safety Chain — E-Stop → Landing Door → Car Door → Brake Contactor A1 (strict series)!",
+    "parts": [
+      {
+        "type": "button",
+        "x": 10,
+        "y": 80,
+        "w": 72,
+        "h": 95,
+        "label": "E-STOP"
+      },
+      {
+        "type": "switch",
+        "x": 108,
+        "y": 80,
+        "w": 72,
+        "h": 95,
+        "label": "LAND DR"
+      },
+      {
+        "type": "switch",
+        "x": 205,
+        "y": 80,
+        "w": 72,
+        "h": 95,
+        "label": "CAR DR"
+      },
+      {
+        "type": "contactor",
+        "x": 280,
+        "y": 220,
+        "w": 112,
+        "h": 145,
+        "label": "BRAKE KM"
+      },
+      {
+        "type": "device",
+        "x": 14,
+        "y": 218,
+        "w": 80,
+        "h": 145,
+        "label": "SUPPLY",
+        "icon": ""
+      }
     ],
-    terminals: [
-      { id: 'P', x: 46, y: 250, label: 'L', colorHint: '#ef4444' },
-      { id: 'E1', x: 10, y: 128, label: 'L', colorHint: '#ef4444' }, { id: 'E2', x: 82, y: 128, label: '2', colorHint: '#ef4444' },
-      { id: 'D1A', x: 108, y: 128, label: '1', colorHint: '#ef4444' }, { id: 'D1B', x: 180, y: 128, label: '2', colorHint: '#ef4444' },
-      { id: 'D2A', x: 205, y: 128, label: '1', colorHint: '#ef4444' }, { id: 'D2B', x: 277, y: 128, label: '2', colorHint: '#ef4444' },
-      { id: 'A1', x: 280, y: 265, label: 'A1', colorHint: '#ef4444' },
-      { id: 'A2', x: 280, y: 330, label: 'A2', colorHint: '#9ca3af' },
-      { id: 'N', x: 50, y: 330, label: 'N', colorHint: '#9ca3af' }
+    "terminals": [
+      {
+        "id": "P",
+        "x": 54,
+        "y": 265,
+        "label": "L",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "E1",
+        "x": 10,
+        "y": 128,
+        "label": "1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "E2",
+        "x": 82,
+        "y": 128,
+        "label": "2",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "D1A",
+        "x": 108,
+        "y": 128,
+        "label": "1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "D1B",
+        "x": 180,
+        "y": 128,
+        "label": "2",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "D2A",
+        "x": 205,
+        "y": 128,
+        "label": "1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "D2B",
+        "x": 277,
+        "y": 128,
+        "label": "2",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "A1",
+        "x": 280,
+        "y": 265,
+        "label": "A1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "A2",
+        "x": 280,
+        "y": 330,
+        "label": "A2",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "N",
+        "x": 54,
+        "y": 330,
+        "label": "N",
+        "colorHint": "#9ca3af"
+      }
     ],
-    required: [
-      { a: 'P', b: 'E1', color: 'red' },
-      { a: 'E2', b: 'D1A', color: 'red' },
-      { a: 'D1B', b: 'D2A', color: 'red' },
-      { a: 'D2B', b: 'A1', color: 'red' },
-      { a: 'N', b: 'A2', color: 'black' }
+    "required": [
+      {
+        "a": "P",
+        "b": "E1",
+        "color": "red"
+      },
+      {
+        "a": "E2",
+        "b": "D1A",
+        "color": "red"
+      },
+      {
+        "a": "D1B",
+        "b": "D2A",
+        "color": "red"
+      },
+      {
+        "a": "D2B",
+        "b": "A1",
+        "color": "red"
+      },
+      {
+        "a": "N",
+        "b": "A2",
+        "color": "black"
+      }
     ],
-    forbidden: [['P', 'N'], ['E2', 'A1'], ['D1B', 'A1'], ['A1', 'A2']],
-    winMsg: "✅ Zero Accident! Safety chain ka ek bhi contact khula toh Lift brake lock rahega!"
+    "forbidden": [
+      [
+        "P",
+        "N"
+      ],
+      [
+        "E2",
+        "A1"
+      ],
+      [
+        "D1B",
+        "A1"
+      ],
+      [
+        "A1",
+        "A2"
+      ]
+    ],
+    "winMsg": "✅ Zero Accident! Safety chain ka ek bhi contact khula toh Lift brake lock rahega!"
   },
 
   // Level 94: Smart Street Light (Photocell + Timer Override + Contactor)
   {
-    title: "Level 94: Street Light Panel — Photocell aur Astronomical Timer ko parallel mein rakh kar Contactor chalao!",
-    parts: [
-      { type: 'timer', x: 16, y: 40, w: 92, h: 125, label: 'PHOTOCELL' },
-      { type: 'timer', x: 16, y: 225, w: 92, h: 125, label: 'ASTRO TMR' },
-      { type: 'contactor', x: 262, y: 110, w: 125, h: 185, label: 'LIGHT KM' }
+    "title": "Level 94: Street Light Panel — Photocell aur Astronomical Timer ko parallel mein rakh kar Contactor chalao!",
+    "parts": [
+      {
+        "type": "timer",
+        "x": 16,
+        "y": 40,
+        "w": 92,
+        "h": 125,
+        "label": "PHOTOCELL",
+        "sub": "SENSOR"
+      },
+      {
+        "type": "timer",
+        "x": 16,
+        "y": 225,
+        "w": 92,
+        "h": 125,
+        "label": "ASTRO TMR"
+      },
+      {
+        "type": "contactor",
+        "x": 262,
+        "y": 110,
+        "w": 125,
+        "h": 185,
+        "label": "LIGHT KM"
+      },
+      {
+        "type": "device",
+        "x": 140,
+        "y": 172,
+        "w": 92,
+        "h": 122,
+        "label": "SUPPLY",
+        "icon": ""
+      }
     ],
-    terminals: [
-      { id: 'P', x: 60, y: 200, label: 'L', colorHint: '#ef4444' },
-      { id: 'PI', x: 16, y: 102, label: 'IN', colorHint: '#ef4444' },
-      { id: 'TI', x: 16, y: 288, label: 'IN', colorHint: '#ef4444' },
-      { id: 'PO', x: 108, y: 102, label: 'OUT', colorHint: '#ef4444' },
-      { id: 'TO', x: 108, y: 288, label: 'OUT', colorHint: '#ef4444' },
-      { id: 'A1', x: 262, y: 155, label: 'A1', colorHint: '#ef4444' },
-      { id: 'A2', x: 262, y: 250, label: 'A2', colorHint: '#9ca3af' },
-      { id: 'N', x: 60, y: 368, label: 'N', colorHint: '#9ca3af' }
+    "terminals": [
+      {
+        "id": "P",
+        "x": 186,
+        "y": 218,
+        "label": "L",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "PI",
+        "x": 16,
+        "y": 102,
+        "label": "IN",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "TI",
+        "x": 16,
+        "y": 288,
+        "label": "IN",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "PO",
+        "x": 108,
+        "y": 102,
+        "label": "OUT",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "TO",
+        "x": 108,
+        "y": 288,
+        "label": "OUT",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "A1",
+        "x": 262,
+        "y": 155,
+        "label": "A1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "A2",
+        "x": 262,
+        "y": 250,
+        "label": "A2",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "N",
+        "x": 186,
+        "y": 268,
+        "label": "N",
+        "colorHint": "#9ca3af"
+      }
     ],
-    required: [
-      { a: 'P', b: 'PI', color: 'red' },
-      { a: 'P', b: 'TI', color: 'red' },
-      { a: 'PO', b: 'A1', color: 'red' },
-      { a: 'TO', b: 'A1', color: 'red' },
-      { a: 'N', b: 'A2', color: 'black' }
+    "required": [
+      {
+        "a": "P",
+        "b": "PI",
+        "color": "red"
+      },
+      {
+        "a": "P",
+        "b": "TI",
+        "color": "red"
+      },
+      {
+        "a": "PO",
+        "b": "A1",
+        "color": "red"
+      },
+      {
+        "a": "TO",
+        "b": "A1",
+        "color": "red"
+      },
+      {
+        "a": "N",
+        "b": "A2",
+        "color": "black"
+      }
     ],
-    forbidden: [['P', 'N'], ['A1', 'A2']],
-    winMsg: "✅ Dual Redundancy! Chahe badal ho ya shaam, street lights time par ON ho jayengi!"
+    "forbidden": [
+      [
+        "P",
+        "N"
+      ],
+      [
+        "A1",
+        "A2"
+      ]
+    ],
+    "winMsg": "✅ Dual Redundancy! Chahe badal ho ya shaam, street lights time par ON ho jayengi!"
   },
 
   // Level 95: Dual 22kW EV Charger Load-Sharing Panel
   {
-    title: "Level 95: EV Hub — 3-Phase RCBO se Charger 1 (R-Y-B-E) aur Charger 2 (N) ko sahi balance karke jodo!",
-    parts: [
-      { type: 'db', x: 12, y: 65, w: 72, h: 285, label: 'RCBO 4P' },
-      { type: 'vfd', x: 255, y: 35, w: 132, h: 150, label: 'EV-1 22kW' },
-      { type: 'vfd', x: 255, y: 225, w: 132, h: 150, label: 'EV-2 22kW' }
+    "title": "Level 95: EV Hub — 4P RCBO se EV-1 (3-Phase: R-Y-B-N-PE) aur EV-2 7kW (single phase: R-N-PE) jodo!",
+    "parts": [
+      {
+        "type": "db",
+        "x": 12,
+        "y": 65,
+        "w": 72,
+        "h": 285,
+        "label": "RCBO 4P"
+      },
+      {
+        "type": "vfd",
+        "x": 255,
+        "y": 28,
+        "w": 132,
+        "h": 200,
+        "label": "EV-1 22kW"
+      },
+      {
+        "type": "vfd",
+        "x": 255,
+        "y": 245,
+        "w": 132,
+        "h": 140,
+        "label": "EV-2 7kW"
+      }
     ],
-    terminals: [
-      { id: 'R', x: 84, y: 105, label: 'R', colorHint: '#ef4444' },
-      { id: 'Y', x: 84, y: 162, label: 'Y', colorHint: '#facc15' },
-      { id: 'B', x: 84, y: 218, label: 'B', colorHint: '#3b82f6' },
-      { id: 'N', x: 84, y: 274, label: 'N', colorHint: '#9ca3af' },
-      { id: 'E', x: 84, y: 330, label: 'PE', colorHint: '#22c55e' },
-      { id: 'E1R', x: 255, y: 70, label: 'L1', colorHint: '#ef4444' },
-      { id: 'E1Y', x: 255, y: 112, label: 'L2', colorHint: '#facc15' },
-      { id: 'E1B', x: 255, y: 155, label: 'L3', colorHint: '#3b82f6' },
-      { id: 'E2N', x: 255, y: 274, label: 'N', colorHint: '#9ca3af' },
-      { id: 'E2E', x: 255, y: 330, label: 'PE', colorHint: '#22c55e' }
+    "terminals": [
+      {
+        "id": "R",
+        "x": 84,
+        "y": 105,
+        "label": "R",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "Y",
+        "x": 84,
+        "y": 162,
+        "label": "Y",
+        "colorHint": "#facc15"
+      },
+      {
+        "id": "B",
+        "x": 84,
+        "y": 218,
+        "label": "B",
+        "colorHint": "#3b82f6"
+      },
+      {
+        "id": "N",
+        "x": 84,
+        "y": 274,
+        "label": "N",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "E",
+        "x": 84,
+        "y": 330,
+        "label": "PE",
+        "colorHint": "#22c55e"
+      },
+      {
+        "id": "E1R",
+        "x": 255,
+        "y": 62,
+        "label": "L1",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "E1Y",
+        "x": 255,
+        "y": 95,
+        "label": "L2",
+        "colorHint": "#facc15"
+      },
+      {
+        "id": "E1B",
+        "x": 255,
+        "y": 128,
+        "label": "L3",
+        "colorHint": "#3b82f6"
+      },
+      {
+        "id": "E2N",
+        "x": 255,
+        "y": 320,
+        "label": "N",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "E2E",
+        "x": 255,
+        "y": 360,
+        "label": "PE",
+        "colorHint": "#22c55e"
+      },
+      {
+        "id": "E1N",
+        "x": 255,
+        "y": 162,
+        "label": "N",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "E1E",
+        "x": 255,
+        "y": 198,
+        "label": "PE",
+        "colorHint": "#22c55e"
+      },
+      {
+        "id": "E2L",
+        "x": 255,
+        "y": 282,
+        "label": "L",
+        "colorHint": "#ef4444"
+      }
     ],
-    required: [
-      { a: 'R', b: 'E1R', color: 'red' },
-      { a: 'Y', b: 'E1Y', color: 'yellow' },
-      { a: 'B', b: 'E1B', color: 'blue' },
-      { a: 'N', b: 'E2N', color: 'black' },
-      { a: 'E', b: 'E2E', color: 'green' }
+    "required": [
+      {
+        "a": "R",
+        "b": "E1R",
+        "color": "red"
+      },
+      {
+        "a": "Y",
+        "b": "E1Y",
+        "color": "yellow"
+      },
+      {
+        "a": "B",
+        "b": "E1B",
+        "color": "blue"
+      },
+      {
+        "a": "N",
+        "b": "E1N",
+        "color": "black"
+      },
+      {
+        "a": "E",
+        "b": "E1E",
+        "color": "green"
+      },
+      {
+        "a": "R",
+        "b": "E2L",
+        "color": "red"
+      },
+      {
+        "a": "N",
+        "b": "E2N",
+        "color": "black"
+      },
+      {
+        "a": "E",
+        "b": "E2E",
+        "color": "green"
+      }
     ],
-    forbidden: [['R', 'Y'], ['Y', 'B'], ['R', 'N'], ['R', 'E']],
-    winMsg: "⚡ Fast Charging Hub Live! 44kW total EV load bilkul balanced hai!"
+    "forbidden": [
+      [
+        "R",
+        "Y"
+      ],
+      [
+        "Y",
+        "B"
+      ],
+      [
+        "R",
+        "N"
+      ],
+      [
+        "R",
+        "E"
+      ]
+    ],
+    "winMsg": "⚡ Fast Charging Hub Live! EV-1 (22kW, 3-phase) aur EV-2 (7kW, single phase) charging ke liye ready!"
   },
 
   // Level 96: Data Center Online UPS + Maintenance Bypass (STS)
@@ -2688,76 +5494,487 @@ LEVELS.push(
 
   // Level 99: Grand Plant Main LV Panel (Trafo → ACB → R-Y-B Lamps + Voltmeter)
   {
-    title: "Level 99: Grand LV Panel — Trafo se ACB tak R-Y-B do, phir teeno Phase Lamps aur Voltmeter (R-Y) lagao!",
-    parts: [
-      { type: 'transformer', x: 10, y: 70, w: 74, h: 270, label: 'TRAFO LV' },
-      { type: 'db', x: 128, y: 70, w: 80, h: 270, label: 'ACB MAIN' },
-      { type: 'lamp', x: 280, y: 25, w: 105, h: 80, label: 'LAMP (R)' },
-      { type: 'lamp', x: 280, y: 120, w: 105, h: 80, label: 'LAMP (Y)' },
-      { type: 'lamp', x: 280, y: 215, w: 105, h: 80, label: 'LAMP (B)' },
-      { type: 'meter', x: 280, y: 310, w: 105, h: 80, label: 'VOLT (V)' }
+    "title": "Level 99: Grand LV Panel — Trafo se ACB tak R-Y-B-N do, phir teeno Phase Lamps (Phase + Neutral) aur Voltmeter (R-Y) lagao!",
+    "parts": [
+      {
+        "type": "transformer",
+        "x": 10,
+        "y": 70,
+        "w": 74,
+        "h": 270,
+        "label": "TRAFO LV"
+      },
+      {
+        "type": "db",
+        "x": 128,
+        "y": 70,
+        "w": 80,
+        "h": 270,
+        "label": "ACB MAIN"
+      },
+      {
+        "type": "lamp",
+        "x": 280,
+        "y": 25,
+        "w": 105,
+        "h": 80,
+        "label": "LAMP (R)"
+      },
+      {
+        "type": "lamp",
+        "x": 280,
+        "y": 120,
+        "w": 105,
+        "h": 80,
+        "label": "LAMP (Y)"
+      },
+      {
+        "type": "lamp",
+        "x": 280,
+        "y": 215,
+        "w": 105,
+        "h": 80,
+        "label": "LAMP (B)"
+      },
+      {
+        "type": "meter",
+        "x": 280,
+        "y": 310,
+        "w": 105,
+        "h": 80,
+        "label": "VOLT (V)"
+      }
     ],
-    terminals: [
-      { id: 'TR', x: 84, y: 120, label: 'R', colorHint: '#ef4444' },
-      { id: 'TY', x: 84, y: 205, label: 'Y', colorHint: '#facc15' },
-      { id: 'TB', x: 84, y: 290, label: 'B', colorHint: '#3b82f6' },
-      { id: 'AR', x: 128, y: 120, label: 'R', colorHint: '#ef4444' }, { id: 'OR', x: 208, y: 120, label: 'R', colorHint: '#ef4444' },
-      { id: 'AY', x: 128, y: 205, label: 'Y', colorHint: '#facc15' }, { id: 'OY', x: 208, y: 205, label: 'Y', colorHint: '#facc15' },
-      { id: 'AB', x: 128, y: 290, label: 'B', colorHint: '#3b82f6' }, { id: 'OB', x: 208, y: 290, label: 'B', colorHint: '#3b82f6' },
-      { id: 'LR', x: 280, y: 65, label: 'R', colorHint: '#ef4444' },
-      { id: 'LY', x: 280, y: 160, label: 'Y', colorHint: '#facc15' },
-      { id: 'LB', x: 280, y: 255, label: 'B', colorHint: '#3b82f6' },
-      { id: 'V1', x: 280, y: 335, label: 'R', colorHint: '#ef4444' },
-      { id: 'V2', x: 280, y: 370, label: 'Y', colorHint: '#facc15' }
+    "terminals": [
+      {
+        "id": "TR",
+        "x": 84,
+        "y": 120,
+        "label": "R",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "TY",
+        "x": 84,
+        "y": 205,
+        "label": "Y",
+        "colorHint": "#facc15"
+      },
+      {
+        "id": "TB",
+        "x": 84,
+        "y": 290,
+        "label": "B",
+        "colorHint": "#3b82f6"
+      },
+      {
+        "id": "AR",
+        "x": 128,
+        "y": 120,
+        "label": "R",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "OR",
+        "x": 208,
+        "y": 120,
+        "label": "R",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "AY",
+        "x": 128,
+        "y": 205,
+        "label": "Y",
+        "colorHint": "#facc15"
+      },
+      {
+        "id": "OY",
+        "x": 208,
+        "y": 205,
+        "label": "Y",
+        "colorHint": "#facc15"
+      },
+      {
+        "id": "AB",
+        "x": 128,
+        "y": 290,
+        "label": "B",
+        "colorHint": "#3b82f6"
+      },
+      {
+        "id": "OB",
+        "x": 208,
+        "y": 290,
+        "label": "B",
+        "colorHint": "#3b82f6"
+      },
+      {
+        "id": "LR",
+        "x": 280,
+        "y": 65,
+        "label": "R",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "LY",
+        "x": 280,
+        "y": 160,
+        "label": "Y",
+        "colorHint": "#facc15"
+      },
+      {
+        "id": "LB",
+        "x": 280,
+        "y": 255,
+        "label": "B",
+        "colorHint": "#3b82f6"
+      },
+      {
+        "id": "V1",
+        "x": 280,
+        "y": 335,
+        "label": "R",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "V2",
+        "x": 280,
+        "y": 370,
+        "label": "Y",
+        "colorHint": "#facc15"
+      },
+      {
+        "id": "TN",
+        "x": 84,
+        "y": 325,
+        "label": "N",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "AN",
+        "x": 128,
+        "y": 325,
+        "label": "N",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "ON",
+        "x": 208,
+        "y": 325,
+        "label": "N",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "NR",
+        "x": 385,
+        "y": 65,
+        "label": "N",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "NY",
+        "x": 385,
+        "y": 160,
+        "label": "N",
+        "colorHint": "#9ca3af"
+      },
+      {
+        "id": "NB",
+        "x": 385,
+        "y": 255,
+        "label": "N",
+        "colorHint": "#9ca3af"
+      }
     ],
-    required: [
-      { a: 'TR', b: 'AR', color: 'red' }, { a: 'OR', b: 'LR', color: 'red' },
-      { a: 'TY', b: 'AY', color: 'yellow' }, { a: 'OY', b: 'LY', color: 'yellow' },
-      { a: 'TB', b: 'AB', color: 'blue' }, { a: 'OB', b: 'LB', color: 'blue' },
-      { a: 'OR', b: 'V1', color: 'red' }, { a: 'OY', b: 'V2', color: 'yellow' }
+    "required": [
+      {
+        "a": "TR",
+        "b": "AR",
+        "color": "red"
+      },
+      {
+        "a": "TY",
+        "b": "AY",
+        "color": "yellow"
+      },
+      {
+        "a": "TB",
+        "b": "AB",
+        "color": "blue"
+      },
+      {
+        "a": "TN",
+        "b": "AN",
+        "color": "black"
+      },
+      {
+        "a": "OR",
+        "b": "LR",
+        "color": "red"
+      },
+      {
+        "a": "OY",
+        "b": "LY",
+        "color": "yellow"
+      },
+      {
+        "a": "OB",
+        "b": "LB",
+        "color": "blue"
+      },
+      {
+        "a": "ON",
+        "b": "NB",
+        "color": "black"
+      },
+      {
+        "a": "NB",
+        "b": "NY",
+        "color": "black"
+      },
+      {
+        "a": "NY",
+        "b": "NR",
+        "color": "black"
+      },
+      {
+        "a": "OR",
+        "b": "V1",
+        "color": "red"
+      },
+      {
+        "a": "OY",
+        "b": "V2",
+        "color": "yellow"
+      }
     ],
-    forbidden: [['AR', 'AY'], ['AY', 'AB'], ['V1', 'V2']],
-    winMsg: "🔥 Bas 1 Level door ho! Ab aakhiri Grand Boss Level 100 ki baari!"
+    "forbidden": [
+      [
+        "AR",
+        "AY"
+      ],
+      [
+        "AY",
+        "AB"
+      ],
+      [
+        "V1",
+        "V2"
+      ]
+    ],
+    "winMsg": "🔥 Bas 1 Level door ho! Ab aakhiri Grand Boss Level 100 ki baari!"
   },
 
   // Level 100: GRAND FINALE — Ultimate Automated Smart Substation
   {
-    title: "Level 100 (GRAND FINALE): Smart Substation — Trafo + Solar → ATS → PLC → VFD → Plant Motor + Earth!",
-    parts: [
-      { type: 'transformer', x: 8, y: 40, w: 66, h: 120, label: 'TRAFO' },
-      { type: 'solar', x: 8, y: 225, w: 66, h: 120, label: 'SOLAR' },
-      { type: 'ats', x: 112, y: 100, w: 72, h: 195, label: 'ATS' },
-      { type: 'plc', x: 222, y: 35, w: 72, h: 130, label: 'PLC' },
-      { type: 'vfd', x: 222, y: 225, w: 72, h: 130, label: 'VFD' },
-      { type: 'motor', x: 328, y: 115, w: 78, h: 175, label: 'PLANT' }
+    "title": "Level 100 (GRAND FINALE): Smart Substation — Trafo + Solar → ATS → PLC → VFD → Plant Motor + Earth!",
+    "parts": [
+      {
+        "type": "transformer",
+        "x": 8,
+        "y": 40,
+        "w": 66,
+        "h": 120,
+        "label": "TRAFO"
+      },
+      {
+        "type": "solar",
+        "x": 8,
+        "y": 225,
+        "w": 66,
+        "h": 120,
+        "label": "SOLAR"
+      },
+      {
+        "type": "ats",
+        "x": 112,
+        "y": 100,
+        "w": 72,
+        "h": 215,
+        "label": "ATS"
+      },
+      {
+        "type": "plc",
+        "x": 222,
+        "y": 35,
+        "w": 72,
+        "h": 130,
+        "label": "PLC"
+      },
+      {
+        "type": "vfd",
+        "x": 222,
+        "y": 225,
+        "w": 72,
+        "h": 130,
+        "label": "VFD"
+      },
+      {
+        "type": "motor",
+        "x": 328,
+        "y": 115,
+        "w": 78,
+        "h": 175,
+        "label": "PLANT"
+      }
     ],
-    terminals: [
-      { id: 'T1', x: 74, y: 100, label: 'R', colorHint: '#ef4444' },
-      { id: 'S1', x: 74, y: 285, label: 'Y', colorHint: '#facc15' },
-      { id: 'A1', x: 112, y: 145, label: 'A', colorHint: '#ef4444' },
-      { id: 'A2', x: 112, y: 245, label: 'B', colorHint: '#facc15' },
-      { id: 'AO', x: 184, y: 145, label: 'CTRL', colorHint: '#3b82f6' },
-      { id: 'AP', x: 184, y: 245, label: 'PWR', colorHint: '#ef4444' },
-      { id: 'PI', x: 222, y: 98, label: 'IN', colorHint: '#3b82f6' },
-      { id: 'PO', x: 294, y: 98, label: 'RUN', colorHint: '#22c55e' },
-      { id: 'VI', x: 222, y: 285, label: 'IN', colorHint: '#ef4444' },
-      { id: 'VO', x: 294, y: 285, label: 'OUT', colorHint: '#3b82f6' },
-      { id: 'M1', x: 328, y: 155, label: 'CMD', colorHint: '#22c55e' },
-      { id: 'M2', x: 328, y: 245, label: 'PWR', colorHint: '#3b82f6' },
-      { id: 'PE', x: 184, y: 290, label: 'PE', colorHint: '#22c55e' },
-      { id: 'ME', x: 328, y: 285, label: 'PE', colorHint: '#22c55e' }
+    "terminals": [
+      {
+        "id": "T1",
+        "x": 74,
+        "y": 100,
+        "label": "R",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "S1",
+        "x": 74,
+        "y": 285,
+        "label": "Y",
+        "colorHint": "#facc15"
+      },
+      {
+        "id": "A1",
+        "x": 112,
+        "y": 145,
+        "label": "A",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "A2",
+        "x": 112,
+        "y": 245,
+        "label": "B",
+        "colorHint": "#facc15"
+      },
+      {
+        "id": "AO",
+        "x": 184,
+        "y": 145,
+        "label": "CTRL",
+        "colorHint": "#3b82f6"
+      },
+      {
+        "id": "AP",
+        "x": 184,
+        "y": 245,
+        "label": "PWR",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "PI",
+        "x": 222,
+        "y": 98,
+        "label": "IN",
+        "colorHint": "#3b82f6"
+      },
+      {
+        "id": "PO",
+        "x": 294,
+        "y": 98,
+        "label": "RUN",
+        "colorHint": "#3b82f6"
+      },
+      {
+        "id": "VI",
+        "x": 222,
+        "y": 285,
+        "label": "IN",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "VO",
+        "x": 294,
+        "y": 285,
+        "label": "OUT",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "M1",
+        "x": 328,
+        "y": 155,
+        "label": "CMD",
+        "colorHint": "#3b82f6"
+      },
+      {
+        "id": "M2",
+        "x": 328,
+        "y": 245,
+        "label": "PWR",
+        "colorHint": "#ef4444"
+      },
+      {
+        "id": "PE",
+        "x": 184,
+        "y": 290,
+        "label": "PE",
+        "colorHint": "#22c55e"
+      },
+      {
+        "id": "ME",
+        "x": 328,
+        "y": 285,
+        "label": "PE",
+        "colorHint": "#22c55e"
+      }
     ],
-    required: [
-      { a: 'T1', b: 'A1', color: 'red' },
-      { a: 'S1', b: 'A2', color: 'yellow' },
-      { a: 'AO', b: 'PI', color: 'blue' },
-      { a: 'AP', b: 'VI', color: 'red' },
-      { a: 'PO', b: 'M1', color: 'green' },
-      { a: 'VO', b: 'M2', color: 'blue' },
-      { a: 'PE', b: 'ME', color: 'green' }
+    "required": [
+      {
+        "a": "T1",
+        "b": "A1",
+        "color": "red"
+      },
+      {
+        "a": "S1",
+        "b": "A2",
+        "color": "yellow"
+      },
+      {
+        "a": "AO",
+        "b": "PI",
+        "color": "blue"
+      },
+      {
+        "a": "AP",
+        "b": "VI",
+        "color": "red"
+      },
+      {
+        "a": "PO",
+        "b": "M1",
+        "color": "blue"
+      },
+      {
+        "a": "VO",
+        "b": "M2",
+        "color": "red"
+      },
+      {
+        "a": "PE",
+        "b": "ME",
+        "color": "green"
+      }
     ],
-    forbidden: [['A1', 'A2'], ['PI', 'VI'], ['AO', 'AP'], ['M1', 'M2']],
-    winMsg: "🏆 Level 100 poora! Ab asli site ke 25 naye mushkil kaam (101–125) ki baari!"
+    "forbidden": [
+      [
+        "A1",
+        "A2"
+      ],
+      [
+        "PI",
+        "VI"
+      ],
+      [
+        "AO",
+        "AP"
+      ],
+      [
+        "M1",
+        "M2"
+      ]
+    ],
+    "winMsg": "🏆 Level 100 poora! Ab asli site ke 25 naye mushkil kaam (101–125) ki baari!"
   }
 );
 

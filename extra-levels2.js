@@ -1274,7 +1274,8 @@ LEVELS.push(
         "y": 62,
         "w": 112,
         "h": 132,
-        "label": "PIR SENSOR"
+        "label": "PIR SENSOR",
+        "sub": "SENSOR"
       },
       {
         "type": "switch",

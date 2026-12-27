@@ -924,7 +924,7 @@
           cTxt.setAttribute('text-anchor', 'middle');
           cTxt.setAttribute('font-size', '7.5'); cTxt.setAttribute('font-weight', '700');
           cTxt.setAttribute('fill', '#d4d4d8');
-          cTxt.textContent = p.type === 'olr' ? 'OVERLOAD' : (p.type === 'timer' ? 'TIMER' : 'A1 / A2 COIL');
+          cTxt.textContent = p.sub ? p.sub : p.type === 'olr' ? 'OVERLOAD' : (p.type === 'timer' ? 'TIMER' : 'A1 / A2 COIL');
           g.appendChild(cTxt);
         }
 
@@ -1097,6 +1097,11 @@
     txt.textContent = t.label;
     g.appendChild(hitCircle);
     g.appendChild(circle);
+    // Do rang wala point (jaise Forward/Reverse motor U, V)
+    if (t.colorHint2) g.appendChild(svgEl('path', {
+      d: `M ${t.x} ${t.y - 9.5} A 9.5 9.5 0 0 1 ${t.x} ${t.y + 9.5}`,
+      fill: 'none', stroke: t.colorHint2, 'stroke-width': 2.5
+    }));
     g.appendChild(txt);
     g.addEventListener('click', e => onTerminalClick(nearestTerminal(e, t.id)));
     terminalsLayer.appendChild(g);
@@ -1328,8 +1333,8 @@ function jumpToLevel() {
 
     
     </script>
-  <script src="extra-levels.js?v=5"></script>
-  <script src="extra-levels2.js?v=2"></script>
+  <script src="extra-levels.js?v=6"></script>
+  <script src="extra-levels2.js?v=3"></script>
     <script src="rating.js"></script>
   <script>
     loadLevel(curLevel < LEVELS.length ? curLevel : 0);
