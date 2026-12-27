@@ -1146,7 +1146,7 @@ LEVELS.push(
         "x": 264,
         "y": 80,
         "label": "2",
-        "colorHint": "#facc15"
+        "colorHint": "#ef4444"
       },
       {
         "id": "Q1",
@@ -1160,7 +1160,7 @@ LEVELS.push(
         "x": 264,
         "y": 198,
         "label": "2",
-        "colorHint": "#facc15"
+        "colorHint": "#ef4444"
       },
       {
         "id": "TL",
@@ -1174,7 +1174,7 @@ LEVELS.push(
         "x": 152,
         "y": 353,
         "label": "S",
-        "colorHint": "#facc15"
+        "colorHint": "#ef4444"
       },
       {
         "id": "TN",
@@ -1224,12 +1224,12 @@ LEVELS.push(
       {
         "a": "P2",
         "b": "TS",
-        "color": "yellow"
+        "color": "red"
       },
       {
         "a": "Q2",
         "b": "TS",
-        "color": "yellow"
+        "color": "red"
       },
       {
         "a": "TO",
@@ -1643,14 +1643,14 @@ LEVELS.push(
         "x": 152,
         "y": 364,
         "label": "1",
-        "colorHint": "#facc15"
+        "colorHint": "#ef4444"
       },
       {
         "id": "T2",
         "x": 264,
         "y": 364,
         "label": "2",
-        "colorHint": "#facc15"
+        "colorHint": "#ef4444"
       },
       {
         "id": "A1",
@@ -1664,7 +1664,7 @@ LEVELS.push(
         "x": 326,
         "y": 150,
         "label": "A2",
-        "colorHint": "#facc15"
+        "colorHint": "#ef4444"
       },
       {
         "id": "B1",
@@ -1678,7 +1678,7 @@ LEVELS.push(
         "x": 326,
         "y": 342,
         "label": "B2",
-        "colorHint": "#facc15"
+        "colorHint": "#ef4444"
       }
     ],
     "required": [
@@ -1700,12 +1700,12 @@ LEVELS.push(
       {
         "a": "A2",
         "b": "T1",
-        "color": "yellow"
+        "color": "red"
       },
       {
         "a": "T2",
         "b": "B2",
-        "color": "yellow"
+        "color": "red"
       },
       {
         "a": "B1",
@@ -3027,7 +3027,7 @@ LEVELS.push(
         "x": 264,
         "y": 306,
         "label": "NC2",
-        "colorHint": "#facc15"
+        "colorHint": "#ef4444"
       },
       {
         "id": "J2",
@@ -3041,7 +3041,7 @@ LEVELS.push(
         "x": 152,
         "y": 462,
         "label": "13",
-        "colorHint": "#facc15"
+        "colorHint": "#ef4444"
       },
       {
         "id": "K4",
@@ -3089,7 +3089,7 @@ LEVELS.push(
       {
         "a": "H2",
         "b": "K3",
-        "color": "yellow"
+        "color": "red"
       },
       {
         "a": "K4",
@@ -3208,7 +3208,7 @@ LEVELS.push(
         "x": 264,
         "y": 304,
         "label": "2",
-        "colorHint": "#facc15"
+        "colorHint": "#ef4444"
       },
       {
         "id": "LL",
@@ -3229,7 +3229,7 @@ LEVELS.push(
         "x": 326,
         "y": 294,
         "label": "L",
-        "colorHint": "#facc15"
+        "colorHint": "#ef4444"
       },
       {
         "id": "HN",
@@ -3258,7 +3258,7 @@ LEVELS.push(
       {
         "a": "K2",
         "b": "HL",
-        "color": "yellow"
+        "color": "red"
       },
       {
         "a": "N",
@@ -3419,7 +3419,7 @@ LEVELS.push(
         "x": 152,
         "y": 434,
         "label": "3",
-        "colorHint": "#facc15"
+        "colorHint": "#ef4444"
       },
       {
         "id": "M4",
@@ -3433,7 +3433,7 @@ LEVELS.push(
         "x": 152,
         "y": 552,
         "label": "13",
-        "colorHint": "#facc15"
+        "colorHint": "#ef4444"
       },
       {
         "id": "K4",
@@ -3454,7 +3454,7 @@ LEVELS.push(
         "x": 412,
         "y": 124,
         "label": "24",
-        "colorHint": "#facc15"
+        "colorHint": "#ef4444"
       },
       {
         "id": "LA",
@@ -3519,12 +3519,12 @@ LEVELS.push(
       {
         "a": "U4",
         "b": "M3",
-        "color": "yellow"
+        "color": "red"
       },
       {
         "a": "U4",
         "b": "K3",
-        "color": "yellow"
+        "color": "red"
       },
       {
         "a": "M4",
@@ -3688,21 +3688,21 @@ LEVELS.push(
         "x": 264,
         "y": 353,
         "label": "4",
-        "colorHint": "#facc15"
+        "colorHint": "#ef4444"
       },
       {
         "id": "DL",
         "x": 152,
         "y": 490,
         "label": "1",
-        "colorHint": "#facc15"
+        "colorHint": "#ef4444"
       },
       {
         "id": "DM",
         "x": 264,
         "y": 490,
         "label": "2",
-        "colorHint": "#facc15"
+        "colorHint": "#ef4444"
       },
       {
         "id": "X1",
@@ -3737,21 +3737,21 @@ LEVELS.push(
         "x": 326,
         "y": 344,
         "label": "21",
-        "colorHint": "#facc15"
+        "colorHint": "#ef4444"
       },
       {
         "id": "Z2",
         "x": 412,
         "y": 344,
         "label": "22",
-        "colorHint": "#facc15"
+        "colorHint": "#ef4444"
       },
       {
         "id": "B",
         "x": 326,
         "y": 452,
         "label": "A1",
-        "colorHint": "#facc15"
+        "colorHint": "#ef4444"
       },
       {
         "id": "BN",
@@ -3790,17 +3790,17 @@ LEVELS.push(
       {
         "a": "D2",
         "b": "DL",
-        "color": "yellow"
+        "color": "red"
       },
       {
         "a": "DM",
         "b": "Z1",
-        "color": "yellow"
+        "color": "red"
       },
       {
         "a": "Z2",
         "b": "B",
-        "color": "yellow"
+        "color": "red"
       },
       {
         "a": "N",
@@ -4207,7 +4207,7 @@ LEVELS.push(
         "x": 264,
         "y": 158,
         "label": "2",
-        "colorHint": "#facc15"
+        "colorHint": "#ef4444"
       },
       {
         "id": "M1",
@@ -4228,7 +4228,7 @@ LEVELS.push(
         "x": 326,
         "y": 70,
         "label": "A1",
-        "colorHint": "#facc15"
+        "colorHint": "#ef4444"
       },
       {
         "id": "JN",
@@ -4280,7 +4280,7 @@ LEVELS.push(
       {
         "a": "J2",
         "b": "JA",
-        "color": "yellow"
+        "color": "red"
       },
       {
         "a": "M2",

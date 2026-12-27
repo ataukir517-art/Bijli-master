@@ -710,15 +710,15 @@ LEVELS.push(
       { id: 'DN1', x: 118, y: 215, label: 'N-I', colorHint: '#9ca3af' },
       { id: 'DN2', x: 196, y: 215, label: 'N-O', colorHint: '#9ca3af' },
       { id: 'ST1', x: 222, y: 155, label: 'IN', colorHint: '#ef4444' },
-      { id: 'ST2', x: 298, y: 155, label: 'OUT', colorHint: '#facc15' },
-      { id: 'AL', x: 320, y: 155, label: 'L', colorHint: '#facc15' },
+      { id: 'ST2', x: 298, y: 155, label: 'OUT', colorHint: '#ef4444' },
+      { id: 'AL', x: 320, y: 155, label: 'L', colorHint: '#ef4444' },
       { id: 'AN', x: 320, y: 215, label: 'N', colorHint: '#9ca3af' },
       { id: 'AE', x: 320, y: 285, label: 'E', colorHint: '#22c55e' }
     ],
     required: [
       { a: 'L', b: 'D1', color: 'red' },
       { a: 'D2', b: 'ST1', color: 'red' },
-      { a: 'ST2', b: 'AL', color: 'yellow' },
+      { a: 'ST2', b: 'AL', color: 'red' },
       { a: 'N', b: 'DN1', color: 'black' },
       { a: 'DN2', b: 'AN', color: 'black' },
       { a: 'E', b: 'AE', color: 'green' }
@@ -1051,15 +1051,15 @@ LEVELS.push(
       { id: 'N', x: 90, y: 215, label: 'N', colorHint: '#9ca3af' },
       { id: 'E', x: 90, y: 285, label: 'E', colorHint: '#22c55e' },
       { id: 'S1', x: 135, y: 100, label: 'IN', colorHint: '#ef4444' }, { id: 'S2', x: 215, y: 100, label: 'OUT', colorHint: '#ef4444' },
-      { id: 'F1', x: 135, y: 250, label: 'IN', colorHint: '#ef4444' }, { id: 'F2', x: 215, y: 250, label: 'OUT', colorHint: '#facc15' },
-      { id: 'PL', x: 280, y: 155, label: 'L', colorHint: '#facc15' },
+      { id: 'F1', x: 135, y: 250, label: 'IN', colorHint: '#ef4444' }, { id: 'F2', x: 215, y: 250, label: 'OUT', colorHint: '#ef4444' },
+      { id: 'PL', x: 280, y: 155, label: 'L', colorHint: '#ef4444' },
       { id: 'PN', x: 280, y: 215, label: 'N', colorHint: '#9ca3af' },
       { id: 'PE', x: 280, y: 275, label: 'E', colorHint: '#22c55e' }
     ],
     required: [
       { a: 'L', b: 'S1', color: 'red' },
       { a: 'S2', b: 'F1', color: 'red' },
-      { a: 'F2', b: 'PL', color: 'yellow' },
+      { a: 'F2', b: 'PL', color: 'red' },
       { a: 'N', b: 'PN', color: 'black' },
       { a: 'E', b: 'PE', color: 'green' }
     ],
@@ -1081,13 +1081,13 @@ LEVELS.push(
       { id: 'N', x: 88, y: 255, label: 'N', colorHint: '#9ca3af' },
       { id: 'SL', x: 125, y: 145, label: 'L', colorHint: '#ef4444' },
       { id: 'SN', x: 125, y: 205, label: 'N', colorHint: '#9ca3af' },
-      { id: 'SO', x: 203, y: 175, label: 'OUT', colorHint: '#facc15' },
-      { id: 'L1', x: 280, y: 80, label: 'L', colorHint: '#facc15' }, { id: 'N1', x: 280, y: 130, label: 'N', colorHint: '#9ca3af' },
-      { id: 'L2', x: 280, y: 255, label: 'L', colorHint: '#facc15' }, { id: 'N2', x: 280, y: 305, label: 'N', colorHint: '#9ca3af' }
+      { id: 'SO', x: 203, y: 175, label: 'OUT', colorHint: '#ef4444' },
+      { id: 'L1', x: 280, y: 80, label: 'L', colorHint: '#ef4444' }, { id: 'N1', x: 280, y: 130, label: 'N', colorHint: '#9ca3af' },
+      { id: 'L2', x: 280, y: 255, label: 'L', colorHint: '#ef4444' }, { id: 'N2', x: 280, y: 305, label: 'N', colorHint: '#9ca3af' }
     ],
     required: [
       { a: 'L', b: 'SL', color: 'red' }, { a: 'N', b: 'SN', color: 'black' },
-      { a: 'SO', b: 'L1', color: 'yellow' }, { a: 'L1', b: 'L2', color: 'yellow' },
+      { a: 'SO', b: 'L1', color: 'red' }, { a: 'L1', b: 'L2', color: 'red' },
       { a: 'N', b: 'N1', color: 'black' }, { a: 'N1', b: 'N2', color: 'black' }
     ],
     forbidden: [['L', 'N'], ['L1', 'N1'], ['L2', 'N2']],
@@ -1434,7 +1434,7 @@ LEVELS.push(
     ],
     terminals: [
       { id: 'P', x: 60, y: 250, label: 'L', colorHint: '#ef4444' },
-      { id: 'L', x: 20, y: 95, label: 'L', colorHint: '#ef4444' },
+      { id: 'L', x: 20, y: 95, label: '1', colorHint: '#ef4444' },
       { id: 'NC2', x: 94, y: 95, label: '2', colorHint: '#ef4444' },
       { id: 'NO1', x: 145, y: 95, label: '3', colorHint: '#ef4444' },
       { id: 'NO2', x: 219, y: 95, label: '4', colorHint: '#ef4444' },
@@ -1493,13 +1493,13 @@ LEVELS.push(
       { id: 'L', x: 82, y: 150, label: 'L', colorHint: '#ef4444' },
       { id: 'N', x: 82, y: 260, label: 'N', colorHint: '#9ca3af' },
       { id: 'C97', x: 130, y: 215, label: '97', colorHint: '#ef4444' },
-      { id: 'C98', x: 222, y: 215, label: '98', colorHint: '#facc15' },
-      { id: 'LL', x: 280, y: 175, label: 'L', colorHint: '#facc15' },
+      { id: 'C98', x: 222, y: 215, label: '98', colorHint: '#ef4444' },
+      { id: 'LL', x: 280, y: 175, label: 'L', colorHint: '#ef4444' },
       { id: 'LN', x: 280, y: 245, label: 'N', colorHint: '#9ca3af' }
     ],
     required: [
       { a: 'L', b: 'C97', color: 'red' },
-      { a: 'C98', b: 'LL', color: 'yellow' },
+      { a: 'C98', b: 'LL', color: 'red' },
       { a: 'N', b: 'LN', color: 'black' }
     ],
     forbidden: [['L', 'N'], ['LL', 'LN'], ['C97', 'N']],
@@ -1667,18 +1667,18 @@ LEVELS.push(
     terminals: [
       { id: 'P', x: 130, y: 372, label: 'L', colorHint: '#ef4444' },
       { id: 'CM', x: 18, y: 172, label: 'COM', colorHint: '#ef4444' },
-      { id: 'AU', x: 98, y: 125, label: 'AUTO', colorHint: '#facc15' },
-      { id: 'MN', x: 98, y: 220, label: 'MAN', colorHint: '#3b82f6' },
-      { id: 'T1', x: 145, y: 95, label: 'IN', colorHint: '#facc15' }, { id: 'T2', x: 235, y: 95, label: 'OUT', colorHint: '#ef4444' },
-      { id: 'B1', x: 145, y: 242, label: 'IN', colorHint: '#3b82f6' }, { id: 'B2', x: 235, y: 242, label: 'OUT', colorHint: '#ef4444' },
+      { id: 'AU', x: 98, y: 125, label: 'AUTO', colorHint: '#ef4444' },
+      { id: 'MN', x: 98, y: 220, label: 'MAN', colorHint: '#ef4444' },
+      { id: 'T1', x: 145, y: 95, label: 'IN', colorHint: '#ef4444' }, { id: 'T2', x: 235, y: 95, label: 'OUT', colorHint: '#ef4444' },
+      { id: 'B1', x: 145, y: 242, label: 'IN', colorHint: '#ef4444' }, { id: 'B2', x: 235, y: 242, label: 'OUT', colorHint: '#ef4444' },
       { id: 'A1', x: 280, y: 165, label: 'A1', colorHint: '#ef4444' },
       { id: 'A2', x: 280, y: 255, label: 'A2', colorHint: '#9ca3af' },
       { id: 'N', x: 58, y: 315, label: 'N', colorHint: '#9ca3af' }
     ],
     required: [
       { a: 'P', b: 'CM', color: 'red' },
-      { a: 'AU', b: 'T1', color: 'yellow' }, { a: 'T2', b: 'A1', color: 'red' },
-      { a: 'MN', b: 'B1', color: 'blue' }, { a: 'B2', b: 'A1', color: 'red' },
+      { a: 'AU', b: 'T1', color: 'red' }, { a: 'T2', b: 'A1', color: 'red' },
+      { a: 'MN', b: 'B1', color: 'red' }, { a: 'B2', b: 'A1', color: 'red' },
       { a: 'N', b: 'A2', color: 'black' }
     ],
     forbidden: [['P', 'N'], ['AU', 'MN'], ['A1', 'A2'], ['AU', 'N']],
@@ -1687,7 +1687,7 @@ LEVELS.push(
 
   // Level 66: Forward/Reverse Phase Swap (Power Wiring)
   {
-    title: "Level 66: Forward/Reverse — Motor ulta ghumane ke liye Reverse side mein R aur Y phase swap karo!",
+    title: "Level 66: Forward/Reverse — Motor ulta ghumane ke liye Reverse side mein R aur Y phase swap karo! (Safed motor point par wire ka colour aane wale phase ka rakho)",
     parts: [
       { type: 'contactor', x: 18, y: 40, w: 96, h: 155, label: 'FWD KM1' },
       { type: 'contactor', x: 18, y: 225, w: 96, h: 155, label: 'REV KM2' },
@@ -1700,9 +1700,9 @@ LEVELS.push(
       { id: 'RR', x: 114, y: 260, label: 'R', colorHint: '#ef4444' },
       { id: 'RY', x: 114, y: 302, label: 'Y', colorHint: '#facc15' },
       { id: 'RB', x: 114, y: 345, label: 'B', colorHint: '#3b82f6' },
-      { id: 'U', x: 270, y: 145, label: 'U', colorHint: '#ef4444' },
-      { id: 'V', x: 270, y: 205, label: 'V', colorHint: '#facc15' },
-      { id: 'W', x: 270, y: 265, label: 'W', colorHint: '#3b82f6' }
+      { id: 'U', x: 270, y: 145, label: 'U', colorHint: '#f4f4f5' },
+      { id: 'V', x: 270, y: 205, label: 'V', colorHint: '#f4f4f5' },
+      { id: 'W', x: 270, y: 265, label: 'W', colorHint: '#f4f4f5' }
     ],
     required: [
       { a: 'FR', b: 'U', color: 'red' }, { a: 'FY', b: 'V', color: 'yellow' }, { a: 'FB', b: 'W', color: 'blue' },
@@ -1728,17 +1728,17 @@ LEVELS.push(
       { id: 'A2R', x: 295, y: 330, label: 'A2', colorHint: '#9ca3af' },
       { id: 'N', x: 260, y: 205, label: 'N', colorHint: '#9ca3af' },
       { id: 'FB', x: 82, y: 102, label: 'OUT', colorHint: '#ef4444' },
-      { id: 'RB', x: 82, y: 297, label: 'OUT', colorHint: '#facc15' },
-      { id: 'K1I', x: 140, y: 110, label: 'NC1', colorHint: '#facc15' }, { id: 'K1O', x: 236, y: 110, label: 'NC2', colorHint: '#facc15' },
+      { id: 'RB', x: 82, y: 297, label: 'OUT', colorHint: '#ef4444' },
+      { id: 'K1I', x: 140, y: 110, label: 'NC1', colorHint: '#ef4444' }, { id: 'K1O', x: 236, y: 110, label: 'NC2', colorHint: '#ef4444' },
       { id: 'K2I', x: 140, y: 295, label: 'NC1', colorHint: '#ef4444' }, { id: 'K2O', x: 236, y: 295, label: 'NC2', colorHint: '#ef4444' },
       { id: 'A1F', x: 295, y: 110, label: 'A1', colorHint: '#ef4444' },
-      { id: 'A1R', x: 295, y: 295, label: 'A1', colorHint: '#facc15' }
+      { id: 'A1R', x: 295, y: 295, label: 'A1', colorHint: '#ef4444' }
     ],
     required: [
       { a: 'N', b: 'A2F', color: 'black' },
       { a: 'A2F', b: 'A2R', color: 'black' },
       { a: 'FB', b: 'K2I', color: 'red' }, { a: 'K2O', b: 'A1F', color: 'red' },
-      { a: 'RB', b: 'K1I', color: 'yellow' }, { a: 'K1O', b: 'A1R', color: 'yellow' }
+      { a: 'RB', b: 'K1I', color: 'red' }, { a: 'K1O', b: 'A1R', color: 'red' }
     ],
     forbidden: [['A1F', 'A1R'], ['FB', 'A1R'], ['RB', 'A1F']],
     winMsg: "✅ Zero Short-Circuit! Electrical Interlocking se dono contactor ek saath kabhi ON nahi honge!"
@@ -1758,13 +1758,13 @@ LEVELS.push(
       { id: 'TA1', x: 125, y: 120, label: 'A1', colorHint: '#ef4444' },
       { id: 'TA2', x: 125, y: 270, label: 'A2', colorHint: '#9ca3af' },
       { id: 'T15', x: 221, y: 140, label: '15', colorHint: '#ef4444' },
-      { id: 'T18', x: 221, y: 220, label: '18', colorHint: '#facc15' },
-      { id: 'A1', x: 278, y: 165, label: 'A1', colorHint: '#facc15' },
+      { id: 'T18', x: 221, y: 220, label: '18', colorHint: '#ef4444' },
+      { id: 'A1', x: 278, y: 165, label: 'A1', colorHint: '#ef4444' },
       { id: 'A2', x: 278, y: 255, label: 'A2', colorHint: '#9ca3af' }
     ],
     required: [
       { a: 'L', b: 'TA1', color: 'red' }, { a: 'N', b: 'TA2', color: 'black' },
-      { a: 'L', b: 'T15', color: 'red' }, { a: 'T18', b: 'A1', color: 'yellow' },
+      { a: 'L', b: 'T15', color: 'red' }, { a: 'T18', b: 'A1', color: 'red' },
       { a: 'N', b: 'A2', color: 'black' }
     ],
     forbidden: [['L', 'N'], ['TA1', 'TA2'], ['A1', 'A2']],
@@ -1785,13 +1785,13 @@ LEVELS.push(
       { id: 'TA1', x: 130, y: 130, label: 'A1', colorHint: '#ef4444' },
       { id: 'TA2', x: 130, y: 265, label: 'A2', colorHint: '#9ca3af' },
       { id: 'T15', x: 224, y: 150, label: '15', colorHint: '#ef4444' },
-      { id: 'T18', x: 224, y: 225, label: '18', colorHint: '#3b82f6' },
-      { id: 'FL', x: 280, y: 170, label: 'L', colorHint: '#3b82f6' },
+      { id: 'T18', x: 224, y: 225, label: '18', colorHint: '#ef4444' },
+      { id: 'FL', x: 280, y: 170, label: 'L', colorHint: '#ef4444' },
       { id: 'FN', x: 280, y: 245, label: 'N', colorHint: '#9ca3af' }
     ],
     required: [
       { a: 'L', b: 'TA1', color: 'red' }, { a: 'N', b: 'TA2', color: 'black' },
-      { a: 'L', b: 'T15', color: 'red' }, { a: 'T18', b: 'FL', color: 'blue' },
+      { a: 'L', b: 'T15', color: 'red' }, { a: 'T18', b: 'FL', color: 'red' },
       { a: 'N', b: 'FN', color: 'black' }
     ],
     forbidden: [['L', 'N'], ['FL', 'FN'], ['TA1', 'TA2']],
@@ -1812,13 +1812,13 @@ LEVELS.push(
       { id: 'A1', x: 118, y: 105, label: 'A1', colorHint: '#ef4444' },
       { id: 'A2', x: 118, y: 290, label: 'A2', colorHint: '#9ca3af' },
       { id: 'K13', x: 214, y: 145, label: '13', colorHint: '#ef4444' },
-      { id: 'K14', x: 214, y: 225, label: '14', colorHint: '#facc15' },
-      { id: 'B1', x: 275, y: 165, label: 'A1', colorHint: '#facc15' },
+      { id: 'K14', x: 214, y: 225, label: '14', colorHint: '#ef4444' },
+      { id: 'B1', x: 275, y: 165, label: 'A1', colorHint: '#ef4444' },
       { id: 'B2', x: 275, y: 255, label: 'A2', colorHint: '#9ca3af' }
     ],
     required: [
       { a: 'L', b: 'A1', color: 'red' }, { a: 'N', b: 'A2', color: 'black' },
-      { a: 'L', b: 'K13', color: 'red' }, { a: 'K14', b: 'B1', color: 'yellow' },
+      { a: 'L', b: 'K13', color: 'red' }, { a: 'K14', b: 'B1', color: 'red' },
       { a: 'N', b: 'B2', color: 'black' }
     ],
     forbidden: [['L', 'N'], ['A1', 'A2'], ['B1', 'B2']],
@@ -1833,19 +1833,19 @@ LEVELS.push(
       { type: 'motor', x: 255, y: 70, w: 135, h: 270, label: '3~ WINDING' }
     ],
     terminals: [
-      { id: 'S1', x: 114, y: 120, label: 'T1', colorHint: '#ef4444' },
-      { id: 'S2', x: 114, y: 205, label: 'T2', colorHint: '#facc15' },
-      { id: 'S3', x: 114, y: 290, label: 'T3', colorHint: '#3b82f6' },
-      { id: 'U2', x: 255, y: 120, label: 'U2', colorHint: '#ef4444' },
-      { id: 'V2', x: 255, y: 205, label: 'V2', colorHint: '#facc15' },
-      { id: 'W2', x: 255, y: 290, label: 'W2', colorHint: '#3b82f6' }
+      { id: 'S1', x: 114, y: 120, label: 'T1', colorHint: '#9ca3af' },
+      { id: 'S2', x: 114, y: 205, label: 'T2', colorHint: '#9ca3af' },
+      { id: 'S3', x: 114, y: 290, label: 'T3', colorHint: '#9ca3af' },
+      { id: 'U2', x: 255, y: 120, label: 'U2', colorHint: '#9ca3af' },
+      { id: 'V2', x: 255, y: 205, label: 'V2', colorHint: '#9ca3af' },
+      { id: 'W2', x: 255, y: 290, label: 'W2', colorHint: '#9ca3af' }
     ],
     required: [
-      { a: 'S1', b: 'S2', color: 'yellow' },
-      { a: 'S2', b: 'S3', color: 'yellow' },
-      { a: 'S1', b: 'U2', color: 'red' },
-      { a: 'S2', b: 'V2', color: 'yellow' },
-      { a: 'S3', b: 'W2', color: 'blue' }
+      { a: 'S1', b: 'S2', color: 'black' },
+      { a: 'S2', b: 'S3', color: 'black' },
+      { a: 'S1', b: 'U2', color: 'black' },
+      { a: 'S2', b: 'V2', color: 'black' },
+      { a: 'S3', b: 'W2', color: 'black' }
     ],
     forbidden: [],
     winMsg: "✅ Perfect Star Point! U2-V2-W2 short hote hi low starting current Star mode ready!"
@@ -1861,19 +1861,19 @@ LEVELS.push(
     ],
     terminals: [
       { id: 'C15', x: 123, y: 135, label: '15 (COM)', colorHint: '#ef4444' },
-      { id: 'NC16', x: 123, y: 200, label: '16 (NC)', colorHint: '#facc15' },
-      { id: 'NO18', x: 123, y: 270, label: '18 (NO)', colorHint: '#3b82f6' },
+      { id: 'NC16', x: 123, y: 200, label: '16 (NC)', colorHint: '#ef4444' },
+      { id: 'NO18', x: 123, y: 270, label: '18 (NO)', colorHint: '#ef4444' },
       { id: 'L', x: 18, y: 135, label: 'L', colorHint: '#ef4444' },
-      { id: 'SA1', x: 265, y: 95, label: 'A1', colorHint: '#facc15' },
+      { id: 'SA1', x: 265, y: 95, label: 'A1', colorHint: '#ef4444' },
       { id: 'SA2', x: 265, y: 145, label: 'A2', colorHint: '#9ca3af' },
-      { id: 'DA1', x: 265, y: 275, label: 'A1', colorHint: '#3b82f6' },
+      { id: 'DA1', x: 265, y: 275, label: 'A1', colorHint: '#ef4444' },
       { id: 'DA2', x: 265, y: 325, label: 'A2', colorHint: '#9ca3af' },
       { id: 'N', x: 60, y: 355, label: 'N', colorHint: '#9ca3af' }
     ],
     required: [
       { a: 'L', b: 'C15', color: 'red' },
-      { a: 'NC16', b: 'SA1', color: 'yellow' },
-      { a: 'NO18', b: 'DA1', color: 'blue' },
+      { a: 'NC16', b: 'SA1', color: 'red' },
+      { a: 'NO18', b: 'DA1', color: 'red' },
       { a: 'N', b: 'SA2', color: 'black' },
       { a: 'N', b: 'DA2', color: 'black' }
     ],
@@ -1895,18 +1895,18 @@ LEVELS.push(
       { id: 'A2S', x: 292, y: 145, label: 'A2', colorHint: '#9ca3af' },
       { id: 'A2D', x: 292, y: 335, label: 'A2', colorHint: '#9ca3af' },
       { id: 'N', x: 262, y: 205, label: 'N', colorHint: '#9ca3af' },
-      { id: 'T16', x: 86, y: 145, label: '16', colorHint: '#facc15' },
-      { id: 'T18', x: 86, y: 265, label: '18', colorHint: '#3b82f6' },
-      { id: 'DNC1', x: 140, y: 105, label: 'NC1', colorHint: '#facc15' }, { id: 'DNC2', x: 234, y: 105, label: 'NC2', colorHint: '#facc15' },
-      { id: 'SNC1', x: 140, y: 295, label: 'NC1', colorHint: '#3b82f6' }, { id: 'SNC2', x: 234, y: 295, label: 'NC2', colorHint: '#3b82f6' },
-      { id: 'SA1', x: 292, y: 105, label: 'A1', colorHint: '#facc15' },
-      { id: 'DA1', x: 292, y: 295, label: 'A1', colorHint: '#3b82f6' }
+      { id: 'T16', x: 86, y: 145, label: '16', colorHint: '#ef4444' },
+      { id: 'T18', x: 86, y: 265, label: '18', colorHint: '#ef4444' },
+      { id: 'DNC1', x: 140, y: 105, label: 'NC1', colorHint: '#ef4444' }, { id: 'DNC2', x: 234, y: 105, label: 'NC2', colorHint: '#ef4444' },
+      { id: 'SNC1', x: 140, y: 295, label: 'NC1', colorHint: '#ef4444' }, { id: 'SNC2', x: 234, y: 295, label: 'NC2', colorHint: '#ef4444' },
+      { id: 'SA1', x: 292, y: 105, label: 'A1', colorHint: '#ef4444' },
+      { id: 'DA1', x: 292, y: 295, label: 'A1', colorHint: '#ef4444' }
     ],
     required: [
       { a: 'N', b: 'A2S', color: 'black' },
       { a: 'A2S', b: 'A2D', color: 'black' },
-      { a: 'T16', b: 'DNC1', color: 'yellow' }, { a: 'DNC2', b: 'SA1', color: 'yellow' },
-      { a: 'T18', b: 'SNC1', color: 'blue' }, { a: 'SNC2', b: 'DA1', color: 'blue' }
+      { a: 'T16', b: 'DNC1', color: 'red' }, { a: 'DNC2', b: 'SA1', color: 'red' },
+      { a: 'T18', b: 'SNC1', color: 'red' }, { a: 'SNC2', b: 'DA1', color: 'red' }
     ],
     forbidden: [['SA1', 'DA1'], ['T16', 'DA1'], ['T18', 'SA1']],
     winMsg: "✅ Zero Blast Guarantee! Star aur Delta dono kabhi ek saath short nahi honge!"
@@ -1923,18 +1923,18 @@ LEVELS.push(
     terminals: [
       { id: 'P', x: 190, y: 60, label: 'L', colorHint: '#ef4444' },
       { id: 'K13', x: 130, y: 115, label: '13', colorHint: '#ef4444' },
-      { id: 'K14', x: 130, y: 165, label: '14', colorHint: '#22c55e' },
+      { id: 'K14', x: 130, y: 165, label: '14', colorHint: '#ef4444' },
       { id: 'K21', x: 130, y: 240, label: '21', colorHint: '#ef4444' },
-      { id: 'K22', x: 130, y: 290, label: '22', colorHint: '#facc15' },
-      { id: 'GL', x: 270, y: 90, label: 'L', colorHint: '#22c55e' }, { id: 'GN', x: 270, y: 140, label: 'N', colorHint: '#9ca3af' },
-      { id: 'RL', x: 270, y: 270, label: 'L', colorHint: '#facc15' }, { id: 'RN', x: 270, y: 320, label: 'N', colorHint: '#9ca3af' },
+      { id: 'K22', x: 130, y: 290, label: '22', colorHint: '#ef4444' },
+      { id: 'GL', x: 270, y: 90, label: 'L', colorHint: '#ef4444' }, { id: 'GN', x: 270, y: 140, label: 'N', colorHint: '#9ca3af' },
+      { id: 'RL', x: 270, y: 270, label: 'L', colorHint: '#ef4444' }, { id: 'RN', x: 270, y: 320, label: 'N', colorHint: '#9ca3af' },
       { id: 'N', x: 60, y: 355, label: 'N', colorHint: '#9ca3af' }
     ],
     required: [
       { a: 'P', b: 'K13', color: 'red' },
       { a: 'P', b: 'K21', color: 'red' },
-      { a: 'K14', b: 'GL', color: 'green' },
-      { a: 'K22', b: 'RL', color: 'yellow' },
+      { a: 'K14', b: 'GL', color: 'red' },
+      { a: 'K22', b: 'RL', color: 'red' },
       { a: 'N', b: 'GN', color: 'black' },
       { a: 'N', b: 'RN', color: 'black' }
     ],
@@ -1954,13 +1954,13 @@ LEVELS.push(
       { id: 'L', x: 80, y: 150, label: 'L', colorHint: '#ef4444' },
       { id: 'N', x: 80, y: 260, label: 'N', colorHint: '#9ca3af' },
       { id: 'F1', x: 125, y: 140, label: 'COM', colorHint: '#ef4444' },
-      { id: 'F2', x: 217, y: 140, label: 'NO', colorHint: '#facc15' },
-      { id: 'A1', x: 275, y: 165, label: 'A1', colorHint: '#facc15' },
+      { id: 'F2', x: 217, y: 140, label: 'NO', colorHint: '#ef4444' },
+      { id: 'A1', x: 275, y: 165, label: 'A1', colorHint: '#ef4444' },
       { id: 'A2', x: 275, y: 255, label: 'A2', colorHint: '#9ca3af' }
     ],
     required: [
       { a: 'L', b: 'F1', color: 'red' },
-      { a: 'F2', b: 'A1', color: 'yellow' },
+      { a: 'F2', b: 'A1', color: 'red' },
       { a: 'N', b: 'A2', color: 'black' }
     ],
     forbidden: [['L', 'N'], ['A1', 'A2'], ['F1', 'N']],
@@ -1979,13 +1979,13 @@ LEVELS.push(
       { id: 'L', x: 80, y: 150, label: 'L', colorHint: '#ef4444' },
       { id: 'N', x: 80, y: 260, label: 'N', colorHint: '#9ca3af' },
       { id: 'P1', x: 125, y: 140, label: '1', colorHint: '#ef4444' },
-      { id: 'P2', x: 217, y: 140, label: '2', colorHint: '#3b82f6' },
-      { id: 'A1', x: 275, y: 165, label: 'A1', colorHint: '#3b82f6' },
+      { id: 'P2', x: 217, y: 140, label: '2', colorHint: '#ef4444' },
+      { id: 'A1', x: 275, y: 165, label: 'A1', colorHint: '#ef4444' },
       { id: 'A2', x: 275, y: 255, label: 'A2', colorHint: '#9ca3af' }
     ],
     required: [
       { a: 'L', b: 'P1', color: 'red' },
-      { a: 'P2', b: 'A1', color: 'blue' },
+      { a: 'P2', b: 'A1', color: 'red' },
       { a: 'N', b: 'A2', color: 'black' }
     ],
     forbidden: [['L', 'N'], ['A1', 'A2'], ['P1', 'N']],
@@ -1994,7 +1994,7 @@ LEVELS.push(
 
   // Level 77: 2-Pump Duty / Standby Panel
   {
-    title: "Level 77: Duty/Standby — Selector Switch se Pump 1 (Y) ya Pump 2 (B) ko chalane ki wiring karo.",
+    title: "Level 77: Duty/Standby — Selector Switch se Pump 1 ya Pump 2 ko chalane ki wiring karo.",
     parts: [
       { type: 'switch', x: 20, y: 110, w: 85, h: 185, label: 'P1 / P2' },
       { type: 'contactor', x: 265, y: 45, w: 120, h: 135, label: 'PUMP 1' },
@@ -2003,18 +2003,18 @@ LEVELS.push(
     terminals: [
       { id: 'P', x: 60, y: 60, label: 'L', colorHint: '#ef4444' },
       { id: 'L', x: 20, y: 200, label: 'L', colorHint: '#ef4444' },
-      { id: 'O1', x: 105, y: 155, label: 'P1', colorHint: '#facc15' },
-      { id: 'O2', x: 105, y: 245, label: 'P2', colorHint: '#3b82f6' },
-      { id: 'A1', x: 265, y: 95, label: 'A1', colorHint: '#facc15' },
+      { id: 'O1', x: 105, y: 155, label: 'P1', colorHint: '#ef4444' },
+      { id: 'O2', x: 105, y: 245, label: 'P2', colorHint: '#ef4444' },
+      { id: 'A1', x: 265, y: 95, label: 'A1', colorHint: '#ef4444' },
       { id: 'A2', x: 265, y: 145, label: 'A2', colorHint: '#9ca3af' },
-      { id: 'B1', x: 265, y: 275, label: 'A1', colorHint: '#3b82f6' },
+      { id: 'B1', x: 265, y: 275, label: 'A1', colorHint: '#ef4444' },
       { id: 'B2', x: 265, y: 325, label: 'A2', colorHint: '#9ca3af' },
       { id: 'N', x: 60, y: 350, label: 'N', colorHint: '#9ca3af' }
     ],
     required: [
       { a: 'P', b: 'L', color: 'red' },
-      { a: 'O1', b: 'A1', color: 'yellow' },
-      { a: 'O2', b: 'B1', color: 'blue' },
+      { a: 'O1', b: 'A1', color: 'red' },
+      { a: 'O2', b: 'B1', color: 'red' },
       { a: 'N', b: 'A2', color: 'black' },
       { a: 'N', b: 'B2', color: 'black' }
     ],
@@ -2034,20 +2034,20 @@ LEVELS.push(
       { id: 'A2', x: 282, y: 240, label: 'A2', colorHint: '#9ca3af' },
       { id: 'N', x: 262, y: 375, label: 'N', colorHint: '#9ca3af' },
       { id: 'R', x: 78, y: 115, label: 'R', colorHint: '#ef4444' },
-      { id: 'Y', x: 78, y: 185, label: 'Y', colorHint: '#facc15' },
-      { id: 'B', x: 78, y: 255, label: 'B', colorHint: '#3b82f6' },
+      { id: 'Y', x: 78, y: 185, label: 'Y', colorHint: '#ef4444' },
+      { id: 'B', x: 78, y: 255, label: 'B', colorHint: '#ef4444' },
       { id: 'PR', x: 132, y: 115, label: 'R', colorHint: '#ef4444' },
-      { id: 'PY', x: 132, y: 185, label: 'Y', colorHint: '#facc15' },
-      { id: 'PB', x: 132, y: 255, label: 'B', colorHint: '#3b82f6' },
-      { id: 'NO', x: 224, y: 170, label: 'NO', colorHint: '#facc15' },
-      { id: 'A1', x: 282, y: 170, label: 'A1', colorHint: '#facc15' }
+      { id: 'PY', x: 132, y: 185, label: 'Y', colorHint: '#ef4444' },
+      { id: 'PB', x: 132, y: 255, label: 'B', colorHint: '#ef4444' },
+      { id: 'NO', x: 224, y: 170, label: 'NO', colorHint: '#ef4444' },
+      { id: 'A1', x: 282, y: 170, label: 'A1', colorHint: '#ef4444' }
     ],
     required: [
       { a: 'N', b: 'A2', color: 'black' },
       { a: 'R', b: 'PR', color: 'red' },
-      { a: 'Y', b: 'PY', color: 'yellow' },
-      { a: 'B', b: 'PB', color: 'blue' },
-      { a: 'NO', b: 'A1', color: 'yellow' }
+      { a: 'Y', b: 'PY', color: 'red' },
+      { a: 'B', b: 'PB', color: 'red' },
+      { a: 'NO', b: 'A1', color: 'red' }
     ],
     forbidden: [['R', 'Y'], ['Y', 'B'], ['PR', 'PY']],
     winMsg: "✅ Motor Safe! Ek bhi phase gayab hua toh SPP Relay turant motor bacha lega!"
@@ -2097,10 +2097,10 @@ LEVELS.push(
       { id: 'O96', x: 86, y: 150, label: '96', colorHint: '#ef4444' },
       { id: 'TA1', x: 132, y: 100, label: 'A1', colorHint: '#ef4444' },
       { id: 'MA1', x: 132, y: 280, label: 'A1', colorHint: '#ef4444' },
-      { id: 'T16', x: 220, y: 75, label: '16', colorHint: '#facc15' },
-      { id: 'T18', x: 220, y: 130, label: '18', colorHint: '#3b82f6' },
-      { id: 'SA1', x: 280, y: 100, label: 'A1', colorHint: '#facc15' },
-      { id: 'DA1', x: 280, y: 280, label: 'A1', colorHint: '#3b82f6' }
+      { id: 'T16', x: 220, y: 75, label: '16', colorHint: '#ef4444' },
+      { id: 'T18', x: 220, y: 130, label: '18', colorHint: '#ef4444' },
+      { id: 'SA1', x: 280, y: 100, label: 'A1', colorHint: '#ef4444' },
+      { id: 'DA1', x: 280, y: 280, label: 'A1', colorHint: '#ef4444' }
     ],
     required: [
       { a: 'N', b: 'TA2', color: 'black' },
@@ -2109,8 +2109,8 @@ LEVELS.push(
       { a: 'SA2', b: 'DA2', color: 'black' },
       { a: 'O96', b: 'TA1', color: 'red' },
       { a: 'O96', b: 'MA1', color: 'red' },
-      { a: 'T16', b: 'SA1', color: 'yellow' },
-      { a: 'T18', b: 'DA1', color: 'blue' }
+      { a: 'T16', b: 'SA1', color: 'red' },
+      { a: 'T18', b: 'DA1', color: 'red' }
     ],
     forbidden: [['SA1', 'DA1'], ['T16', 'DA1'], ['T18', 'SA1']],
     winMsg: "🏆👑 CONGRATULATIONS! Phase 2 (Level 80) poora hua! Ab VFD, PLC, Transformer, Solar aur ATS (Levels 81–100) ki baari!"
@@ -2284,12 +2284,12 @@ LEVELS.push(
       { id: 'R1A', x: 140, y: 80, label: 'A1', colorHint: '#3b82f6' },
       { id: 'R1B', x: 140, y: 140, label: 'A2', colorHint: '#9ca3af' },
       { id: 'C1', x: 226, y: 80, label: '11', colorHint: '#ef4444' },
-      { id: 'R1N', x: 226, y: 140, label: '14', colorHint: '#22c55e' },
+      { id: 'R1N', x: 226, y: 140, label: '14', colorHint: '#ef4444' },
       { id: 'R2A', x: 140, y: 265, label: 'A1', colorHint: '#facc15' },
       { id: 'R2B', x: 140, y: 325, label: 'A2', colorHint: '#9ca3af' },
       { id: 'C2', x: 226, y: 265, label: '11', colorHint: '#ef4444' },
       { id: 'R2N', x: 226, y: 325, label: '14', colorHint: '#ef4444' },
-      { id: 'VL', x: 286, y: 85, label: '+', colorHint: '#22c55e' },
+      { id: 'VL', x: 286, y: 85, label: '+', colorHint: '#ef4444' },
       { id: 'VN', x: 286, y: 140, label: '0V', colorHint: '#9ca3af' },
       { id: 'AL', x: 286, y: 270, label: '+', colorHint: '#ef4444' },
       { id: 'AN', x: 286, y: 325, label: '0V', colorHint: '#9ca3af' }
@@ -2301,7 +2301,7 @@ LEVELS.push(
       { a: 'R1B', b: 'R2B', color: 'black' },
       { a: 'V', b: 'C1', color: 'red' },
       { a: 'C1', b: 'C2', color: 'red' },
-      { a: 'R1N', b: 'VL', color: 'green' },
+      { a: 'R1N', b: 'VL', color: 'red' },
       { a: 'R2N', b: 'AL', color: 'red' },
       { a: 'M', b: 'VN', color: 'black' },
       { a: 'VN', b: 'AN', color: 'black' }
@@ -2467,16 +2467,16 @@ LEVELS.push(
       { type: 'contactor', x: 275, y: 90, w: 112, h: 225, label: 'CHILLER' }
     ],
     terminals: [
-      { id: 'C14', x: 98, y: 150, label: '14', colorHint: '#facc15' },
-      { id: 'F1', x: 140, y: 150, label: 'COM', colorHint: '#facc15' },
-      { id: 'F2', x: 228, y: 150, label: 'NO', colorHint: '#3b82f6' },
-      { id: 'A1', x: 275, y: 150, label: 'A1', colorHint: '#3b82f6' },
+      { id: 'C14', x: 98, y: 150, label: '14', colorHint: '#ef4444' },
+      { id: 'F1', x: 140, y: 150, label: 'COM', colorHint: '#ef4444' },
+      { id: 'F2', x: 228, y: 150, label: 'NO', colorHint: '#ef4444' },
+      { id: 'A1', x: 275, y: 150, label: 'A1', colorHint: '#ef4444' },
       { id: 'A2', x: 275, y: 255, label: 'A2', colorHint: '#9ca3af' },
       { id: 'N', x: 98, y: 255, label: 'N', colorHint: '#9ca3af' }
     ],
     required: [
-      { a: 'C14', b: 'F1', color: 'yellow' },
-      { a: 'F2', b: 'A1', color: 'blue' },
+      { a: 'C14', b: 'F1', color: 'red' },
+      { a: 'F2', b: 'A1', color: 'red' },
       { a: 'N', b: 'A2', color: 'black' }
     ],
     forbidden: [['C14', 'A1'], ['A1', 'A2']],
@@ -2495,9 +2495,9 @@ LEVELS.push(
       { id: 'P', x: 180, y: 205, label: 'L', colorHint: '#ef4444' },
       { id: 'L', x: 14, y: 205, label: 'L', colorHint: '#ef4444' },
       { id: 'NC', x: 110, y: 108, label: 'NC', colorHint: '#ef4444' },
-      { id: 'NO', x: 110, y: 292, label: 'NO', colorHint: '#facc15' },
+      { id: 'NO', x: 110, y: 292, label: 'NO', colorHint: '#ef4444' },
       { id: 'AA1', x: 262, y: 108, label: 'A1', colorHint: '#ef4444' },
-      { id: 'EA1', x: 262, y: 292, label: 'A1', colorHint: '#facc15' },
+      { id: 'EA1', x: 262, y: 292, label: 'A1', colorHint: '#ef4444' },
       { id: 'AA2', x: 262, y: 150, label: 'A2', colorHint: '#9ca3af' },
       { id: 'EA2', x: 262, y: 335, label: 'A2', colorHint: '#9ca3af' },
       { id: 'N', x: 60, y: 365, label: 'N', colorHint: '#9ca3af' }
@@ -2505,7 +2505,7 @@ LEVELS.push(
     required: [
       { a: 'P', b: 'L', color: 'red' },
       { a: 'NC', b: 'AA1', color: 'red' },
-      { a: 'NO', b: 'EA1', color: 'yellow' },
+      { a: 'NO', b: 'EA1', color: 'red' },
       { a: 'N', b: 'AA2', color: 'black' },
       { a: 'N', b: 'EA2', color: 'black' }
     ],
