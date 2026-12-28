@@ -577,16 +577,18 @@
       btn.addEventListener('click', () => {
         selectedColor = btn.dataset.color;
         document.querySelectorAll('.color-btn').forEach(b => {
-          b.className = "color-btn flex items-center justify-center gap-1 py-2 rounded-xl border border-zinc-700 bg-zinc-800/80 text-[11px] font-medium text-zinc-300";
+          b.className = "color-btn flex items-center justify-center gap-1 py-2 rounded-xl border border-zinc-700 bg-zinc-800/80 text-[10px] font-medium text-zinc-300";
         });
         if (selectedColor === 'red') {
-          btn.className = "color-btn flex items-center justify-center gap-1 py-2 rounded-xl border-2 border-red-500 bg-red-500/20 text-[11px] font-bold text-red-300";
+          btn.className = "color-btn flex items-center justify-center gap-1 py-2 rounded-xl border-2 border-red-500 bg-red-500/20 text-[10px] font-bold text-red-300";
         } else if (selectedColor === 'yellow') {
-          btn.className = "color-btn flex items-center justify-center gap-1 py-2 rounded-xl border-2 border-yellow-400 bg-yellow-400/20 text-[11px] font-bold text-yellow-300";
+          btn.className = "color-btn flex items-center justify-center gap-1 py-2 rounded-xl border-2 border-yellow-400 bg-yellow-400/20 text-[10px] font-bold text-yellow-300";
         } else if (selectedColor === 'black') {
-          btn.className = "color-btn flex items-center justify-center gap-1 py-2 rounded-xl border-2 border-zinc-300 bg-zinc-700/60 text-[11px] font-bold text-white";
+          btn.className = "color-btn flex items-center justify-center gap-1 py-2 rounded-xl border-2 border-zinc-300 bg-zinc-700/60 text-[10px] font-bold text-white";
+        } else if (selectedColor === 'blue') {
+          btn.className = "color-btn flex items-center justify-center gap-1 py-2 rounded-xl border-2 border-blue-500 bg-blue-500/20 text-[10px] font-bold text-blue-300";
         } else {
-          btn.className = "color-btn flex items-center justify-center gap-1 py-2 rounded-xl border-2 border-emerald-400 bg-emerald-500/20 text-[11px] font-bold text-emerald-300";
+          btn.className = "color-btn flex items-center justify-center gap-1 py-2 rounded-xl border-2 border-emerald-400 bg-emerald-500/20 text-[10px] font-bold text-emerald-300";
         }
       });
     });
@@ -1118,8 +1120,9 @@
       } else if (selectedTerminal === id) {
         selectedTerminal = null;
       } else {
-        const exists = wires.some(w => (w.a === selectedTerminal && w.b === id) || (w.a === id && w.b === selectedTerminal));
+        const exists = wires.find(w => (w.a === selectedTerminal && w.b === id) || (w.a === id && w.b === selectedTerminal));
         if (!exists) wires.push({ a: selectedTerminal, b: id, color: selectedColor });
+        else exists.color = selectedColor; // dobara jodne par rang badal do
         selectedTerminal = null;
       }
       renderWires();
@@ -1241,6 +1244,14 @@ function updateHintBtn() {
   }
 }
 
+// Screen par dikhne wala naam: part + point (andar ka id player ko nahi dikhta)
+function terminalName(id) {
+  const lv = LEVELS[curLevel];
+  const t = lv.terminals.find(x => x.id === id);
+  const part = lv.parts.find(p => t.x >= p.x - 2 && t.x <= p.x + p.w + 2 && t.y >= p.y - 2 && t.y <= p.y + p.h + 2);
+  return part ? `${part.label} → ${t.label}` : t.label;
+}
+
 function useOrShareHint() {
   const lv = LEVELS[curLevel];
   if (!lv || !lv.required || lv.required.length === 0) return;
@@ -1258,7 +1269,7 @@ function useOrShareHint() {
     localStorage.setItem('bijli_hints', '0');
     updateHintBtn();
 
-    showMsg(`💡 Hint: "${missing.a}" ko "${missing.b}" se (${missing.color.toUpperCase()} wire) jodein!`, "warn");
+    showMsg(`💡 Hint: "${terminalName(missing.a)}" ko "${terminalName(missing.b)}" se (${missing.color.toUpperCase()} wire) jodein!`, "warn");
   } 
   // 2. Agar is level par share hint abhi tak nahi liya hai
   else if (shareUsedForLevel !== curLevel) {
@@ -1333,8 +1344,8 @@ function jumpToLevel() {
 
     
     </script>
-  <script src="extra-levels.js?v=6"></script>
-  <script src="extra-levels2.js?v=3"></script>
+  <script src="extra-levels.js?v=7"></script>
+  <script src="extra-levels2.js?v=4"></script>
     <script src="rating.js"></script>
   <script src="effects.js?v=1"></script>
   <script>
@@ -1354,12 +1365,13 @@ function jumpToLevel() {
       e.preventDefault();
       deferredPrompt = e;
       installBtn.style.display = 'block';
+      document.body.style.paddingBottom = '76px';
     });
     installBtn.addEventListener('click', async () => {
       if (!deferredPrompt) return;
       deferredPrompt.prompt();
       const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === 'accepted') installBtn.style.display = 'none';
+      if (outcome === 'accepted') { installBtn.style.display = 'none'; document.body.style.paddingBottom = ''; }
       deferredPrompt = null;
     });
   </script>

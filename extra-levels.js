@@ -875,9 +875,9 @@ LEVELS.push(
     // Loads (Right Side)
     { type: 'bulb',   x: 235, y: 15,  w: 80, h: 75,  label: 'LIGHT' },
     { type: 'bulb',   x: 235, y: 95,  w: 80, h: 75,  label: 'FAN' },
-    { type: 'socket', x: 325, y: 165, w: 85, h: 95,  label: 'AC' },
+    { type: 'socket', x: 325, y: 160, w: 85, h: 105, label: 'AC' },
     { type: 'bulb',   x: 235, y: 255, w: 80, h: 75,  label: 'EXHAUST' },
-    { type: 'socket', x: 325, y: 315, w: 85, h: 95,  label: 'GEYSER' }
+    { type: 'socket', x: 325, y: 305, w: 85, h: 105, label: 'GEYSER' }
   ],
   terminals: [
     // MAIN DB (3 Alag Phase MCB, 1 Common Neutral Link, 1 Earth Link)
@@ -916,18 +916,18 @@ LEVELS.push(
     { id: 'FN_N', x: 235, y: 142, label: 'N', colorHint: '#9ca3af' },
 
     // AC SOCKET
-    { id: 'AC_L', x: 325, y: 184, label: 'L', colorHint: '#ef4444' },
-    { id: 'AC_N', x: 325, y: 208, label: 'N', colorHint: '#9ca3af' },
-    { id: 'AC_E', x: 325, y: 232, label: 'E', colorHint: '#22c55e' },
+    { id: 'AC_L', x: 325, y: 182, label: 'L', colorHint: '#ef4444' },
+    { id: 'AC_N', x: 325, y: 212, label: 'N', colorHint: '#9ca3af' },
+    { id: 'AC_E', x: 325, y: 242, label: 'E', colorHint: '#22c55e' },
 
     // EXHAUST
     { id: 'EX_L', x: 235, y: 274, label: 'L', colorHint: '#ef4444' },
     { id: 'EX_N', x: 235, y: 302, label: 'N', colorHint: '#9ca3af' },
 
     // GEYSER SOCKET
-    { id: 'GY_L', x: 325, y: 334, label: 'L', colorHint: '#ef4444' },
-    { id: 'GY_N', x: 325, y: 358, label: 'N', colorHint: '#9ca3af' },
-    { id: 'GY_E', x: 325, y: 382, label: 'E', colorHint: '#22c55e' }
+    { id: 'GY_L', x: 325, y: 328, label: 'L', colorHint: '#ef4444' },
+    { id: 'GY_N', x: 325, y: 360, label: 'N', colorHint: '#9ca3af' },
+    { id: 'GY_E', x: 325, y: 392, label: 'E', colorHint: '#22c55e' }
   ],
   required: [
     // --- CIRCUIT 1: Light + Fan (MCB L1 se loop) ---
@@ -1096,7 +1096,7 @@ LEVELS.push(
 
   // Level 46: TV Unit + Soundbar + Set-Top Box (Inverter Backup)
   {
-    title: "Level 46: Living Room TV Unit — Teeno points ko Inverter (Yellow) + Neutral + Earth do.",
+    title: "Level 46: Living Room TV Unit — Teeno points ko Inverter (Yellow) + Neutral do, TV aur Soundbar ko Earth bhi.",
     parts: [
       { type: 'db', x: 14, y: 90, w: 72, h: 245, label: 'INV DB' },
       { type: 'switch', x: 122, y: 145, w: 74, h: 110, label: 'UNIT SW' },
@@ -3773,7 +3773,7 @@ LEVELS.push(
 
   // Level 80: Industrial Star-Delta Panel Finale
   {
-    "title": "Level 80 (FINALE): (FINALE): Master Control Panel — L → OLR (95-96) → Main KM, Timer aur 15 COM; Timer 16 se Star, 18 se Delta KM!",
+    "title": "Level 80 (FINALE): Master Control Panel — L → OLR (95-96) → Main KM, Timer aur 15 COM; Timer 16 se Star, 18 se Delta KM!",
     "parts": [
       {
         "type": "olr",
@@ -4529,10 +4529,10 @@ LEVELS.push(
       { id: 'SY', x: 90, y: 175, label: 'Y', colorHint: '#facc15' },
       { id: 'SB', x: 90, y: 235, label: 'B', colorHint: '#3b82f6' },
       { id: 'SN', x: 90, y: 295, label: 'N', colorHint: '#9ca3af' },
-      { id: 'MR1', x: 140, y: 115, label: 'IN', colorHint: '#ef4444' }, { id: 'MR2', x: 236, y: 115, label: 'OUT', colorHint: '#ef4444' },
-      { id: 'MY1', x: 140, y: 175, label: 'IN', colorHint: '#facc15' }, { id: 'MY2', x: 236, y: 175, label: 'OUT', colorHint: '#facc15' },
-      { id: 'MB1', x: 140, y: 235, label: 'IN', colorHint: '#3b82f6' }, { id: 'MB2', x: 236, y: 235, label: 'OUT', colorHint: '#3b82f6' },
-      { id: 'MN1', x: 140, y: 295, label: 'IN', colorHint: '#9ca3af' }, { id: 'MN2', x: 236, y: 295, label: 'OUT', colorHint: '#9ca3af' },
+      { id: 'MR1', x: 140, y: 115, label: 'R-IN', colorHint: '#ef4444' }, { id: 'MR2', x: 236, y: 115, label: 'R-OUT', colorHint: '#ef4444' },
+      { id: 'MY1', x: 140, y: 175, label: 'Y-IN', colorHint: '#facc15' }, { id: 'MY2', x: 236, y: 175, label: 'Y-OUT', colorHint: '#facc15' },
+      { id: 'MB1', x: 140, y: 235, label: 'B-IN', colorHint: '#3b82f6' }, { id: 'MB2', x: 236, y: 235, label: 'B-OUT', colorHint: '#3b82f6' },
+      { id: 'MN1', x: 140, y: 295, label: 'N-IN', colorHint: '#9ca3af' }, { id: 'MN2', x: 236, y: 295, label: 'N-OUT', colorHint: '#9ca3af' },
       { id: 'GR', x: 288, y: 115, label: 'R', colorHint: '#ef4444' },
       { id: 'GY', x: 288, y: 175, label: 'Y', colorHint: '#facc15' },
       { id: 'GB', x: 288, y: 235, label: 'B', colorHint: '#3b82f6' },

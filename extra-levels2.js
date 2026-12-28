@@ -3452,7 +3452,7 @@ LEVELS.push(
       },
       {
         "id": "U4",
-        "x": 412,
+        "x": 408,
         "y": 124,
         "label": "24",
         "colorHint": "#ef4444"
@@ -3714,7 +3714,7 @@ LEVELS.push(
       },
       {
         "id": "X2",
-        "x": 412,
+        "x": 408,
         "y": 80,
         "label": "22",
         "colorHint": "#ef4444"
@@ -3742,7 +3742,7 @@ LEVELS.push(
       },
       {
         "id": "Z2",
-        "x": 412,
+        "x": 408,
         "y": 344,
         "label": "22",
         "colorHint": "#ef4444"
