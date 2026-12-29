@@ -1249,7 +1249,19 @@ function terminalName(id) {
   const lv = LEVELS[curLevel];
   const t = lv.terminals.find(x => x.id === id);
   const part = lv.parts.find(p => t.x >= p.x - 2 && t.x <= p.x + p.w + 2 && t.y >= p.y - 2 && t.y <= p.y + p.h + 2);
-  return part ? `${part.label} → ${t.label}` : t.label;
+  if (!part) return t.label;
+  // Ek hi naam ke do+ dot ho to jagah bhi batao
+  const same = lv.terminals.filter(x => x.label === t.label && x.x >= part.x - 2 && x.x <= part.x + part.w + 2 && x.y >= part.y - 2 && x.y <= part.y + part.h + 2);
+  let pos = '';
+  if (same.length > 1) {
+    const left = t.x < part.x + part.w / 2;
+    const col = same.filter(x => (x.x < part.x + part.w / 2) === left).sort((m, n) => m.y - n.y);
+    const words = [];
+    if (col.length < same.length) words.push(left ? 'baayan' : 'daayan');
+    if (col.length > 1) words.push(col[0] === t ? 'upar' : col[col.length - 1] === t ? 'neeche' : 'beech');
+    pos = ` (${words.join(', ')})`;
+  }
+  return `${part.label} → ${t.label}${pos}`;
 }
 
 function useOrShareHint() {
@@ -1357,8 +1369,8 @@ function jumpToLevel() {
   <script src="extra-levels.js?v=7"></script>
   <script src="extra-levels2.js?v=4"></script>
   <script src="extra-levels3.js?v=1"></script>
-  <script src="extra-levels4.js?v=2"></script>
-  <script src="extra-levels5.js?v=1"></script>
+  <script src="extra-levels4.js?v=3"></script>
+  <script src="extra-levels5.js?v=2"></script>
     <script src="rating.js"></script>
   <script src="effects.js?v=1"></script>
   <script>
