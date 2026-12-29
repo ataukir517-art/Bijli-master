@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Bijli Master — Interactive Wiring Game</title>
   <meta name="google-site-verification" content="0hFpxv_YGxLwe695faXH1PsWj4tL4kDAaHzj6L573CM" />
-  <meta name="description" content="Bijli Master - Free interactive electrical wiring game in Hindi. Learn residential DB, 3-phase motor, DOL, Star-Delta, VFD, PLC, and Solar wiring across 175 levels.">
+  <meta name="description" content="Bijli Master - Free interactive electrical wiring game in Hindi. Learn residential DB, 3-phase motor, DOL, Star-Delta, VFD, PLC, and Solar wiring across 200 levels.">
 <meta name="keywords" content="Bijli Master, electrical wiring game, electrician game Hindi, 3 phase wiring simulator, Star Delta game, Taukir Alam">
 <meta name="author" content="Taukir Alam">
-<meta property="og:title" content="Bijli Master - 175 Levels Electrical Wiring Game">
-<meta property="og:description" content="Interactive electrical wiring simulator in Hindi with 175 levels from Bulb to VFD, PLC, Solar & ATS.">
+<meta property="og:title" content="Bijli Master - 200 Levels Electrical Wiring Game">
+<meta property="og:description" content="Interactive electrical wiring simulator in Hindi with 200 levels from Bulb to VFD, PLC, Solar & ATS.">
 <meta property="og:url" content="https://ataukir517-art.github.io/Bijli-master/">
 <meta property="og:type" content="website">
 <!-- Google tag (gtag.js) + PWA Install Tracking -->
@@ -106,7 +106,7 @@
     </div>
 
     <!-- Action Buttons -->
-    <div class="px-4 pb-3 pt-1 flex gap-2">
+    <div class="px-4 pb-3 pt-1 flex flex-wrap gap-2">
       <button onclick="undoWire()" class="px-3 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 border border-zinc-700">
         ↩ Undo
       </button>
@@ -117,7 +117,7 @@
         💡 Hint (1)
             </button>
       
-      <button onclick="testPower()" class="flex-1 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-xs shadow-lg shadow-amber-400/20">
+      <button onclick="testPower()" class="flex-1 whitespace-nowrap min-w-[130px] py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-xs shadow-lg shadow-amber-400/20">
         ⚡ Power ON Test
       </button>
     </div>
@@ -899,7 +899,7 @@
           phTxt.setAttribute('text-anchor', 'middle');
           phTxt.setAttribute('font-size', '8'); phTxt.setAttribute('font-weight', '700');
           phTxt.setAttribute('fill', powerIsOn ? '#22c55e' : '#a1a1aa');
-          phTxt.textContent = powerIsOn ? 'RUNNING ✓' : '3~ AC MOTOR';
+          phTxt.textContent = powerIsOn ? 'RUNNING ✓' : lv.required.some(r => r.color === 'blue') ? '3~ AC MOTOR' : 'MOTOR';
           g.appendChild(phTxt);
         }
 
@@ -996,7 +996,7 @@
           const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
           ring.setAttribute('cx', cx); ring.setAttribute('cy', cy);
           ring.setAttribute('r', 16);
-          ring.setAttribute('fill', powerIsOn ? (label.includes('R') ? '#ef4444' : label.includes('Y') ? '#facc15' : label.includes('B') ? '#3b82f6' : '#22c55e') : '#18181b');
+          ring.setAttribute('fill', powerIsOn ? (/\(R\)|TRIP|ALARM|INDICATOR/.test(label) ? '#ef4444' : /\(Y\)|AMBER/.test(label) ? '#facc15' : label.includes('(B)') ? '#3b82f6' : '#22c55e') : '#18181b');
           ring.setAttribute('stroke', '#71717a'); ring.setAttribute('stroke-width', 2);
           if (powerIsOn && p.type === 'lamp') ring.setAttribute('class', 'bulb-glow');
           g.appendChild(ring);
@@ -1260,6 +1260,16 @@ function useOrShareHint() {
   if (hintsAvailable > 0) {
     const done = makeNets(wires);
     const missing = lv.required.find(req => done(req.a) !== done(req.b));
+    // Sab jude hain par rang galat ho to wahi batao
+    const need = makeNets(lv.required);
+    const badColor = wires.find(w => need(w.a) === need(w.b) &&
+      !lv.required.some(r => r.color === w.color && need(r.a) === need(w.a)));
+    const extra = wires.find(w => need(w.a) !== need(w.b));
+    if (!missing && (extra || badColor)) {
+      const w = extra || badColor;
+      showMsg(`💡 "${terminalName(w.a)}" aur "${terminalName(w.b)}" wali wire ${extra ? 'galat hai, ise hatayein' : 'ka rang galat hai'}. Undo ya Reset karein.`, "warn");
+      return;
+    }
     if (!missing) {
       showMsg("Saare points jude hain! Ab Power ON Test dabayein.", "ok");
       return;
@@ -1273,7 +1283,7 @@ function useOrShareHint() {
   } 
   // 2. Agar is level par share hint abhi tak nahi liya hai
   else if (shareUsedForLevel !== curLevel) {
-    const shareText = "Bijli Master - 175 Levels Electrical Wiring Game! Main is level par khel raha hoon, aap bhi try karein:";
+    const shareText = "Bijli Master - 200 Levels Electrical Wiring Game! Main is level par khel raha hoon, aap bhi try karein:";
     const shareUrl = "https://ataukir517-art.github.io/Bijli-master/";
 
     const unlockShareHint = () => {
@@ -1309,19 +1319,19 @@ function nextLevel() {
   else loadLevel(0);
   updateHintBtn();
 }
-// Secret PIN + Level 1 se 175 tak jump
+// Secret PIN + kisi bhi level par jump
 function jumpToLevel() {
   const pin = prompt("Level jump karne ke liye Code daalein:");
   if (pin !== "7632") {
     alert("Galat code!");
     return;
   }
-  const num = prompt("Kaunsa level kholna hai? (1 se 175 tak)");
+  const num = prompt(`Kaunsa level kholna hai? (1 se ${LEVELS.length} tak)`);
   const n = parseInt(num);
   if (n >= 1 && n <= LEVELS.length) {
     loadLevel(n - 1);
   } else {
-    alert("Level 1 se 175 tak ka number daalein!");
+    alert(`Level 1 se ${LEVELS.length} tak ka number daalein!`);
   }
 }
     
@@ -1347,7 +1357,8 @@ function jumpToLevel() {
   <script src="extra-levels.js?v=7"></script>
   <script src="extra-levels2.js?v=4"></script>
   <script src="extra-levels3.js?v=1"></script>
-  <script src="extra-levels4.js?v=1"></script>
+  <script src="extra-levels4.js?v=2"></script>
+  <script src="extra-levels5.js?v=1"></script>
     <script src="rating.js"></script>
   <script src="effects.js?v=1"></script>
   <script>
