@@ -26,6 +26,8 @@
     }
     .fx-spin { transform-box: view-box; animation: fx-spin .7s linear infinite; }
     @keyframes fx-spin { to { transform: rotate(360deg); } }
+    .fx-hum { animation: fx-hum .12s linear infinite; }
+    @keyframes fx-hum { 50% { transform: translateY(1px); } }
     .fx-halo { pointer-events: none; animation: fx-breathe 1.6s ease-in-out infinite; }
     @keyframes fx-breathe { 0%,100% { opacity: .75; } 50% { opacity: 1; } }
     .fx-current { fill: none; stroke: #fff7c2; stroke-width: 2.6; stroke-linecap: round;
@@ -230,7 +232,14 @@
       if (!g) return;
       const label = (p.label || '').toUpperCase();
       const cx = p.x + p.w / 2, cy = p.y + p.h / 2 + 6;
-      if (label.includes('EXHAUST') || label.includes('EXH FAN')) {
+      const rotor = g.querySelector('[data-rotor]');   // 3D fan / exhaust
+      const motor = g.querySelector('[data-motor]');   // 3D motor / pump
+      if (rotor) {
+        rotor.setAttribute('class', 'fx-spin');
+        rotor.style.transformOrigin = `${cx}px ${cy}px`;
+      } else if (motor) {
+        motor.setAttribute('class', 'fx-hum');         // chalti motor ka halka vibration
+      } else if (label.includes('EXHAUST') || label.includes('EXH FAN')) {
         if (p.type !== 'switch') fan(g, cx, cy, true);
       } else if (p.type === 'bulb' && label.includes('FAN')) {
         const blades = g.querySelector('g');       // ceiling fan ke apne blades ghumao
