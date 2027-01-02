@@ -96,6 +96,9 @@
       } catch (e) {}
     }
 
+    // Stars Google Analytics mein bhi bhejo, taaki owner tak pahunche
+    if (typeof gtag === "function") gtag("event", "game_rating", { stars: stars });
+
     refreshLiveRating();
   }
 
@@ -193,8 +196,8 @@
       const completedLevel = (typeof curLevel === "number" ? curLevel : 0) + 1;
       originalNextLevel.apply(this, arguments);
 
-      // Har 5ve level (5, 10, 15, 20...) par popup
-      if (completedLevel > 0 && completedLevel % 5 === 0) {
+      // Sirf level 10 aur 50 par, aur tabhi jab pehle rating na di ho
+      if ((completedLevel === 10 || completedLevel === 50) && getLocalData().count === 0) {
         const lastShown = Number(localStorage.getItem(USER_RATED_KEY) || 0);
         if (lastShown !== completedLevel) {
           localStorage.setItem(USER_RATED_KEY, String(completedLevel));
